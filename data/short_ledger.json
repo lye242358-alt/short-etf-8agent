@@ -1,0 +1,3178 @@
+{
+  "portfolio_id": "short_daily10k_tech4d_20261127",
+  "horizon": "short",
+  "name": "短线每日自动补¥1万模拟舱（20日滚动）",
+  "funding_mode": "daily_auto_10k",
+  "daily_budget": 10000.0,
+  "initial_capital": 10000.0,
+  "total_contributed": 140000.0,
+  "funded_days": 14,
+  "created_at": "2026-11-27T15:12:51+08:00",
+  "entry_date": "2026-11-27",
+  "fee_bps": 10,
+  "fee_rule": "免5元低佣金核算（单边万1 / 10bp，含滑点）",
+  "planned_hold_trading_days": 20,
+  "status": "active",
+  "note": "每日自动补充 ¥10,000 模式：每个交易日只要有达标推荐（深度四维≥70分、未涨停、拥挤度≤85%），自动补充 ¥10,000 本金并买入当日最推荐 Top 2；若当天无达标推荐，则不补充 ¥10,000 也不买入。单笔持仓满 20 交易日或触发风控规则后退出结算，天然形成每日阶梯分散持仓。",
+  "tranche_plan": {
+    "mode": "daily_auto_10k",
+    "daily_budget": 10000.0,
+    "funded_days": 14,
+    "skipped_days": 1,
+    "total_contributed": 140000.0,
+    "step_trading_days": 1,
+    "hold_trading_days": 20,
+    "next_deploy_date": "2026-12-18",
+    "min_recommend_score": 70.0,
+    "cadence_label": "有推荐自动补 ¥10,000 买入 · 无推荐不补也不买",
+    "selection_rule": "深度四维右侧最强 Top 2（Clenow趋势质量+RRG相对轮动+量价健康+拥挤度≤85%）",
+    "stop_rule": "单笔满20交易日到期卖出结算",
+    "deployed_records": [
+      {
+        "day_seq": 1,
+        "date": "2026-11-27",
+        "funded": 10000.0,
+        "outlay": 9958.95,
+        "codes": [
+          "515650",
+          "512690"
+        ],
+        "status": "open",
+        "avg_buy_score": 52.5,
+        "buy_grade": "C"
+      },
+      {
+        "day_seq": 2,
+        "date": "2026-11-30",
+        "funded": 10000.0,
+        "outlay": 9989.18,
+        "codes": [
+          "515650",
+          "512690"
+        ],
+        "status": "open",
+        "avg_buy_score": 47.5,
+        "buy_grade": "C"
+      },
+      {
+        "day_seq": 3,
+        "date": "2026-12-01",
+        "funded": 10000.0,
+        "outlay": 9983.38,
+        "codes": [
+          "515650",
+          "516820"
+        ],
+        "status": "open",
+        "avg_buy_score": 52.0,
+        "buy_grade": "C"
+      },
+      {
+        "day_seq": 4,
+        "date": "2026-12-02",
+        "funded": 10000.0,
+        "outlay": 9984.17,
+        "codes": [
+          "515650",
+          "516820"
+        ],
+        "status": "open",
+        "avg_buy_score": 52.0,
+        "buy_grade": "C"
+      },
+      {
+        "day_seq": 5,
+        "date": "2026-12-03",
+        "funded": 10000.0,
+        "outlay": 9993.98,
+        "codes": [
+          "515650",
+          "516820"
+        ],
+        "status": "open",
+        "avg_buy_score": 57.0,
+        "buy_grade": "C"
+      },
+      {
+        "day_seq": 6,
+        "date": "2026-12-04",
+        "funded": 10000.0,
+        "outlay": 9894.38,
+        "codes": [
+          "516130",
+          "159887"
+        ],
+        "status": "open",
+        "avg_buy_score": 57.5,
+        "buy_grade": "C"
+      },
+      {
+        "day_seq": 7,
+        "date": "2026-12-07",
+        "funded": 10000.0,
+        "outlay": 9989.38,
+        "codes": [
+          "516130",
+          "159887"
+        ],
+        "status": "open",
+        "avg_buy_score": 46.0,
+        "buy_grade": "C"
+      },
+      {
+        "day_seq": 8,
+        "date": "2026-12-08",
+        "funded": 10000.0,
+        "outlay": 9989.28,
+        "codes": [
+          "159887",
+          "510230"
+        ],
+        "avg_buy_score": 41.5,
+        "buy_grade": "C",
+        "status": "open"
+      },
+      {
+        "day_seq": 9,
+        "date": "2026-12-09",
+        "funded": 10000.0,
+        "outlay": 9964.15,
+        "codes": [
+          "159887",
+          "510230"
+        ],
+        "avg_buy_score": 39.6,
+        "buy_grade": "C",
+        "status": "open"
+      },
+      {
+        "day_seq": 10,
+        "date": "2026-12-10",
+        "funded": 10000.0,
+        "outlay": 9988.87,
+        "codes": [
+          "159887",
+          "510230"
+        ],
+        "avg_buy_score": 41.5,
+        "buy_grade": "C",
+        "status": "open"
+      },
+      {
+        "day_seq": 11,
+        "date": "2026-12-11",
+        "funded": 10000.0,
+        "outlay": 9974.17,
+        "codes": [
+          "510230",
+          "159516"
+        ],
+        "avg_buy_score": 54.3,
+        "buy_grade": "C",
+        "status": "open"
+      },
+      {
+        "day_seq": 12,
+        "date": "2026-12-14",
+        "funded": 10000.0,
+        "outlay": 9918.31,
+        "codes": [
+          "159996"
+        ],
+        "avg_buy_score": 65.2,
+        "buy_grade": "B",
+        "status": "open"
+      },
+      {
+        "day_seq": 13,
+        "date": "2026-12-16",
+        "funded": 10000.0,
+        "outlay": 9981.07,
+        "codes": [
+          "588100",
+          "159516"
+        ],
+        "avg_buy_score": 70.6,
+        "buy_grade": "B",
+        "status": "open"
+      },
+      {
+        "day_seq": 14,
+        "date": "2026-12-17",
+        "funded": 10000.0,
+        "outlay": 9980.17,
+        "codes": [
+          "159516"
+        ],
+        "avg_buy_score": 70.3,
+        "buy_grade": "B",
+        "status": "open"
+      }
+    ],
+    "skip_log": [
+      {
+        "date": "2026-12-15",
+        "reason": "今日无达标推荐（不满足short线门禁或行业上限已满），不补充 ¥10,000、不买入"
+      }
+    ]
+  },
+  "benchmark": {
+    "code": "510300",
+    "full_code": "sh510300",
+    "name": "沪深300ETF",
+    "entry_price": 4.162
+  },
+  "positions": [
+    {
+      "code": "515650",
+      "full_code": "sh515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "role": "第1日(¥1万)·深度四维#1(96.7分)",
+      "tranche_id": 1,
+      "entry_date": "2026-11-27",
+      "budget": 5000.0,
+      "shares": 2200,
+      "entry_price": 1.145,
+      "cost_amount": 2519.0,
+      "entry_fee": 2.52,
+      "total_outlay": 2521.52,
+      "status": "open",
+      "peak_price": 1.217,
+      "buy_score": 56.1,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 43.52,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 5.54,
+        "大盘环境(10)": 0.0,
+        "风控象限调节": 4.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-6.9亿/降权)",
+        "大盘破MA60",
+        "广度偏弱(3.3%)",
+        "20日小样本折算(n=4)",
+        "RRG领涨期(+4)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-26"
+    },
+    {
+      "code": "512690",
+      "full_code": "sh512690",
+      "name": "酒ETF鹏华",
+      "group": "食品饮料",
+      "role": "第1日(¥1万)·深度四维#2(93.3分)",
+      "tranche_id": 1,
+      "entry_date": "2026-11-27",
+      "budget": 5000.0,
+      "shares": 11500,
+      "entry_price": 0.437,
+      "cost_amount": 5025.5,
+      "entry_fee": 5.03,
+      "total_outlay": 5030.53,
+      "status": "open",
+      "peak_price": 0.485,
+      "buy_score": 49.0,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 41.98,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 0.0,
+        "风控象限调节": -6.0
+      },
+      "score_flags": [
+        "机构逢高派发(降权)",
+        "大盘破MA60",
+        "广度偏弱(3.3%)",
+        "20日小样本折算(n=1)",
+        "RRG领涨期(+4)",
+        "现价破MA20(-10)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-26"
+    },
+    {
+      "code": "515650",
+      "full_code": "sh515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "role": "第2日(¥1万)·深度四维#1(96.7分)",
+      "tranche_id": 2,
+      "entry_date": "2026-11-30",
+      "budget": 5000.0,
+      "shares": 2200,
+      "entry_price": 1.138,
+      "peak_price": 1.217,
+      "cost_amount": 2503.6,
+      "entry_fee": 2.5,
+      "total_outlay": 2506.1,
+      "status": "open",
+      "buy_score": 46.1,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 43.52,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 5.54,
+        "大盘环境(10)": 0.0,
+        "风控象限调节": -6.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-6.9亿/降权)",
+        "大盘破MA60",
+        "广度偏弱(3.3%)",
+        "20日小样本折算(n=4)",
+        "RRG领涨期(+4)",
+        "现价破MA20(-10)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-26"
+    },
+    {
+      "code": "512690",
+      "full_code": "sh512690",
+      "name": "酒ETF鹏华",
+      "group": "食品饮料",
+      "role": "第2日(¥1万)·深度四维#2(93.3分)",
+      "tranche_id": 2,
+      "entry_date": "2026-11-30",
+      "budget": 5101.71,
+      "shares": 11800,
+      "entry_price": 0.431,
+      "peak_price": 0.485,
+      "cost_amount": 5085.8,
+      "entry_fee": 5.09,
+      "total_outlay": 5090.89,
+      "status": "open",
+      "buy_score": 49.0,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 41.98,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 0.0,
+        "风控象限调节": -6.0
+      },
+      "score_flags": [
+        "机构逢高派发(降权)",
+        "大盘破MA60",
+        "广度偏弱(3.3%)",
+        "RRG领涨期(+4)",
+        "现价破MA20(-10)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-26"
+    },
+    {
+      "code": "515650",
+      "full_code": "sh515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "role": "第3日(¥1万)·深度四维#1(93.9分)",
+      "tranche_id": 3,
+      "entry_date": "2026-12-01",
+      "budget": 5000.0,
+      "shares": 2200,
+      "entry_price": 1.148,
+      "peak_price": 1.217,
+      "cost_amount": 2525.6,
+      "entry_fee": 2.53,
+      "total_outlay": 2528.13,
+      "status": "open",
+      "buy_score": 60.0,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 42.26,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 5.98,
+        "大盘环境(10)": 4.76,
+        "风控象限调节": 4.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-11.5亿/降权)",
+        "大盘破MA60",
+        "20日小样本折算(n=4)",
+        "RRG领涨期(+4)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-30"
+    },
+    {
+      "code": "516820",
+      "full_code": "sh516820",
+      "name": "医疗创新ETF平安",
+      "group": "医药医疗",
+      "role": "第3日(¥1万)·深度四维#2(85.2分)",
+      "tranche_id": 3,
+      "entry_date": "2026-12-01",
+      "budget": 5058.66,
+      "shares": 14600,
+      "entry_price": 0.345,
+      "peak_price": 0.353,
+      "cost_amount": 5037.0,
+      "entry_fee": 5.04,
+      "total_outlay": 5042.04,
+      "status": "open",
+      "buy_score": 43.9,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 38.34,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 6.83,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 4.76,
+        "风控象限调节": -16.0
+      },
+      "score_flags": [
+        "大盘破MA60",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-30"
+    },
+    {
+      "code": "515650",
+      "full_code": "sh515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "role": "第4日(¥1万)·深度四维#1(93.9分)",
+      "tranche_id": 4,
+      "entry_date": "2026-12-02",
+      "budget": 5000.0,
+      "shares": 2200,
+      "entry_price": 1.147,
+      "peak_price": 1.217,
+      "cost_amount": 2523.4,
+      "entry_fee": 2.52,
+      "total_outlay": 2525.92,
+      "status": "open",
+      "buy_score": 60.0,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 42.26,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 5.98,
+        "大盘环境(10)": 4.76,
+        "风控象限调节": 4.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-11.5亿/降权)",
+        "大盘破MA60",
+        "20日小样本折算(n=4)",
+        "RRG领涨期(+4)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-30"
+    },
+    {
+      "code": "516820",
+      "full_code": "sh516820",
+      "name": "医疗创新ETF平安",
+      "group": "医药医疗",
+      "role": "第4日(¥1万)·深度四维#2(85.2分)",
+      "tranche_id": 4,
+      "entry_date": "2026-12-02",
+      "budget": 5062.97,
+      "shares": 14700,
+      "entry_price": 0.343,
+      "peak_price": 0.353,
+      "cost_amount": 5042.1,
+      "entry_fee": 5.04,
+      "total_outlay": 5047.14,
+      "status": "open",
+      "buy_score": 43.9,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 38.34,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 6.83,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 4.76,
+        "风控象限调节": -16.0
+      },
+      "score_flags": [
+        "大盘破MA60",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-30"
+    },
+    {
+      "code": "515650",
+      "full_code": "sh515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "role": "第5日(¥1万)·深度四维#1(93.9分)",
+      "tranche_id": 5,
+      "entry_date": "2026-12-03",
+      "budget": 5000.0,
+      "shares": 2200,
+      "entry_price": 1.145,
+      "peak_price": 1.217,
+      "cost_amount": 2519.0,
+      "entry_fee": 2.52,
+      "total_outlay": 2521.52,
+      "status": "open",
+      "buy_score": 60.0,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 42.26,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 5.98,
+        "大盘环境(10)": 4.76,
+        "风控象限调节": 4.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-11.5亿/降权)",
+        "大盘破MA60",
+        "20日小样本折算(n=4)",
+        "RRG领涨期(+4)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-30"
+    },
+    {
+      "code": "516820",
+      "full_code": "sh516820",
+      "name": "医疗创新ETF平安",
+      "group": "医药医疗",
+      "role": "第5日(¥1万)·深度四维#2(85.2分)",
+      "tranche_id": 5,
+      "entry_date": "2026-12-03",
+      "budget": 5071.58,
+      "shares": 14500,
+      "entry_price": 0.349,
+      "peak_price": 0.353,
+      "cost_amount": 5060.5,
+      "entry_fee": 5.06,
+      "total_outlay": 5065.56,
+      "status": "open",
+      "buy_score": 53.9,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 38.34,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 6.83,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 4.76,
+        "风控象限调节": -6.0
+      },
+      "score_flags": [
+        "大盘破MA60",
+        "RRG衰减期(-6)"
+      ],
+      "score_source": "v4.0_recalc_2026-11-30"
+    },
+    {
+      "code": "516130",
+      "full_code": "sh516130",
+      "name": "消费龙头ETF华宝",
+      "group": "消费综合",
+      "role": "第6日(¥1万)·深度四维#1(94.0分)",
+      "tranche_id": 6,
+      "entry_date": "2026-12-04",
+      "budget": 5000.0,
+      "shares": 3400,
+      "entry_price": 0.731,
+      "peak_price": 0.765,
+      "cost_amount": 2485.4,
+      "entry_fee": 2.48,
+      "total_outlay": 2487.88,
+      "status": "open",
+      "buy_score": 57.8,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 42.3,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 6.65,
+        "低拥挤(10)": 9.11,
+        "大盘环境(10)": 5.75,
+        "风控象限调节": -6.0
+      },
+      "score_flags": [
+        "大盘破MA60",
+        "20日小样本折算(n=1)",
+        "RRG衰减期(-6)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-03"
+    },
+    {
+      "code": "159887",
+      "full_code": "sz159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "role": "第6日(¥1万)·深度四维#2(90.2分)",
+      "tranche_id": 6,
+      "entry_date": "2026-12-04",
+      "budget": 5024.23,
+      "shares": 3300,
+      "entry_price": 1.489,
+      "peak_price": 1.489,
+      "cost_amount": 4913.7,
+      "entry_fee": 4.91,
+      "total_outlay": 4918.61,
+      "status": "closed",
+      "buy_score": 57.1,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 40.59,
+        "20日置信胜率(20)": 8.76,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 5.75,
+        "风控象限调节": -11.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-13.8亿/降权)",
+        "大盘破MA60",
+        "RRG衰减期(-6)",
+        "高位高估警戒(-5)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-03",
+      "exit_date": "2026-12-17",
+      "exit_price": 1.456,
+      "sell_reason": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "516130",
+      "full_code": "sh516130",
+      "name": "消费龙头ETF华宝",
+      "group": "消费综合",
+      "role": "第7日(¥1万)·深度四维#1(94.0分)",
+      "tranche_id": 7,
+      "entry_date": "2026-12-07",
+      "budget": 5000.0,
+      "shares": 3300,
+      "entry_price": 0.746,
+      "peak_price": 0.765,
+      "cost_amount": 2461.8,
+      "entry_fee": 2.46,
+      "total_outlay": 2464.26,
+      "status": "open",
+      "buy_score": 55.6,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 42.34,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 6.55,
+        "低拥挤(10)": 9.29,
+        "大盘环境(10)": 3.4,
+        "风控象限调节": -6.0
+      },
+      "score_flags": [
+        "大盘破MA60",
+        "20日小样本折算(n=2)",
+        "RRG衰减期(-6)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-04"
+    },
+    {
+      "code": "159887",
+      "full_code": "sz159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "role": "第7日(¥1万)·深度四维#2(90.2分)",
+      "tranche_id": 7,
+      "entry_date": "2026-12-07",
+      "budget": 5071.48,
+      "shares": 3400,
+      "entry_price": 1.487,
+      "peak_price": 1.487,
+      "cost_amount": 5055.8,
+      "entry_fee": 5.06,
+      "total_outlay": 5060.86,
+      "status": "closed",
+      "buy_score": 36.3,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 40.91,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 3.4,
+        "风控象限调节": -21.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-14.6亿/降权)",
+        "大盘破MA60",
+        "20日小样本折算(n=1)",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)",
+        "高位高估警戒(-5)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-04",
+      "exit_date": "2026-12-17",
+      "exit_price": 1.456,
+      "sell_reason": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "159887",
+      "full_code": "sz159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "role": "第8日(¥1万)·买点打分#1(33.8分/C级)",
+      "tranche_id": 8,
+      "entry_date": "2026-12-08",
+      "budget": 5000.0,
+      "shares": 3300,
+      "entry_price": 1.479,
+      "peak_price": 1.48,
+      "cost_amount": 4880.7,
+      "entry_fee": 4.88,
+      "total_outlay": 4885.58,
+      "status": "closed",
+      "buy_score": 33.8,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 39.51,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 2.27,
+        "风控象限调节": -21.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-22.2亿/降权)",
+        "大盘破MA60",
+        "广度偏弱(36.2%)",
+        "20日小样本折算(n=1)",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)",
+        "高位高估警戒(-5)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-07",
+      "exit_date": "2026-12-17",
+      "exit_price": 1.456,
+      "sell_reason": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "510230",
+      "full_code": "sh510230",
+      "name": "金融ETF国泰",
+      "group": "金融综合",
+      "role": "第8日(¥1万)·买点打分#2(49.3分/C级)",
+      "tranche_id": 8,
+      "entry_date": "2026-12-08",
+      "budget": 5114.42,
+      "shares": 3700,
+      "entry_price": 1.378,
+      "peak_price": 1.378,
+      "cost_amount": 5098.6,
+      "entry_fee": 5.1,
+      "total_outlay": 5103.7,
+      "status": "closed",
+      "buy_score": 49.3,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 37.31,
+        "20日置信胜率(20)": 3.82,
+        "机构份额(15)": 15.0,
+        "低拥挤(10)": 6.87,
+        "大盘环境(10)": 2.27,
+        "风控象限调节": -16.0
+      },
+      "score_flags": [
+        "机构顺势加仓(加分)",
+        "大盘破MA60",
+        "广度偏弱(36.2%)",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-07",
+      "exit_date": "2026-12-17",
+      "exit_price": 1.347,
+      "sell_reason": "[L3均线破位防守] 连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "159887",
+      "full_code": "sz159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "role": "第9日(¥1万)·买点打分#1(33.8分/C级)",
+      "tranche_id": 9,
+      "entry_date": "2026-12-09",
+      "budget": 5000.0,
+      "shares": 3300,
+      "entry_price": 1.477,
+      "peak_price": 1.48,
+      "cost_amount": 4874.1,
+      "entry_fee": 4.87,
+      "total_outlay": 4878.97,
+      "status": "closed",
+      "buy_score": 33.8,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 39.51,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 2.27,
+        "风控象限调节": -21.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-22.2亿/降权)",
+        "大盘破MA60",
+        "广度偏弱(36.2%)",
+        "20日小样本折算(n=1)",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)",
+        "高位高估警戒(-5)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-07",
+      "exit_date": "2026-12-17",
+      "exit_price": 1.456,
+      "sell_reason": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "510230",
+      "full_code": "sh510230",
+      "name": "金融ETF国泰",
+      "group": "金融综合",
+      "role": "第9日(¥1万)·买点打分#2(45.5分/C级)",
+      "tranche_id": 9,
+      "entry_date": "2026-12-09",
+      "budget": 5121.03,
+      "shares": 3700,
+      "entry_price": 1.373,
+      "peak_price": 1.377,
+      "cost_amount": 5080.1,
+      "entry_fee": 5.08,
+      "total_outlay": 5085.18,
+      "status": "closed",
+      "buy_score": 45.5,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 37.31,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 15.0,
+        "低拥挤(10)": 6.87,
+        "大盘环境(10)": 2.27,
+        "风控象限调节": -16.0
+      },
+      "score_flags": [
+        "机构顺势加仓(加分)",
+        "大盘破MA60",
+        "广度偏弱(36.2%)",
+        "20日小样本折算(n=1)",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-07",
+      "exit_date": "2026-12-17",
+      "exit_price": 1.347,
+      "sell_reason": "[L3均线破位防守] 连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "159887",
+      "full_code": "sz159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "role": "第10日(¥1万)·买点打分#1(33.8分/C级)",
+      "tranche_id": 10,
+      "entry_date": "2026-12-10",
+      "budget": 5000.0,
+      "shares": 3300,
+      "entry_price": 1.48,
+      "peak_price": 1.48,
+      "cost_amount": 4884.0,
+      "entry_fee": 4.88,
+      "total_outlay": 4888.88,
+      "status": "closed",
+      "buy_score": 33.8,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 39.51,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 3.0,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 2.27,
+        "风控象限调节": -21.0
+      },
+      "score_flags": [
+        "行业机构逢高派发(-22.2亿/降权)",
+        "大盘破MA60",
+        "广度偏弱(36.2%)",
+        "20日小样本折算(n=1)",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)",
+        "高位高估警戒(-5)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-07",
+      "exit_date": "2026-12-17",
+      "exit_price": 1.456,
+      "sell_reason": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "510230",
+      "full_code": "sh510230",
+      "name": "金融ETF国泰",
+      "group": "金融综合",
+      "role": "第10日(¥1万)·买点打分#2(49.3分/C级)",
+      "tranche_id": 10,
+      "entry_date": "2026-12-10",
+      "budget": 5111.12,
+      "shares": 3700,
+      "entry_price": 1.377,
+      "peak_price": 1.377,
+      "cost_amount": 5094.9,
+      "entry_fee": 5.09,
+      "total_outlay": 5099.99,
+      "status": "closed",
+      "buy_score": 49.3,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 37.31,
+        "20日置信胜率(20)": 3.82,
+        "机构份额(15)": 15.0,
+        "低拥挤(10)": 6.87,
+        "大盘环境(10)": 2.27,
+        "风控象限调节": -16.0
+      },
+      "score_flags": [
+        "机构顺势加仓(加分)",
+        "大盘破MA60",
+        "广度偏弱(36.2%)",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-07",
+      "exit_date": "2026-12-17",
+      "exit_price": 1.347,
+      "sell_reason": "[L3均线破位防守] 连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "510230",
+      "full_code": "sh510230",
+      "name": "金融ETF国泰",
+      "group": "金融综合",
+      "role": "第11日(¥1万)·买点打分#1(45.5分/C级)",
+      "tranche_id": 11,
+      "entry_date": "2026-12-11",
+      "budget": 5000.0,
+      "shares": 3600,
+      "entry_price": 1.371,
+      "peak_price": 1.371,
+      "cost_amount": 4935.6,
+      "entry_fee": 4.94,
+      "total_outlay": 4940.54,
+      "status": "closed",
+      "buy_score": 45.5,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 37.31,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 15.0,
+        "低拥挤(10)": 6.87,
+        "大盘环境(10)": 2.27,
+        "风控象限调节": -16.0
+      },
+      "score_flags": [
+        "机构顺势加仓(加分)",
+        "大盘破MA60",
+        "广度偏弱(36.2%)",
+        "20日小样本折算(n=1)",
+        "RRG衰减期(-6)",
+        "现价破MA20(-10)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-07",
+      "exit_date": "2026-12-17",
+      "exit_price": 1.347,
+      "sell_reason": "[L3均线破位防守] 连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "159516",
+      "full_code": "sz159516",
+      "name": "半导体设备ETF国泰",
+      "group": "半导体",
+      "role": "第11日(¥1万)·买点打分#2(63.1分/C级)",
+      "tranche_id": 11,
+      "entry_date": "2026-12-11",
+      "budget": 5059.46,
+      "shares": 8700,
+      "entry_price": 0.578,
+      "peak_price": 0.584,
+      "cost_amount": 5028.6,
+      "entry_fee": 5.03,
+      "total_outlay": 5033.63,
+      "status": "open",
+      "buy_score": 63.1,
+      "buy_grade": "C",
+      "score_breakdown": {
+        "四维动量(45)": 40.32,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 11.23,
+        "低拥挤(10)": 7.33,
+        "大盘环境(10)": 2.27,
+        "风控象限调节": 2.0
+      },
+      "score_flags": [
+        "行业机构顺势加仓(加分)",
+        "大盘破MA60",
+        "广度偏弱(36.2%)",
+        "20日小样本折算(n=5)"
+      ],
+      "score_source": "v4.0_recalc_2026-12-07"
+    },
+    {
+      "code": "159996",
+      "full_code": "sz159996",
+      "name": "家电ETF国泰",
+      "group": "家电",
+      "role": "第12日(¥1万)·买点打分#1(65.2分/B级)",
+      "tranche_id": 12,
+      "entry_date": "2026-12-14",
+      "budget": 10000.0,
+      "shares": 6900,
+      "entry_price": 1.436,
+      "peak_price": 1.44,
+      "cost_amount": 9908.4,
+      "entry_fee": 9.91,
+      "total_outlay": 9918.31,
+      "status": "open",
+      "buy_score": 65.2,
+      "buy_grade": "B",
+      "score_breakdown": {
+        "四维动量(45)": 36.68,
+        "20日置信胜率(20)": 1.73,
+        "机构份额(15)": 10.56,
+        "低拥挤(10)": 10.0,
+        "大盘环境(10)": 2.27,
+        "风控象限调节": 4.0
+      },
+      "score_flags": [
+        "大盘破MA60",
+        "广度偏弱(36.2%)",
+        "开盘档小样本·回退全样本(n=15)",
+        "RRG领涨期(+4)",
+        "逆势领涨真主线(免熊市双重惩罚)"
+      ]
+    },
+    {
+      "code": "588100",
+      "full_code": "sh588100",
+      "name": "科创信息ETF嘉实",
+      "group": "信息科技",
+      "role": "第13日(¥1万)·买点打分#1(71.1分/B级)",
+      "tranche_id": 13,
+      "entry_date": "2026-12-16",
+      "budget": 5000.0,
+      "shares": 7100,
+      "entry_price": 0.697,
+      "peak_price": 0.698,
+      "cost_amount": 4948.7,
+      "entry_fee": 4.95,
+      "total_outlay": 4953.65,
+      "status": "open",
+      "buy_score": 71.1,
+      "buy_grade": "B",
+      "score_breakdown": {
+        "四维动量(45)": 42.34,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 15.0,
+        "低拥挤(10)": 4.74,
+        "大盘环境(10)": 7.0,
+        "风控象限调节": 2.0
+      },
+      "score_flags": [
+        "机构顺势加仓(加分)",
+        "大盘破MA60"
+      ]
+    },
+    {
+      "code": "159516",
+      "full_code": "sz159516",
+      "name": "半导体设备ETF国泰",
+      "group": "半导体",
+      "role": "第13日(¥1万)·买点打分#2(70.1分/B级)",
+      "tranche_id": 13,
+      "entry_date": "2026-12-16",
+      "budget": 5046.35,
+      "shares": 8600,
+      "entry_price": 0.584,
+      "peak_price": 0.584,
+      "cost_amount": 5022.4,
+      "entry_fee": 5.02,
+      "total_outlay": 5027.42,
+      "status": "open",
+      "buy_score": 70.1,
+      "buy_grade": "B",
+      "score_breakdown": {
+        "四维动量(45)": 42.75,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 13.81,
+        "低拥挤(10)": 4.56,
+        "大盘环境(10)": 7.0,
+        "风控象限调节": 2.0
+      },
+      "score_flags": [
+        "行业机构顺势加仓(加分)",
+        "大盘破MA60",
+        "开盘档小样本·回退平开档(n=4)"
+      ]
+    },
+    {
+      "code": "159516",
+      "full_code": "sz159516",
+      "name": "半导体设备ETF国泰",
+      "group": "半导体",
+      "role": "第14日(¥1万)·买点打分#1(70.3分/B级)",
+      "tranche_id": 14,
+      "entry_date": "2026-12-17",
+      "budget": 10000.0,
+      "shares": 17400,
+      "entry_price": 0.573,
+      "peak_price": 0.573,
+      "cost_amount": 9970.2,
+      "entry_fee": 9.97,
+      "total_outlay": 9980.17,
+      "status": "open",
+      "buy_score": 70.3,
+      "buy_grade": "B",
+      "score_breakdown": {
+        "四维动量(45)": 42.88,
+        "20日置信胜率(20)": 0.0,
+        "机构份额(15)": 12.29,
+        "低拥挤(10)": 4.1,
+        "大盘环境(10)": 7.0,
+        "风控象限调节": 4.0
+      },
+      "score_flags": [
+        "行业机构顺势加仓(加分)",
+        "大盘破MA60",
+        "20日小样本折算(n=5)",
+        "RRG领涨期(+4)"
+      ]
+    }
+  ],
+  "shadow_watch": [
+    {
+      "code": "516650",
+      "full_code": "sh516650",
+      "name": "有色金属ETF华夏",
+      "group": "有色与矿业",
+      "reason": "原初版高胜率对照标的（20日胜率80%），同步跟踪",
+      "entry_price": 1.345
+    },
+    {
+      "code": "159887",
+      "full_code": "sz159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "reason": "四维×胜率双高对照标的（胜率69.2%），同步跟踪",
+      "entry_price": 1.499
+    }
+  ],
+  "cash": 61790.03,
+  "trades": [
+    {
+      "time": "2026-11-27T15:12:51+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 1,
+      "amount": 10000.0,
+      "note": "2026-11-27 有达标推荐，自动补充当日 ¥10,000 本金"
+    },
+    {
+      "time": "2026-11-27T15:12:51+08:00",
+      "action": "BUY",
+      "day_seq": 1,
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.145,
+      "shares": 4300,
+      "amount": 4923.5,
+      "fee": 4.92,
+      "note": "第1日自动补资建仓（深度四维#1，免5按10bp计费）",
+      "buy_score": 56.1,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-11-27T15:12:51+08:00",
+      "action": "BUY",
+      "day_seq": 1,
+      "code": "512690",
+      "name": "酒ETF鹏华",
+      "price": 0.437,
+      "shares": 11500,
+      "amount": 5025.5,
+      "fee": 5.03,
+      "note": "第1日自动补资建仓（深度四维#2，免5按10bp计费）",
+      "buy_score": 49.0,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-11-30T10:03:59+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 2,
+      "amount": 10000.0,
+      "note": "2026-11-30 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-11-30T10:03:59+08:00",
+      "action": "BUY",
+      "day_seq": 2,
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.138,
+      "shares": 4300,
+      "amount": 4893.4,
+      "fee": 4.89,
+      "note": "第2日自动补资买入（深度四维#1，免5按10bp计费）",
+      "buy_score": 46.1,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-11-30T10:03:59+08:00",
+      "action": "BUY",
+      "day_seq": 2,
+      "code": "512690",
+      "name": "酒ETF鹏华",
+      "price": 0.431,
+      "shares": 11800,
+      "amount": 5085.8,
+      "fee": 5.09,
+      "note": "第2日自动补资买入（深度四维#2，免5按10bp计费）",
+      "buy_score": 49.0,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-01T15:14:42+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 3,
+      "amount": 10000.0,
+      "note": "2026-12-01 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-01T15:14:42+08:00",
+      "action": "BUY",
+      "day_seq": 3,
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.148,
+      "shares": 4300,
+      "amount": 4936.4,
+      "fee": 4.94,
+      "note": "第3日自动补资买入（深度四维#1，免5按10bp计费）",
+      "buy_score": 60.0,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-01T15:14:42+08:00",
+      "action": "BUY",
+      "day_seq": 3,
+      "code": "516820",
+      "name": "医疗创新ETF平安",
+      "price": 0.345,
+      "shares": 14600,
+      "amount": 5037.0,
+      "fee": 5.04,
+      "note": "第3日自动补资买入（深度四维#2，免5按10bp计费）",
+      "buy_score": 43.9,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-02T14:46:34+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 4,
+      "amount": 10000.0,
+      "note": "2026-12-02 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-02T14:46:34+08:00",
+      "action": "BUY",
+      "day_seq": 4,
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.147,
+      "shares": 4300,
+      "amount": 4932.1,
+      "fee": 4.93,
+      "note": "第4日自动补资买入（深度四维#1，免5按10bp计费）",
+      "buy_score": 60.0,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-02T14:46:34+08:00",
+      "action": "BUY",
+      "day_seq": 4,
+      "code": "516820",
+      "name": "医疗创新ETF平安",
+      "price": 0.343,
+      "shares": 14700,
+      "amount": 5042.1,
+      "fee": 5.04,
+      "note": "第4日自动补资买入（深度四维#2，免5按10bp计费）",
+      "buy_score": 43.9,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-03T17:16:49+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 5,
+      "amount": 10000.0,
+      "note": "2026-12-03 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-03T17:16:49+08:00",
+      "action": "BUY",
+      "day_seq": 5,
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.145,
+      "shares": 4300,
+      "amount": 4923.5,
+      "fee": 4.92,
+      "note": "第5日自动补资买入（深度四维#1，免5按10bp计费）",
+      "buy_score": 60.0,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-03T17:16:49+08:00",
+      "action": "BUY",
+      "day_seq": 5,
+      "code": "516820",
+      "name": "医疗创新ETF平安",
+      "price": 0.349,
+      "shares": 14500,
+      "amount": 5060.5,
+      "fee": 5.06,
+      "note": "第5日自动补资买入（深度四维#2，免5按10bp计费）",
+      "buy_score": 53.9,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-04T14:46:27+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 6,
+      "amount": 10000.0,
+      "note": "2026-12-04 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-04T14:46:27+08:00",
+      "action": "BUY",
+      "day_seq": 6,
+      "code": "516130",
+      "name": "消费龙头ETF华宝",
+      "price": 0.731,
+      "shares": 6800,
+      "amount": 4970.8,
+      "fee": 4.97,
+      "note": "第6日自动补资买入（深度四维#1，免5按10bp计费）",
+      "buy_score": 57.8,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-04T14:46:27+08:00",
+      "action": "BUY",
+      "day_seq": 6,
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.489,
+      "shares": 3300,
+      "amount": 4913.7,
+      "fee": 4.91,
+      "note": "第6日自动补资买入（深度四维#2，免5按10bp计费）",
+      "buy_score": 57.1,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-07T14:46:27+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 7,
+      "amount": 10000.0,
+      "note": "2026-12-07 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-07T14:46:27+08:00",
+      "action": "BUY",
+      "day_seq": 7,
+      "code": "516130",
+      "name": "消费龙头ETF华宝",
+      "price": 0.746,
+      "shares": 6600,
+      "amount": 4923.6,
+      "fee": 4.92,
+      "note": "第7日自动补资买入（深度四维#1，免5按10bp计费）",
+      "buy_score": 55.6,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-07T14:46:27+08:00",
+      "action": "BUY",
+      "day_seq": 7,
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.487,
+      "shares": 3400,
+      "amount": 5055.8,
+      "fee": 5.06,
+      "note": "第7日自动补资买入（深度四维#2，免5按10bp计费）",
+      "buy_score": 36.3,
+      "buy_grade": "C"
+    },
+    {
+      "time": "2026-12-08T14:46:41+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 8,
+      "amount": 10000.0,
+      "note": "2026-12-08 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-08T14:46:41+08:00",
+      "action": "BUY",
+      "day_seq": 8,
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.479,
+      "shares": 3300,
+      "amount": 4880.7,
+      "fee": 4.88,
+      "buy_score": 33.8,
+      "buy_grade": "C",
+      "note": "第8日自动补资买入（买点打分 33.8/C级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-08T14:46:41+08:00",
+      "action": "BUY",
+      "day_seq": 8,
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "price": 1.378,
+      "shares": 3700,
+      "amount": 5098.6,
+      "fee": 5.1,
+      "buy_score": 49.3,
+      "buy_grade": "C",
+      "note": "第8日自动补资买入（买点打分 49.3/C级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-09T14:46:41+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 9,
+      "amount": 10000.0,
+      "note": "2026-12-09 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-09T14:46:41+08:00",
+      "action": "BUY",
+      "day_seq": 9,
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.477,
+      "shares": 3300,
+      "amount": 4874.1,
+      "fee": 4.87,
+      "buy_score": 33.8,
+      "buy_grade": "C",
+      "note": "第9日自动补资买入（买点打分 33.8/C级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-09T14:46:41+08:00",
+      "action": "BUY",
+      "day_seq": 9,
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "price": 1.373,
+      "shares": 3700,
+      "amount": 5080.1,
+      "fee": 5.08,
+      "buy_score": 45.5,
+      "buy_grade": "C",
+      "note": "第9日自动补资买入（买点打分 45.5/C级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-10T14:46:43+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 10,
+      "amount": 10000.0,
+      "note": "2026-12-10 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-10T14:46:43+08:00",
+      "action": "BUY",
+      "day_seq": 10,
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.48,
+      "shares": 3300,
+      "amount": 4884.0,
+      "fee": 4.88,
+      "buy_score": 33.8,
+      "buy_grade": "C",
+      "note": "第10日自动补资买入（买点打分 33.8/C级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-10T14:46:43+08:00",
+      "action": "BUY",
+      "day_seq": 10,
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "price": 1.377,
+      "shares": 3700,
+      "amount": 5094.9,
+      "fee": 5.09,
+      "buy_score": 49.3,
+      "buy_grade": "C",
+      "note": "第10日自动补资买入（买点打分 49.3/C级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-11T14:46:26+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 11,
+      "amount": 10000.0,
+      "note": "2026-12-11 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-11T14:46:26+08:00",
+      "action": "BUY",
+      "day_seq": 11,
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "price": 1.371,
+      "shares": 3600,
+      "amount": 4935.6,
+      "fee": 4.94,
+      "buy_score": 45.5,
+      "buy_grade": "C",
+      "note": "第11日自动补资买入（买点打分 45.5/C级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-11T14:46:26+08:00",
+      "action": "BUY",
+      "day_seq": 11,
+      "code": "159516",
+      "name": "半导体设备ETF国泰",
+      "price": 0.578,
+      "shares": 8700,
+      "amount": 5028.6,
+      "fee": 5.03,
+      "buy_score": 63.1,
+      "buy_grade": "C",
+      "note": "第11日自动补资买入（买点打分 63.1/C级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-14T14:46:22+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 12,
+      "amount": 10000.0,
+      "note": "2026-12-14 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-14T14:46:22+08:00",
+      "action": "BUY",
+      "day_seq": 12,
+      "code": "159996",
+      "name": "家电ETF国泰",
+      "price": 1.436,
+      "shares": 6900,
+      "amount": 9908.4,
+      "fee": 9.91,
+      "buy_score": 65.2,
+      "buy_grade": "B",
+      "note": "第12日自动补资买入（买点打分 65.2/B级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-16T14:46:23+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 13,
+      "amount": 10000.0,
+      "note": "2026-12-16 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-16T14:46:23+08:00",
+      "action": "BUY",
+      "day_seq": 13,
+      "code": "588100",
+      "name": "科创信息ETF嘉实",
+      "price": 0.697,
+      "shares": 7100,
+      "amount": 4948.7,
+      "fee": 4.95,
+      "buy_score": 71.1,
+      "buy_grade": "B",
+      "note": "第13日自动补资买入（买点打分 71.1/B级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-16T14:46:23+08:00",
+      "action": "BUY",
+      "day_seq": 13,
+      "code": "159516",
+      "name": "半导体设备ETF国泰",
+      "price": 0.584,
+      "shares": 8600,
+      "amount": 5022.4,
+      "fee": 5.02,
+      "buy_score": 70.1,
+      "buy_grade": "B",
+      "note": "第13日自动补资买入（买点打分 70.1/B级，免5按10bp计费）"
+    },
+    {
+      "time": "2026-12-17T14:13:53+08:00",
+      "action": "SELL",
+      "layer": "L3均线破位防守",
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.456,
+      "shares": 3300,
+      "amount": 4804.8,
+      "fee": 4.8,
+      "realized_pnl": -118.61,
+      "note": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "time": "2026-12-17T14:13:53+08:00",
+      "action": "SELL",
+      "layer": "L3均线破位防守",
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.456,
+      "shares": 3400,
+      "amount": 4950.4,
+      "fee": 4.95,
+      "realized_pnl": -115.41,
+      "note": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "time": "2026-12-17T14:13:53+08:00",
+      "action": "SELL",
+      "layer": "L3均线破位防守",
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.456,
+      "shares": 3300,
+      "amount": 4804.8,
+      "fee": 4.8,
+      "realized_pnl": -85.58,
+      "note": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "time": "2026-12-17T14:13:53+08:00",
+      "action": "SELL",
+      "layer": "L3均线破位防守",
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "price": 1.347,
+      "shares": 3700,
+      "amount": 4983.9,
+      "fee": 4.98,
+      "realized_pnl": -124.78,
+      "note": "[L3均线破位防守] 连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "time": "2026-12-17T14:13:53+08:00",
+      "action": "SELL",
+      "layer": "L3均线破位防守",
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.456,
+      "shares": 3300,
+      "amount": 4804.8,
+      "fee": 4.8,
+      "realized_pnl": -78.97,
+      "note": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "time": "2026-12-17T14:13:53+08:00",
+      "action": "SELL",
+      "layer": "L3均线破位防守",
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "price": 1.347,
+      "shares": 3700,
+      "amount": 4983.9,
+      "fee": 4.98,
+      "realized_pnl": -106.26,
+      "note": "[L3均线破位防守] 连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "time": "2026-12-17T14:13:53+08:00",
+      "action": "SELL",
+      "layer": "L3均线破位防守",
+      "code": "159887",
+      "name": "银行ETF富国",
+      "price": 1.456,
+      "shares": 3300,
+      "amount": 4804.8,
+      "fee": 4.8,
+      "realized_pnl": -88.88,
+      "note": "[L3均线破位防守] 连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "time": "2026-12-17T14:13:53+08:00",
+      "action": "SELL",
+      "layer": "L3均线破位防守",
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "price": 1.347,
+      "shares": 3700,
+      "amount": 4983.9,
+      "fee": 4.98,
+      "realized_pnl": -121.07,
+      "note": "[L3均线破位防守] 连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "time": "2026-12-17T14:13:53+08:00",
+      "action": "SELL",
+      "layer": "L3均线破位防守",
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "price": 1.347,
+      "shares": 3600,
+      "amount": 4849.2,
+      "fee": 4.85,
+      "realized_pnl": -96.19,
+      "note": "[L3均线破位防守] 连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "time": "2026-12-17T14:46:22+08:00",
+      "action": "SELL_PARTIAL",
+      "layer": "L2行业集中度削峰",
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.184,
+      "shares": 2100,
+      "amount": 2486.4,
+      "fee": 2.49,
+      "realized_pnl": 77.01,
+      "note": "[L2行业集中度削峰] 行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "time": "2026-12-17T14:46:22+08:00",
+      "action": "SELL_PARTIAL",
+      "layer": "L2行业集中度削峰",
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.184,
+      "shares": 2100,
+      "amount": 2486.4,
+      "fee": 2.49,
+      "realized_pnl": 91.72,
+      "note": "[L2行业集中度削峰] 行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "time": "2026-12-17T14:46:22+08:00",
+      "action": "SELL_PARTIAL",
+      "layer": "L2行业集中度削峰",
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.184,
+      "shares": 2100,
+      "amount": 2486.4,
+      "fee": 2.49,
+      "realized_pnl": 70.7,
+      "note": "[L2行业集中度削峰] 行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "time": "2026-12-17T14:46:22+08:00",
+      "action": "SELL_PARTIAL",
+      "layer": "L2行业集中度削峰",
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.184,
+      "shares": 2100,
+      "amount": 2486.4,
+      "fee": 2.49,
+      "realized_pnl": 72.8,
+      "note": "[L2行业集中度削峰] 行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "time": "2026-12-17T14:46:22+08:00",
+      "action": "SELL_PARTIAL",
+      "layer": "L2行业集中度削峰",
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "price": 1.184,
+      "shares": 2100,
+      "amount": 2486.4,
+      "fee": 2.49,
+      "realized_pnl": 77.01,
+      "note": "[L2行业集中度削峰] 行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "time": "2026-12-17T14:46:22+08:00",
+      "action": "SELL_PARTIAL",
+      "layer": "L2行业集中度削峰",
+      "code": "516130",
+      "name": "消费龙头ETF华宝",
+      "price": 0.752,
+      "shares": 3400,
+      "amount": 2556.8,
+      "fee": 2.56,
+      "realized_pnl": 66.35,
+      "note": "[L2行业集中度削峰] 行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "time": "2026-12-17T14:46:22+08:00",
+      "action": "SELL_PARTIAL",
+      "layer": "L2行业集中度削峰",
+      "code": "516130",
+      "name": "消费龙头ETF华宝",
+      "price": 0.752,
+      "shares": 3300,
+      "amount": 2481.6,
+      "fee": 2.48,
+      "realized_pnl": 14.86,
+      "note": "[L2行业集中度削峰] 行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "time": "2026-12-17T14:46:22+08:00",
+      "action": "DEPOSIT",
+      "day_seq": 14,
+      "amount": 10000.0,
+      "note": "2026-12-17 有达标推荐，自动补充当日 ¥10000 本金"
+    },
+    {
+      "time": "2026-12-17T14:46:22+08:00",
+      "action": "BUY",
+      "day_seq": 14,
+      "code": "159516",
+      "name": "半导体设备ETF国泰",
+      "price": 0.573,
+      "shares": 17400,
+      "amount": 9970.2,
+      "fee": 9.97,
+      "buy_score": 70.3,
+      "buy_grade": "B",
+      "note": "第14日自动补资买入（买点打分 70.3/B级，免5按10bp计费）"
+    }
+  ],
+  "nav_history": [
+    {
+      "date": "2026-11-27",
+      "updated_at": "2026-11-27T16:23:38+08:00",
+      "holding_days": 0,
+      "total_contributed": 10000.0,
+      "funded_days": 1,
+      "cash": 41.05,
+      "market_value": 9949.0,
+      "total_equity": 9990.05,
+      "return_pct": -0.1,
+      "bench_price": 4.162,
+      "bench_return_pct": 0.0,
+      "excess_pct": -0.1,
+      "prices": {
+        "515650": 1.145,
+        "512690": 0.437,
+        "516650": 1.345,
+        "159887": 1.499
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30T17:28:54+08:00",
+      "holding_days": 1,
+      "total_contributed": 20000.0,
+      "funded_days": 2,
+      "cash": 51.87,
+      "market_value": 20005.8,
+      "total_equity": 20057.67,
+      "return_pct": 0.29,
+      "bench_price": 4.183,
+      "bench_return_pct": 0.5,
+      "excess_pct": -0.21,
+      "prices": {
+        "515650": 1.145,
+        "512690": 0.436,
+        "516650": 1.361,
+        "159887": 1.478
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "updated_at": "2026-12-02T08:51:27+08:00",
+      "holding_days": 2,
+      "total_contributed": 30000.0,
+      "funded_days": 3,
+      "cash": 2568.29,
+      "market_value": 27572.6,
+      "total_equity": 30140.89,
+      "return_pct": 0.47,
+      "bench_price": 4.159,
+      "bench_return_pct": -0.07,
+      "excess_pct": 0.54,
+      "prices": {
+        "515650": 1.148,
+        "512690": 0.439,
+        "516820": 0.345,
+        "516650": 1.376,
+        "159887": 1.487
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "updated_at": "2026-12-02T16:38:54+08:00",
+      "holding_days": 3,
+      "total_contributed": 40000.0,
+      "funded_days": 4,
+      "cash": 7396.7,
+      "market_value": 32902.3,
+      "total_equity": 40299.0,
+      "return_pct": 0.75,
+      "bench_price": 4.151,
+      "bench_return_pct": -0.26,
+      "excess_pct": 1.01,
+      "prices": {
+        "515650": 1.15,
+        "512690": 0.449,
+        "516820": 0.343,
+        "516650": 1.366,
+        "159887": 1.483
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "updated_at": "2026-12-04T08:45:43+08:00",
+      "holding_days": 4,
+      "total_contributed": 50000.0,
+      "funded_days": 5,
+      "cash": 17351.57,
+      "market_value": 32853.6,
+      "total_equity": 50205.17,
+      "return_pct": 0.41,
+      "bench_price": 4.129,
+      "bench_return_pct": -0.79,
+      "excess_pct": 1.2,
+      "prices": {
+        "515650": 1.148,
+        "512690": 0.448,
+        "516820": 0.344,
+        "516650": 1.376,
+        "159887": 1.477
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "updated_at": "2026-12-04T16:54:05+08:00",
+      "holding_days": 5,
+      "total_contributed": 60000.0,
+      "funded_days": 6,
+      "cash": 27394.96,
+      "market_value": 33263.8,
+      "total_equity": 60658.76,
+      "return_pct": 1.1,
+      "bench_price": 4.08,
+      "bench_return_pct": -1.97,
+      "excess_pct": 3.07,
+      "prices": {
+        "515650": 1.169,
+        "512690": 0.459,
+        "516820": 0.343,
+        "516130": 0.734,
+        "159887": 1.495,
+        "516650": 1.322
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "updated_at": "2026-12-08T08:53:28+08:00",
+      "holding_days": 6,
+      "total_contributed": 70000.0,
+      "funded_days": 7,
+      "cash": 206.58,
+      "market_value": 72180.7,
+      "total_equity": 72387.28,
+      "return_pct": 3.41,
+      "bench_price": 4.063,
+      "bench_return_pct": -2.38,
+      "excess_pct": 5.79,
+      "prices": {
+        "515650": 1.201,
+        "512690": 0.478,
+        "516820": 0.348,
+        "516130": 0.747,
+        "159887": 1.488,
+        "516650": 1.326
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "updated_at": "2026-12-08T16:22:52+08:00",
+      "holding_days": 7,
+      "total_contributed": 80000.0,
+      "funded_days": 8,
+      "cash": 217.3,
+      "market_value": 81997.7,
+      "total_equity": 82215.0,
+      "return_pct": 2.77,
+      "bench_price": 4.088,
+      "bench_return_pct": -1.78,
+      "excess_pct": 4.55,
+      "prices": {
+        "515650": 1.194,
+        "512690": 0.474,
+        "516820": 0.353,
+        "516130": 0.743,
+        "159887": 1.477,
+        "510230": 1.377,
+        "516650": 1.377
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "updated_at": "2026-12-09T17:50:00+08:00",
+      "holding_days": 8,
+      "total_contributed": 90000.0,
+      "funded_days": 9,
+      "cash": 253.15,
+      "market_value": 91420.3,
+      "total_equity": 91673.45,
+      "return_pct": 1.86,
+      "bench_price": 4.069,
+      "bench_return_pct": -2.23,
+      "excess_pct": 4.09,
+      "prices": {
+        "515650": 1.184,
+        "512690": 0.472,
+        "516820": 0.349,
+        "516130": 0.741,
+        "159887": 1.473,
+        "510230": 1.373,
+        "516650": 1.366
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "updated_at": "2026-12-10T16:57:10+08:00",
+      "holding_days": 9,
+      "total_contributed": 100000.0,
+      "funded_days": 10,
+      "cash": 264.28,
+      "market_value": 102393.4,
+      "total_equity": 102657.68,
+      "return_pct": 2.66,
+      "bench_price": 4.093,
+      "bench_return_pct": -1.66,
+      "excess_pct": 4.32,
+      "prices": {
+        "515650": 1.203,
+        "512690": 0.485,
+        "516820": 0.351,
+        "516130": 0.746,
+        "159887": 1.481,
+        "510230": 1.376,
+        "516650": 1.385
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "updated_at": "2026-12-14T09:06:37+08:00",
+      "holding_days": 10,
+      "total_contributed": 110000.0,
+      "funded_days": 11,
+      "cash": 290.11,
+      "market_value": 112567.9,
+      "total_equity": 112858.01,
+      "return_pct": 2.6,
+      "bench_price": 4.067,
+      "bench_return_pct": -2.28,
+      "excess_pct": 4.88,
+      "prices": {
+        "515650": 1.213,
+        "512690": 0.482,
+        "516820": 0.351,
+        "516130": 0.756,
+        "159887": 1.48,
+        "510230": 1.373,
+        "159516": 0.575,
+        "516650": 1.352
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "updated_at": "2026-12-14T16:20:44+08:00",
+      "holding_days": 11,
+      "total_contributed": 120000.0,
+      "funded_days": 12,
+      "cash": 371.8,
+      "market_value": 122351.1,
+      "total_equity": 122722.9,
+      "return_pct": 2.27,
+      "bench_price": 4.07,
+      "bench_return_pct": -2.21,
+      "excess_pct": 4.48,
+      "prices": {
+        "515650": 1.215,
+        "512690": 0.484,
+        "516820": 0.352,
+        "516130": 0.759,
+        "159887": 1.471,
+        "510230": 1.367,
+        "159516": 0.564,
+        "159996": 1.441,
+        "516650": 1.367
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "updated_at": "2026-12-16T08:51:05+08:00",
+      "holding_days": 12,
+      "total_contributed": 120000.0,
+      "funded_days": 12,
+      "cash": 371.8,
+      "market_value": 121981.4,
+      "total_equity": 122353.2,
+      "return_pct": 1.96,
+      "bench_price": 4.065,
+      "bench_return_pct": -2.33,
+      "excess_pct": 4.29,
+      "prices": {
+        "515650": 1.215,
+        "512690": 0.476,
+        "516820": 0.35,
+        "516130": 0.764,
+        "159887": 1.464,
+        "510230": 1.352,
+        "159516": 0.584,
+        "159996": 1.441,
+        "516650": 1.365
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "updated_at": "2026-12-17T09:03:49+08:00",
+      "holding_days": 13,
+      "total_contributed": 130000.0,
+      "funded_days": 13,
+      "cash": 390.73,
+      "market_value": 131083.6,
+      "total_equity": 131474.33,
+      "return_pct": 1.13,
+      "bench_price": 4.071,
+      "bench_return_pct": -2.19,
+      "excess_pct": 3.32,
+      "prices": {
+        "515650": 1.192,
+        "512690": 0.469,
+        "516820": 0.351,
+        "516130": 0.757,
+        "159887": 1.463,
+        "510230": 1.353,
+        "159516": 0.582,
+        "159996": 1.426,
+        "588100": 0.694,
+        "516650": 1.364
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "updated_at": "2026-12-17T17:01:20+08:00",
+      "holding_days": 14,
+      "total_contributed": 140000.0,
+      "funded_days": 14,
+      "cash": 61790.03,
+      "market_value": 78730.6,
+      "total_equity": 140520.63,
+      "return_pct": 0.37,
+      "bench_price": 4.069,
+      "bench_return_pct": -2.23,
+      "excess_pct": 2.6,
+      "prices": {
+        "515650": 1.184,
+        "512690": 0.465,
+        "516820": 0.347,
+        "516130": 0.754,
+        "159516": 0.572,
+        "159996": 1.429,
+        "588100": 0.692,
+        "516650": 1.375,
+        "159887": 1.461
+      }
+    }
+  ],
+  "sell_rules": [
+    "【L1大盘层】沪深300<MA60且广度<30%时，自动清出所有浮亏或破MA20短线仓",
+    "【L2组合层】组合盈利≥+8%后回撤3.5%全舱减半锁利；总回撤≤-6%先卖最弱仓；单行业>35%削峰；RRG落后期且浮亏汰弱",
+    "【L3单票分批层·7年实证最优】浮盈+12%先卖50%锁利、余仓上移保本线；连2日破MA20拐头/过热(+18%&拥挤≥90%)/满20日清仓"
+  ],
+  "closed_positions": [
+    {
+      "code": "159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "entry_date": "2026-12-04",
+      "exit_date": "2026-12-17",
+      "days_held": 9,
+      "shares": 3300,
+      "sell_type": "清仓卖出",
+      "layer": "L3均线破位防守",
+      "entry_price": 1.489,
+      "exit_price": 1.456,
+      "realized_pnl": -118.61,
+      "realized_ret_pct": -2.41,
+      "sell_reason": "连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "entry_date": "2026-12-07",
+      "exit_date": "2026-12-17",
+      "days_held": 8,
+      "shares": 3400,
+      "sell_type": "清仓卖出",
+      "layer": "L3均线破位防守",
+      "entry_price": 1.487,
+      "exit_price": 1.456,
+      "realized_pnl": -115.41,
+      "realized_ret_pct": -2.28,
+      "sell_reason": "连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "entry_date": "2026-12-08",
+      "exit_date": "2026-12-17",
+      "days_held": 7,
+      "shares": 3300,
+      "sell_type": "清仓卖出",
+      "layer": "L3均线破位防守",
+      "entry_price": 1.479,
+      "exit_price": 1.456,
+      "realized_pnl": -85.58,
+      "realized_ret_pct": -1.75,
+      "sell_reason": "连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "group": "金融综合",
+      "entry_date": "2026-12-08",
+      "exit_date": "2026-12-17",
+      "days_held": 7,
+      "shares": 3700,
+      "sell_type": "清仓卖出",
+      "layer": "L3均线破位防守",
+      "entry_price": 1.378,
+      "exit_price": 1.347,
+      "realized_pnl": -124.78,
+      "realized_ret_pct": -2.44,
+      "sell_reason": "连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "entry_date": "2026-12-09",
+      "exit_date": "2026-12-17",
+      "days_held": 6,
+      "shares": 3300,
+      "sell_type": "清仓卖出",
+      "layer": "L3均线破位防守",
+      "entry_price": 1.477,
+      "exit_price": 1.456,
+      "realized_pnl": -78.97,
+      "realized_ret_pct": -1.62,
+      "sell_reason": "连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "group": "金融综合",
+      "entry_date": "2026-12-09",
+      "exit_date": "2026-12-17",
+      "days_held": 6,
+      "shares": 3700,
+      "sell_type": "清仓卖出",
+      "layer": "L3均线破位防守",
+      "entry_price": 1.373,
+      "exit_price": 1.347,
+      "realized_pnl": -106.26,
+      "realized_ret_pct": -2.09,
+      "sell_reason": "连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "159887",
+      "name": "银行ETF富国",
+      "group": "银行",
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-17",
+      "days_held": 5,
+      "shares": 3300,
+      "sell_type": "清仓卖出",
+      "layer": "L3均线破位防守",
+      "entry_price": 1.48,
+      "exit_price": 1.456,
+      "realized_pnl": -88.88,
+      "realized_ret_pct": -1.82,
+      "sell_reason": "连续2日破MA20(1.488)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "group": "金融综合",
+      "entry_date": "2026-12-10",
+      "exit_date": "2026-12-17",
+      "days_held": 5,
+      "shares": 3700,
+      "sell_type": "清仓卖出",
+      "layer": "L3均线破位防守",
+      "entry_price": 1.377,
+      "exit_price": 1.347,
+      "realized_pnl": -121.07,
+      "realized_ret_pct": -2.37,
+      "sell_reason": "连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "group": "金融综合",
+      "entry_date": "2026-12-11",
+      "exit_date": "2026-12-17",
+      "days_held": 4,
+      "shares": 3600,
+      "sell_type": "清仓卖出",
+      "layer": "L3均线破位防守",
+      "entry_price": 1.371,
+      "exit_price": 1.347,
+      "realized_pnl": -96.19,
+      "realized_ret_pct": -1.95,
+      "sell_reason": "连续2日破MA20(1.380)且MA20 5日斜率转负，自动防守卖出"
+    },
+    {
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "entry_date": "2026-11-27",
+      "exit_date": "2026-12-17",
+      "days_held": 14,
+      "shares": 2100,
+      "sell_type": "分批减仓",
+      "layer": "L2行业集中度削峰",
+      "entry_price": 1.145,
+      "exit_price": 1.184,
+      "realized_pnl": 77.01,
+      "realized_ret_pct": 3.2,
+      "sell_reason": "行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "entry_date": "2026-11-30",
+      "exit_date": "2026-12-17",
+      "days_held": 13,
+      "shares": 2100,
+      "sell_type": "分批减仓",
+      "layer": "L2行业集中度削峰",
+      "entry_price": 1.138,
+      "exit_price": 1.184,
+      "realized_pnl": 91.72,
+      "realized_ret_pct": 3.83,
+      "sell_reason": "行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "entry_date": "2026-12-01",
+      "exit_date": "2026-12-17",
+      "days_held": 12,
+      "shares": 2100,
+      "sell_type": "分批减仓",
+      "layer": "L2行业集中度削峰",
+      "entry_price": 1.148,
+      "exit_price": 1.184,
+      "realized_pnl": 70.7,
+      "realized_ret_pct": 2.93,
+      "sell_reason": "行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "entry_date": "2026-12-02",
+      "exit_date": "2026-12-17",
+      "days_held": 11,
+      "shares": 2100,
+      "sell_type": "分批减仓",
+      "layer": "L2行业集中度削峰",
+      "entry_price": 1.147,
+      "exit_price": 1.184,
+      "realized_pnl": 72.8,
+      "realized_ret_pct": 3.02,
+      "sell_reason": "行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "code": "515650",
+      "name": "消费50ETF富国",
+      "group": "消费综合",
+      "entry_date": "2026-12-03",
+      "exit_date": "2026-12-17",
+      "days_held": 10,
+      "shares": 2100,
+      "sell_type": "分批减仓",
+      "layer": "L2行业集中度削峰",
+      "entry_price": 1.145,
+      "exit_price": 1.184,
+      "realized_pnl": 77.01,
+      "realized_ret_pct": 3.2,
+      "sell_reason": "行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "code": "516130",
+      "name": "消费龙头ETF华宝",
+      "group": "消费综合",
+      "entry_date": "2026-12-04",
+      "exit_date": "2026-12-17",
+      "days_held": 9,
+      "shares": 3400,
+      "sell_type": "分批减仓",
+      "layer": "L2行业集中度削峰",
+      "entry_price": 0.731,
+      "exit_price": 0.752,
+      "realized_pnl": 66.35,
+      "realized_ret_pct": 2.67,
+      "sell_reason": "行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    },
+    {
+      "code": "516130",
+      "name": "消费龙头ETF华宝",
+      "group": "消费综合",
+      "entry_date": "2026-12-07",
+      "exit_date": "2026-12-17",
+      "days_held": 8,
+      "shares": 3300,
+      "sell_type": "分批减仓",
+      "layer": "L2行业集中度削峰",
+      "entry_price": 0.746,
+      "exit_price": 0.752,
+      "realized_pnl": 14.86,
+      "realized_ret_pct": 0.6,
+      "sell_reason": "行业「消费综合」占组合市值41.2%超限，自动削峰减仓50%"
+    }
+  ],
+  "realized_stats": {
+    "count": 16,
+    "wins": 7,
+    "win_rate_pct": 43.8,
+    "realized_pnl": -465.3
+  },
+  "portfolio_risk_state": {
+    "peak_return_pct": 3.24,
+    "last_checked": "2026-12-17T14:46:22+08:00",
+    "layer1_system_bear": false
+  },
+  "daily_score_log": [
+    {
+      "date": "2026-11-27",
+      "day_seq": 1,
+      "avg_buy_score": 52.5,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 3.3,
+      "hs300_above_ma60": false,
+      "score_source": "backfilled_mkt_2026-11-26",
+      "picks": [
+        {
+          "code": "515650",
+          "name": "消费50ETF富国",
+          "group": "消费综合",
+          "buy_score": 56.1,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 43.52,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 5.54,
+            "大盘环境(10)": 0.0,
+            "风控象限调节": 4.0
+          },
+          "flags": [
+            "行业机构逢高派发(-6.9亿/降权)",
+            "大盘破MA60",
+            "广度偏弱(3.3%)",
+            "20日小样本折算(n=4)",
+            "RRG领涨期(+4)"
+          ]
+        },
+        {
+          "code": "512690",
+          "name": "酒ETF鹏华",
+          "group": "食品饮料",
+          "buy_score": 49.0,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 41.98,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 0.0,
+            "风控象限调节": -6.0
+          },
+          "flags": [
+            "机构逢高派发(降权)",
+            "大盘破MA60",
+            "广度偏弱(3.3%)",
+            "20日小样本折算(n=1)",
+            "RRG领涨期(+4)",
+            "现价破MA20(-10)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-11-30",
+      "day_seq": 2,
+      "avg_buy_score": 47.5,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 3.3,
+      "hs300_above_ma60": false,
+      "score_source": "backfilled_mkt_2026-11-26",
+      "picks": [
+        {
+          "code": "515650",
+          "name": "消费50ETF富国",
+          "group": "消费综合",
+          "buy_score": 46.1,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 43.52,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 5.54,
+            "大盘环境(10)": 0.0,
+            "风控象限调节": -6.0
+          },
+          "flags": [
+            "行业机构逢高派发(-6.9亿/降权)",
+            "大盘破MA60",
+            "广度偏弱(3.3%)",
+            "20日小样本折算(n=4)",
+            "RRG领涨期(+4)",
+            "现价破MA20(-10)"
+          ]
+        },
+        {
+          "code": "512690",
+          "name": "酒ETF鹏华",
+          "group": "食品饮料",
+          "buy_score": 49.0,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 41.98,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 0.0,
+            "风控象限调节": -6.0
+          },
+          "flags": [
+            "机构逢高派发(降权)",
+            "大盘破MA60",
+            "广度偏弱(3.3%)",
+            "RRG领涨期(+4)",
+            "现价破MA20(-10)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-01",
+      "day_seq": 3,
+      "avg_buy_score": 52.0,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 54.0,
+      "hs300_above_ma60": false,
+      "score_source": "backfilled_mkt_2026-11-30",
+      "picks": [
+        {
+          "code": "515650",
+          "name": "消费50ETF富国",
+          "group": "消费综合",
+          "buy_score": 60.0,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 42.26,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 5.98,
+            "大盘环境(10)": 4.76,
+            "风控象限调节": 4.0
+          },
+          "flags": [
+            "行业机构逢高派发(-11.5亿/降权)",
+            "大盘破MA60",
+            "20日小样本折算(n=4)",
+            "RRG领涨期(+4)"
+          ]
+        },
+        {
+          "code": "516820",
+          "name": "医疗创新ETF平安",
+          "group": "医药医疗",
+          "buy_score": 43.9,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 38.34,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 6.83,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 4.76,
+            "风控象限调节": -16.0
+          },
+          "flags": [
+            "大盘破MA60",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-02",
+      "day_seq": 4,
+      "avg_buy_score": 52.0,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 54.0,
+      "hs300_above_ma60": false,
+      "score_source": "backfilled_mkt_2026-11-30",
+      "picks": [
+        {
+          "code": "515650",
+          "name": "消费50ETF富国",
+          "group": "消费综合",
+          "buy_score": 60.0,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 42.26,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 5.98,
+            "大盘环境(10)": 4.76,
+            "风控象限调节": 4.0
+          },
+          "flags": [
+            "行业机构逢高派发(-11.5亿/降权)",
+            "大盘破MA60",
+            "20日小样本折算(n=4)",
+            "RRG领涨期(+4)"
+          ]
+        },
+        {
+          "code": "516820",
+          "name": "医疗创新ETF平安",
+          "group": "医药医疗",
+          "buy_score": 43.9,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 38.34,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 6.83,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 4.76,
+            "风控象限调节": -16.0
+          },
+          "flags": [
+            "大盘破MA60",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-03",
+      "day_seq": 5,
+      "avg_buy_score": 57.0,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 54.0,
+      "hs300_above_ma60": false,
+      "score_source": "backfilled_mkt_2026-11-30",
+      "picks": [
+        {
+          "code": "515650",
+          "name": "消费50ETF富国",
+          "group": "消费综合",
+          "buy_score": 60.0,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 42.26,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 5.98,
+            "大盘环境(10)": 4.76,
+            "风控象限调节": 4.0
+          },
+          "flags": [
+            "行业机构逢高派发(-11.5亿/降权)",
+            "大盘破MA60",
+            "20日小样本折算(n=4)",
+            "RRG领涨期(+4)"
+          ]
+        },
+        {
+          "code": "516820",
+          "name": "医疗创新ETF平安",
+          "group": "医药医疗",
+          "buy_score": 53.9,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 38.34,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 6.83,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 4.76,
+            "风控象限调节": -6.0
+          },
+          "flags": [
+            "大盘破MA60",
+            "RRG衰减期(-6)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-04",
+      "day_seq": 6,
+      "avg_buy_score": 57.5,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 61.1,
+      "hs300_above_ma60": false,
+      "score_source": "backfilled_mkt_2026-12-03",
+      "picks": [
+        {
+          "code": "516130",
+          "name": "消费龙头ETF华宝",
+          "group": "消费综合",
+          "buy_score": 57.8,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 42.3,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 6.65,
+            "低拥挤(10)": 9.11,
+            "大盘环境(10)": 5.75,
+            "风控象限调节": -6.0
+          },
+          "flags": [
+            "大盘破MA60",
+            "20日小样本折算(n=1)",
+            "RRG衰减期(-6)"
+          ]
+        },
+        {
+          "code": "159887",
+          "name": "银行ETF富国",
+          "group": "银行",
+          "buy_score": 57.1,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 40.59,
+            "20日置信胜率(20)": 8.76,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 5.75,
+            "风控象限调节": -11.0
+          },
+          "flags": [
+            "行业机构逢高派发(-13.8亿/降权)",
+            "大盘破MA60",
+            "RRG衰减期(-6)",
+            "高位高估警戒(-5)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-07",
+      "day_seq": 7,
+      "avg_buy_score": 46.0,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 44.3,
+      "hs300_above_ma60": false,
+      "score_source": "backfilled_mkt_2026-12-04",
+      "picks": [
+        {
+          "code": "516130",
+          "name": "消费龙头ETF华宝",
+          "group": "消费综合",
+          "buy_score": 55.6,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 42.34,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 6.55,
+            "低拥挤(10)": 9.29,
+            "大盘环境(10)": 3.4,
+            "风控象限调节": -6.0
+          },
+          "flags": [
+            "大盘破MA60",
+            "20日小样本折算(n=2)",
+            "RRG衰减期(-6)"
+          ]
+        },
+        {
+          "code": "159887",
+          "name": "银行ETF富国",
+          "group": "银行",
+          "buy_score": 36.3,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 40.91,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 3.4,
+            "风控象限调节": -21.0
+          },
+          "flags": [
+            "行业机构逢高派发(-14.6亿/降权)",
+            "大盘破MA60",
+            "20日小样本折算(n=1)",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)",
+            "高位高估警戒(-5)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-08",
+      "day_seq": 8,
+      "avg_buy_score": 41.5,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 36.2,
+      "hs300_above_ma60": false,
+      "picks": [
+        {
+          "code": "159887",
+          "name": "银行ETF富国",
+          "group": "银行",
+          "buy_score": 33.8,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 39.51,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 2.27,
+            "风控象限调节": -21.0
+          },
+          "flags": [
+            "行业机构逢高派发(-22.2亿/降权)",
+            "大盘破MA60",
+            "广度偏弱(36.2%)",
+            "20日小样本折算(n=1)",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)",
+            "高位高估警戒(-5)"
+          ]
+        },
+        {
+          "code": "510230",
+          "name": "金融ETF国泰",
+          "group": "金融综合",
+          "buy_score": 49.3,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 37.31,
+            "20日置信胜率(20)": 3.82,
+            "机构份额(15)": 15.0,
+            "低拥挤(10)": 6.87,
+            "大盘环境(10)": 2.27,
+            "风控象限调节": -16.0
+          },
+          "flags": [
+            "机构顺势加仓(加分)",
+            "大盘破MA60",
+            "广度偏弱(36.2%)",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-09",
+      "day_seq": 9,
+      "avg_buy_score": 39.6,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 36.2,
+      "hs300_above_ma60": false,
+      "picks": [
+        {
+          "code": "159887",
+          "name": "银行ETF富国",
+          "group": "银行",
+          "buy_score": 33.8,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 39.51,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 2.27,
+            "风控象限调节": -21.0
+          },
+          "flags": [
+            "行业机构逢高派发(-22.2亿/降权)",
+            "大盘破MA60",
+            "广度偏弱(36.2%)",
+            "20日小样本折算(n=1)",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)",
+            "高位高估警戒(-5)"
+          ]
+        },
+        {
+          "code": "510230",
+          "name": "金融ETF国泰",
+          "group": "金融综合",
+          "buy_score": 45.5,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 37.31,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 15.0,
+            "低拥挤(10)": 6.87,
+            "大盘环境(10)": 2.27,
+            "风控象限调节": -16.0
+          },
+          "flags": [
+            "机构顺势加仓(加分)",
+            "大盘破MA60",
+            "广度偏弱(36.2%)",
+            "20日小样本折算(n=1)",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-10",
+      "day_seq": 10,
+      "avg_buy_score": 41.5,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 36.2,
+      "hs300_above_ma60": false,
+      "picks": [
+        {
+          "code": "159887",
+          "name": "银行ETF富国",
+          "group": "银行",
+          "buy_score": 33.8,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 39.51,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 3.0,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 2.27,
+            "风控象限调节": -21.0
+          },
+          "flags": [
+            "行业机构逢高派发(-22.2亿/降权)",
+            "大盘破MA60",
+            "广度偏弱(36.2%)",
+            "20日小样本折算(n=1)",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)",
+            "高位高估警戒(-5)"
+          ]
+        },
+        {
+          "code": "510230",
+          "name": "金融ETF国泰",
+          "group": "金融综合",
+          "buy_score": 49.3,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 37.31,
+            "20日置信胜率(20)": 3.82,
+            "机构份额(15)": 15.0,
+            "低拥挤(10)": 6.87,
+            "大盘环境(10)": 2.27,
+            "风控象限调节": -16.0
+          },
+          "flags": [
+            "机构顺势加仓(加分)",
+            "大盘破MA60",
+            "广度偏弱(36.2%)",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-11",
+      "day_seq": 11,
+      "avg_buy_score": 54.3,
+      "buy_grade": "C",
+      "market_breadth_ma20_pct": 36.2,
+      "hs300_above_ma60": false,
+      "picks": [
+        {
+          "code": "510230",
+          "name": "金融ETF国泰",
+          "group": "金融综合",
+          "buy_score": 45.5,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 37.31,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 15.0,
+            "低拥挤(10)": 6.87,
+            "大盘环境(10)": 2.27,
+            "风控象限调节": -16.0
+          },
+          "flags": [
+            "机构顺势加仓(加分)",
+            "大盘破MA60",
+            "广度偏弱(36.2%)",
+            "20日小样本折算(n=1)",
+            "RRG衰减期(-6)",
+            "现价破MA20(-10)"
+          ]
+        },
+        {
+          "code": "159516",
+          "name": "半导体设备ETF国泰",
+          "group": "半导体",
+          "buy_score": 63.1,
+          "buy_grade": "C",
+          "breakdown": {
+            "四维动量(45)": 40.32,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 11.23,
+            "低拥挤(10)": 7.33,
+            "大盘环境(10)": 2.27,
+            "风控象限调节": 2.0
+          },
+          "flags": [
+            "行业机构顺势加仓(加分)",
+            "大盘破MA60",
+            "广度偏弱(36.2%)",
+            "20日小样本折算(n=5)"
+          ]
+        }
+      ],
+      "score_version": "4.0-smart-gated"
+    },
+    {
+      "date": "2026-12-14",
+      "day_seq": 12,
+      "avg_buy_score": 65.2,
+      "buy_grade": "B",
+      "market_breadth_ma20_pct": 36.2,
+      "hs300_above_ma60": false,
+      "picks": [
+        {
+          "code": "159996",
+          "name": "家电ETF国泰",
+          "group": "家电",
+          "buy_score": 65.2,
+          "buy_grade": "B",
+          "breakdown": {
+            "四维动量(45)": 36.68,
+            "20日置信胜率(20)": 1.73,
+            "机构份额(15)": 10.56,
+            "低拥挤(10)": 10.0,
+            "大盘环境(10)": 2.27,
+            "风控象限调节": 4.0
+          },
+          "flags": [
+            "大盘破MA60",
+            "广度偏弱(36.2%)",
+            "开盘档小样本·回退全样本(n=15)",
+            "RRG领涨期(+4)",
+            "逆势领涨真主线(免熊市双重惩罚)"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "day_seq": 13,
+      "avg_buy_score": 70.6,
+      "buy_grade": "B",
+      "market_breadth_ma20_pct": 82.9,
+      "hs300_above_ma60": false,
+      "picks": [
+        {
+          "code": "588100",
+          "name": "科创信息ETF嘉实",
+          "group": "信息科技",
+          "buy_score": 71.1,
+          "buy_grade": "B",
+          "breakdown": {
+            "四维动量(45)": 42.34,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 15.0,
+            "低拥挤(10)": 4.74,
+            "大盘环境(10)": 7.0,
+            "风控象限调节": 2.0
+          },
+          "flags": [
+            "机构顺势加仓(加分)",
+            "大盘破MA60"
+          ]
+        },
+        {
+          "code": "159516",
+          "name": "半导体设备ETF国泰",
+          "group": "半导体",
+          "buy_score": 70.1,
+          "buy_grade": "B",
+          "breakdown": {
+            "四维动量(45)": 42.75,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 13.81,
+            "低拥挤(10)": 4.56,
+            "大盘环境(10)": 7.0,
+            "风控象限调节": 2.0
+          },
+          "flags": [
+            "行业机构顺势加仓(加分)",
+            "大盘破MA60",
+            "开盘档小样本·回退平开档(n=4)"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "day_seq": 14,
+      "avg_buy_score": 70.3,
+      "buy_grade": "B",
+      "market_breadth_ma20_pct": 81.9,
+      "hs300_above_ma60": false,
+      "picks": [
+        {
+          "code": "159516",
+          "name": "半导体设备ETF国泰",
+          "group": "半导体",
+          "buy_score": 70.3,
+          "buy_grade": "B",
+          "breakdown": {
+            "四维动量(45)": 42.88,
+            "20日置信胜率(20)": 0.0,
+            "机构份额(15)": 12.29,
+            "低拥挤(10)": 4.1,
+            "大盘环境(10)": 7.0,
+            "风控象限调节": 4.0
+          },
+          "flags": [
+            "行业机构顺势加仓(加分)",
+            "大盘破MA60",
+            "20日小样本折算(n=5)",
+            "RRG领涨期(+4)"
+          ]
+        }
+      ]
+    }
+  ]
+}

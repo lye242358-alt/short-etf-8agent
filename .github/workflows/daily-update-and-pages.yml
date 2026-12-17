@@ -1,0 +1,108 @@
+name: Daily Short-ETF Scan & Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # 每个交易日北京时间 16:25 (UTC 08:25) 收盘后自动运行扫描并更新在线看板
+    - cron: "25 8 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "可选：指定 6 位 ETF 代码单独穿透会诊（如 159516，留空则跑全市场 40 行业每日扫描）"
+        required: false
+        default: ""
+      max_etfs:
+        description: "焦点 ETF 穿透数量上限（1~3）"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-daily-scan"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore sector-etf & holdings metadata cache
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/runs/sector-etf
+            .cache/etf-holdings
+            .cache/feeder-c-meta
+            .cache/danjuan_valuation_cache.json
+          key: short-etf-cache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            short-etf-cache-${{ runner.os }}-
+
+      - name: Run ShortEtfAgent Dual-Engine Scan
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          SHORT_ETF_FORCE_REFRESH: "1"
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SHORT_AGENT_API_KEY: ${{ secrets.SHORT_AGENT_API_KEY }}
+          SHORT_AGENT_BASE_URL: ${{ secrets.SHORT_AGENT_BASE_URL }}
+          SHORT_AGENT_MODEL: ${{ secrets.SHORT_AGENT_MODEL }}
+        run: |
+          EXTRA_ARGS="--max-etfs ${{ github.event.inputs.max_etfs || '2' }}"
+          if [ -n "${{ github.event.inputs.codes }}" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --codes ${{ github.event.inputs.codes }}"
+          fi
+          if python3 short_etf_agent.py $EXTRA_ARGS; then
+            echo "Scan succeeded."
+          else
+            echo "::warning::Remote data source temporarily throttled on overseas runner; preserving existing docs/data snapshot."
+          fi
+
+      - name: Commit updated reports & dashboard snapshots
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data reports
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): auto-update short ETF 8-agent snapshot ($(TZ=Asia/Shanghai date +%Y-%m-%d))"
+            git push origin HEAD:main
+          else
+            echo "No snapshot changes to commit."
+          fi
+
+      - name: Upload static dashboard artifact (docs/)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

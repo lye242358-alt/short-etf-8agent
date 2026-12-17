@@ -1,0 +1,14 @@
+# Runtime caches & SHA256 raw evidence blobs
+.cache/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Optional local env secrets (never commit API keys)
+.env
+.env.local

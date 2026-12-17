@@ -1,0 +1,185 @@
+{
+  "version": "4.3-pe-guard-active-defense",
+  "mode": "active_three_layer",
+  "active_horizons": ["short"],
+  "retired_horizons": {
+    "mid": "2026-12-17已彻底删除（不研究60日夹心周期）",
+    "long": "旧120日ETF模拟舱已下线（长线由独立102股大周期5槽轮动引擎接管）"
+  },
+  "name": "DSH 母ETF信号 × 场外联接C短线(20日)专属引擎 v4.3（中线已删；长线由独立大周期引擎负责）",
+  "updated_at": "2026-12-17",
+  "calibration_note": "v4.2 经 613 只历史 ETF 动态去偏差 + 全起始日相位遍历 + 2025-2026 独立样本外盲测升级：① 新增场外联接C专属『L1三档总仓位阀门』(晴天4/4槽、弱市2/4槽仅限真领涨、冰点0新开仓，每周限新进1槽)；② 锁定四大厂同公司转换池(华夏/国泰/广发/华宝+易方达/富国)覆盖85%+行业消灭T+2空窗；③ 精准区分C类分段赎回费(<7天1.5%惩罚 vs 7-29天0.10%微费 vs 0%免赎)与<0.15亿迷你基避雷；④ 2+2双引擎出场(满7自然日免罚后：趋势截断槽连2日破MA20/3ATR或-8%止损 vs 60日宽波段槽防洗盘)。",
+  "off_exchange_c_strategy": {
+    "core_conversion_managers": ["华夏", "国泰", "广发", "华宝", "易方达", "富国"],
+    "total_slots": 4,
+    "max_new_slots_per_week": 1,
+    "min_fund_scale_yi": 0.15,
+    "penalty_lockup_calendar_days": 7,
+    "order_window": "交易日 14:45 - 14:55",
+    "l1_gears": {
+      "bull": {"condition": "沪深300>MA60 或 站MA20广度>=50%", "max_slots": 4},
+      "weak": {"condition": "沪深300<=MA60 且 25%<=广度<50%", "max_slots": 2},
+      "ice": {"condition": "沪深300<=MA60 且 广度<25%", "max_slots": 0}
+    },
+    "dual_engines": {
+      "engine_a_trend": "1-2号槽(趋势截断)：满7自然日后，连2日破MA20 / 高点回撤3×ATR或-8% / 满60日转弱即转换回同公司货基",
+      "engine_b_wave60": "3-4号槽(60日宽波段)：优选中低位(pos250<=60%)右侧启动，默认拿满60交易日防洗盘(-12%硬止损)"
+    }
+  },
+  "buy_scoring": {
+    "grades": {
+      "S": 85.0,
+      "A": 75.0,
+      "B": 65.0
+    },
+    "min_buy_score": 65.0,
+    "bear_min_buy_score": 70.0,
+    "bear_breadth_threshold_pct": 50.0,
+    "max_consecutive_days": 2,
+    "super_sectors": {
+      "半导体": "大科技",
+      "消费电子": "大科技",
+      "电子": "大科技",
+      "软件及信创": "大科技",
+      "计算机及云服务": "大科技",
+      "人工智能": "大科技",
+      "通信": "大科技",
+      "互联网": "大科技",
+      "信息科技": "大科技",
+      "科技综合": "大科技",
+      "金融科技": "大科技",
+      "传媒娱乐": "大科技",
+      "银行": "大金融地产",
+      "非银金融": "大金融地产",
+      "金融地产": "大金融地产",
+      "金融综合": "大金融地产",
+      "房地产": "大金融地产",
+      "家电": "大消费",
+      "食品饮料": "大消费",
+      "消费综合": "大消费",
+      "旅游": "大消费",
+      "农林牧渔": "大消费",
+      "医药医疗": "医药健康",
+      "养老产业": "医药健康",
+      "国防与航天": "高端制造与新能源",
+      "汽车": "高端制造与新能源",
+      "电池储能": "高端制造与新能源",
+      "电力设备与新能源": "高端制造与新能源",
+      "机械设备": "高端制造与新能源",
+      "环保低碳": "高端制造与新能源",
+      "有色与矿业": "周期资源",
+      "钢铁": "周期资源",
+      "煤炭": "周期资源",
+      "油气石化": "周期资源",
+      "能源综合": "周期资源",
+      "化工材料": "周期资源",
+      "资源综合": "周期资源",
+      "建筑建材": "周期资源",
+      "公用事业": "公用交运",
+      "交通运输": "公用交运"
+    },
+    "short": {
+      "min_tech4d_score": 70.0,
+      "min_buy_score": 65.0,
+      "bear_min_buy_score": 70.0,
+      "require_above_ma20": true,
+      "forbid_rrg_lagging": true,
+      "decay_max_crowd_pct": 75.0,
+      "forbid_industry_distribution": true,
+      "forbid_high_pe_percentile": true,
+      "max_pe_pct_hard_block": 80.0,
+      "pe_warn_threshold_pct": 70.0,
+      "forbid_overvalued_high_pos": true,
+      "overvalued_max_pos250_pct": 75.0,
+      "overvalued_max_pe_pct": 80.0,
+      "overvalued_max_pb_pct": 85.0,
+      "enable_ice_reversal_pioneer": true,
+      "pioneer_min_buy_score": 60.0,
+      "pioneer_max_pos250_pct": 45.0,
+      "pioneer_max_pe_pct": 60.0,
+      "pioneer_min_tech4d_score": 85.0,
+      "pioneer_min_vol_health": 1.15,
+      "pioneer_max_crowd_pct": 70.0,
+      "enable_holdings_overlap_dedup": true,
+      "max_same_day_overlap_pct": 15.0,
+      "max_same_day_shared_top10": 4,
+      "max_portfolio_high_overlap_weight_pct": 28.0,
+      "enable_intraday_flow_divergence": true,
+      "flow_heavy_outflow_yi": -15.0,
+      "flow_moderate_outflow_yi": -8.0,
+      "max_group_lots": 4,
+      "max_group_weight_pct": 30.0,
+      "max_super_sector_weight_pct": 45.0
+    },
+    "long": {
+      "min_tech4d_score": 60.0,
+      "min_buy_score": 50.0,
+      "bear_min_buy_score": 52.0,
+      "max_pe_pct_hard_block": 80.0,
+      "max_pos250_pct": 60.0,
+      "require_near_ma20_ratio": 0.99,
+      "forbid_rrg_lagging": true,
+      "forbid_industry_outflow": true,
+      "full_sample_n": 8,
+      "max_group_lots": 2,
+      "max_group_weight_pct": 20.0,
+      "max_super_sector_weight_pct": 35.0
+    }
+  },
+  "layer1_market_system": {
+    "enabled": true,
+    "description": "大盘系统级卖点（沪深300<MA60且站MA20广度<30%时触发系统避险态）",
+    "bear_breadth_threshold_pct": 30.0,
+    "require_hs300_below_ma60": true,
+    "actions": {
+      "short": "系统避险态自动清出所有浮亏或跌破MA20短线仓",
+      "long": "系统避险态自动清出PE分位≥70%且破MA60的高估长线仓，低估底仓不动"
+    }
+  },
+  "layer2_portfolio_level": {
+    "enabled": true,
+    "short": {
+      "profit_lock_activate_ret_pct": 8.0,
+      "profit_lock_pullback_pct": 3.5,
+      "profit_lock_trim_ratio": 0.5,
+      "max_portfolio_dd_pct": -6.0,
+      "max_industry_weight_pct": 35.0,
+      "rrg_weak_exit_enabled": true
+    },
+    "long": {
+      "profit_lock_activate_ret_pct": 20.0,
+      "profit_lock_pullback_pct": 7.0,
+      "profit_lock_trim_ratio": 0.5,
+      "max_portfolio_dd_pct": -12.0,
+      "max_industry_weight_pct": 30.0,
+      "rrg_weak_exit_enabled": false
+    }
+  },
+  "layer3_position_scaled": {
+    "enabled": true,
+    "short": {
+      "scaled_tp1_ret_pct": 12.0,
+      "scaled_tp1_sell_ratio": 0.5,
+      "post_tp1_breakeven_stop": true,
+      "crowd_lock_ret_pct": 6.0,
+      "crowd_lock_threshold_pct": 90.0,
+      "decay_lock_ret_pct": 8.0,
+      "overheat_tp_ret_pct": 18.0,
+      "overheat_crowd_pct": 90.0,
+      "atr_stop_mult": 3.0,
+      "hard_stop_loss_pct": -7.0,
+      "ma20_break_min_days": 2,
+      "max_hold_days": 20
+    },
+    "long": {
+      "scaled_tp1_ret_pct": 30.0,
+      "scaled_tp1_sell_ratio": 0.5,
+      "post_tp1_breakeven_stop": true,
+      "valuation_tp_pe_pct": 80.0,
+      "valuation_tp_min_ret_pct": 15.0,
+      "atr_mult_normal": 4.0,
+      "ma120_stop_loss_pct": -12.0,
+      "max_hold_days": 120
+    }
+  }
+}

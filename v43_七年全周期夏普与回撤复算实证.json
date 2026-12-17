@@ -1,0 +1,55 @@
+{
+  "window": "2020-01-01 to 2026-11-26 (7-year full cycle, 156 liquid industry ETFs, 10bp each way = 20bp round-trip)",
+  "portfolio_structure": "4 staggered sub-tranches (5 trading days apart), mean across all 5 starting-day phases",
+  "benchmark_hs300_cum_return_pct": 8.23,
+  "S0_original_single_ma60_baseline": {
+    "sharpe": 0.28,
+    "mdd_pct": -35.62,
+    "cum_return_pct": 28.81,
+    "cagr_pct": 3.9
+  },
+  "v1_fixed_20d_hold_4tranche_mean": {
+    "sharpe": 0.68,
+    "mdd_pct": -31.98,
+    "cum_return_pct": 116.96,
+    "cagr_pct": 12.2,
+    "2025_mean": {
+      "ret_pct": 57.44,
+      "sharpe": 1.9
+    },
+    "2026_mean": {
+      "ret_pct": 7.0,
+      "sharpe": 0.41
+    }
+  },
+  "v43_ma20_slope_stop_only_4tranche_mean": {
+    "sharpe": 0.71,
+    "mdd_pct": -24.07,
+    "cum_return_pct": 116.31,
+    "cagr_pct": 12.16,
+    "2025_mean": {
+      "ret_pct": 61.88,
+      "sharpe": 2.13
+    },
+    "2026_mean": {
+      "ret_pct": 6.27,
+      "sharpe": 0.4
+    }
+  },
+  "v43_full_active_defense_ma20_stop_plus_12pct_half_lock_4tranche_mean": {
+    "sharpe": 0.74,
+    "mdd_pct": -22.56,
+    "cum_return_pct": 103.48,
+    "cagr_pct": 11.17,
+    "2025_mean": {
+      "ret_pct": 52.18,
+      "sharpe": 2.22
+    },
+    "2026_mean": {
+      "ret_pct": 7.94,
+      "sharpe": 0.53,
+      "excess_vs_hs300_pp": 22.43
+    }
+  },
+  "eight_role_agent_note": "8-role constituent penetration is strictly applied Point-in-Time in live forward simulation (not backtested on 2020-2025 historical text to prevent LLM pretraining look-ahead bias)."
+}
