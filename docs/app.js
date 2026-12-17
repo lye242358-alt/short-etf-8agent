@@ -74,7 +74,7 @@
         actionLink.style.display = 'inline-flex';
       }
     } else if (repoLink) {
-      repoLink.href = 'https://github.com/Yangchi-spike7/short-etf-8agent';
+      repoLink.href = 'https://github.com/lye242358-alt/short-etf-8agent';
     }
   }
 

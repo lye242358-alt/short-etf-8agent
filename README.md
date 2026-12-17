@@ -1,6 +1,6 @@
 # ShortEtfAgent v4.3 · A 股短线（20日）行业 ETF 量化 × 八智能体穿透决策终端
 
-> **在线可视化投研看板（GitHub Pages）**：**https://yangchi-spike7.github.io/short-etf-8agent/**  
+> **在线可视化投研看板（GitHub Pages）**：**https://lye242358-alt.github.io/short-etf-8agent/**  
 > **核心定位**：将「40 行业短线 ETF 确定性技术面量化漏斗 (`v4.3`)」与「前三大重仓股穿透 × 八角色子智能体 `SHA256` 取证会诊团队」深度融合为一个**零第三方依赖、完全独立自包含、带在线可视化看板**的双部曲短线 ETF 投研决策项目。
 
 ---
