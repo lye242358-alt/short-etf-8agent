@@ -399,6 +399,50 @@ def build_short_committee_snapshot(
             },
         })
 
+    # Attach sanitized full DSH short-term workbench data for the web UI
+    rad_raw = flow.get("winrate_radar") or {}
+    ff_raw = flow.get("fund_flow") or {}
+    short_p = dict((flow.get("three_portfolios") or {}).get("short") or {})
+    short_p.pop("ledger_path", None)
+
+    lt_cache_codes = list(target_codes)
+    for pos_item in (short_p.get("positions") or []):
+        cp = pos_item.get("code")
+        if cp and cp not in lt_cache_codes:
+            lt_cache_codes.append(cp)
+    for ldr_item in (rad_raw.get("tech4d_leaders") or [])[:8]:
+        cl = ldr_item.get("code")
+        if cl and cl not in lt_cache_codes:
+            lt_cache_codes.append(cl)
+
+    lookthrough_by_code = {}
+    for lc_code in lt_cache_codes[:14]:
+        try:
+            lr = lt.lookthrough_etf(lc_code)
+            if lr and lr.get("ok"):
+                lookthrough_by_code[lc_code] = lr
+        except Exception:
+            pass
+
+    dsh_workbench = {
+        "as_of": flow.get("as_of") or now_sh.isoformat(timespec="seconds"),
+        "broad_market": flow.get("broad_market") or [],
+        "market": rad_raw.get("market") or {},
+        "off_exchange_c_plan": rad_raw.get("off_exchange_c_plan"),
+        "tech4d_leaders": (rad_raw.get("tech4d_leaders") or [])[:20],
+        "today_winrate_leaders": (rad_raw.get("today_winrate_leaders") or [])[:20],
+        "exchange_share_radar": rad_raw.get("exchange_share_radar"),
+        "fund_flow": {
+            "ok": ff_raw.get("ok"),
+            "source": ff_raw.get("source"),
+            "count": ff_raw.get("count"),
+            "top_inflow": (ff_raw.get("top_inflow") or [])[:8],
+            "top_outflow": (ff_raw.get("top_outflow") or [])[:8],
+        },
+        "short_portfolio": short_p if short_p.get("ok") else None,
+        "lookthrough_by_code": lookthrough_by_code,
+    }
+
     return {
         "ok": True,
         "as_of": now_sh.isoformat(timespec="seconds"),
@@ -416,6 +460,7 @@ def build_short_committee_snapshot(
         "part1_today_quant_picks": quant_picks,
         "part1_top_scored_leaderboard": quant_candidates[:40],
         "committee_targets": targets_detail,
+        "dsh_workbench": dsh_workbench,
     }
 
 
