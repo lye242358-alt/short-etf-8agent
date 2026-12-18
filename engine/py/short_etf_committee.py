@@ -456,7 +456,7 @@ def build_short_committee_snapshot(
         "trading_day": today,
         "architecture": "Short-Term 20d ETF Dual-Complementary Engine (Part 1: Sharpe-Vol Quant Funnel + Part 2: 8-Role Constituent Penetration Committee)",
         "governance_iron_rule": {
-            "quant_rejected_policy": "当 part1_quant_verdict.quant_passed=false 或持仓触发 L1/L2/L3 止损线时，严格执行确定性代码纪律（0%禁买 / 按律止损），严禁八人智能体凭基本面叙事强行翻案买入或扛单。",
+            "quant_rejected_policy": "当 part1_quant_verdict.quant_passed=false 或持仓触发 L1/L2/L3 止损线时，严格执行确定性代码纪律（0%禁买 / 按律止损），严禁任何模块凭基本面叙事强行翻案买入或扛单。",
             "quant_passed_tiers": {
                 "RESONANCE_PASS": "🟢 技术×基本面共振放行（100% 标准短线槽位）：量化过线 + 核心重仓龙头景气/业绩支撑且无重大公告暗雷",
                 "DIVERGENCE_HALF": "🟡 分歧降仓试错（50% 半槽试错）：量化过线，但核心重仓股存在估值极高泡沫、龙头跌破MA20背离、阶段亏损或大额减持压制",

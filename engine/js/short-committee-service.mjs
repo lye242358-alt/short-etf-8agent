@@ -211,7 +211,7 @@ function buildBaselineSynergyVerdict(target, leadersEvidence) {
       recommended_position_ratio: 0.0,
       cash_sweep_ratio: 1.0,
       cash_sweep_target: cashSweepTarget,
-      rationale: `第一部分纯技术面/估值门禁未通过（原因：${q.pure_block_reason || q.block_reason || '未达短线门禁'}）。按双部曲黄金铁律，八人团队不得推翻确定性量化风控强行开仓；100% 预算留存「${cashSweepTarget}」保护夏普比率。`,
+      rationale: `第一部分纯技术面/估值门禁未通过（原因：${q.pure_block_reason || q.block_reason || '未达短线门禁'}）。按双部曲黄金铁律，风控模块不得推翻确定性量化风控强行开仓；100% 预算留存「${cashSweepTarget}」保护夏普比率。`,
     };
   }
 
@@ -282,7 +282,7 @@ function buildBaselineSynergyVerdict(target, leadersEvidence) {
       recommended_position_ratio: finalRatio,
       cash_sweep_ratio: sweepRatio,
       cash_sweep_target: cashSweepTarget,
-      rationale: `第一部分量化动量达标（${q.buy_score}分/${q.buy_grade}级），但穿透前三大龙头检出 ${cautions.length || 1} 项结构/盈利分歧（破MA20权重占比 ${Math.round(brokenShare * 100)}%），按八智能体风控裁定降半仓${volNote}，空余 ${Math.round(sweepRatio * 100)}% 留存「${cashSweepTarget}」增厚夏普分子，紧守 MA20(${q.ma20}) 防守线。`,
+      rationale: `第一部分量化动量达标（${q.buy_score}分/${q.buy_grade}级），但穿透前三大龙头检出 ${cautions.length || 1} 项结构/盈利分歧（破MA20权重占比 ${Math.round(brokenShare * 100)}%），按重仓破位风控规则降半仓${volNote}，空余 ${Math.round(sweepRatio * 100)}% 留存「${cashSweepTarget}」增厚夏普分子，紧守 MA20(${q.ma20}) 防守线。`,
       cautions,
     };
   }

@@ -288,15 +288,15 @@ class MultiAgentOrchestrator:
 
         ld_cov = [x for ld in leaders for x in (ld.get("latest_finance_summary"), (ld.get("technical_alignment") or {}).get("ma20"))]
         return [
-            {"agent_id": "data_quality", "agent_name": "数据审计智能体", "engine": "rule", "stance": "verified",
+            {"agent_id": "data_quality", "agent_name": "数据审计（规则）", "engine": "rule", "stance": "verified",
              "evidence_coverage": _coverage([lt_node.get("report_date")] + [ld.get("evidence_ids") for ld in leaders]), "claim": dq_memo},
-            {"agent_id": "industry", "agent_name": "行业景气智能体", "engine": "rule", "stance": ind_stance,
+            {"agent_id": "industry", "agent_name": "行业景气（规则，仅提示）", "engine": "rule", "stance": ind_stance,
              "evidence_coverage": _coverage([q.get("rrg_quad"), sf.get("etf_net_5d_yi"), sf.get("sector_net_20d_yi"), lt_sum.get("top10_weight_pct")]), "claim": ind_memo},
-            {"agent_id": "fundamentals", "agent_name": "基本面穿透智能体", "engine": "rule", "stance": "cautious" if loss else "bullish",
+            {"agent_id": "fundamentals", "agent_name": "基本面穿透（规则，未回测）", "engine": "rule", "stance": "cautious" if loss else "bullish",
              "evidence_coverage": _coverage([ld.get("latest_finance_summary") for ld in leaders]), "claim": fund_memo},
-            {"agent_id": "valuation", "agent_name": "估值安全垫智能体", "engine": "rule", "stance": val_stance,
+            {"agent_id": "valuation", "agent_name": "估值参考（规则，仅提示）", "engine": "rule", "stance": val_stance,
              "evidence_coverage": _coverage([val.get("pe_pct"), val.get("pb_pct"), lt_sum.get("weighted_pe_ttm")]), "claim": val_memo},
-            {"agent_id": "market", "agent_name": "量价与背离智能体", "engine": "rule", "stance": mkt_stance,
+            {"agent_id": "market", "agent_name": "重仓破位风控（规则，已回测有效）", "engine": "rule", "stance": mkt_stance,
              "evidence_coverage": _coverage([q.get("ma20"), q.get("ma60"), atr_pct_val, q.get("crowd_pct")] + ld_cov), "claim": mkt_memo},
         ]
 

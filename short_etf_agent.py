@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Short-Term (20d) ETF Quant x 8-Agent Penetration Orchestrator & Web Data Builder.
+"""Short-Term (20d) ETF Quant Funnel x Holdings Look-through Risk Checks x LLM Announcement-Risk Agent & Web Data Builder.
 
 Architecture:
 1. Part 1: Deterministic 40-sector short-term technical quant funnel, Sharpe volatility budget & L1/L2/L3 active stop checks.
@@ -70,7 +70,7 @@ def enrich_pack_with_multi_agent_sessions(pack: dict) -> dict:
 
 def render_markdown_report(pack: dict) -> str:
     lines = [
-        f"# 选股与短线（20日）ETF 量化 × 多智能体穿透决策报告（{pack.get('trading_day')}）",
+        f"# 短线（20日）行业 ETF 量化 × 重仓风控详细报告（{pack.get('trading_day')}）",
         "",
         f"> **生成时间**：`{pack.get('as_of')}`  ",
         f"> **架构**：确定性规则引擎决策 + LLM 仅做公告风险定性（引擎：`{(pack.get('agent_architecture') or {}).get('announcement_risk_engine', 'rule')}`，含护栏）  ",
@@ -116,7 +116,7 @@ def render_markdown_report(pack: dict) -> str:
             f"**{c.get('buy_score')} ({c.get('buy_grade')})** | {q_ok} |"
         )
 
-    lines.extend(["", "---", "", "## 二、第二部分：焦点 ETF 重仓选股穿透与多智能体协同辩论", ""])
+    lines.extend(["", "---", "", "## 二、第二部分：焦点 ETF 重仓穿透与风控检查", ""])
 
     for idx, t in enumerate(pack.get("committee_targets") or [], start=1):
         q = t.get("part1_quant_verdict") or {}
@@ -135,7 +135,7 @@ def render_markdown_report(pack: dict) -> str:
         lines.extend([
             f"### 焦点 {idx}：`{t.get('etf_code')} {t.get('etf_name')}`（{t.get('industry_group')} · {t.get('selection_reason')}）",
             "",
-            f"- **【多智能体夏普协同裁决】**：**{verdict.get('verdict_label')}**（建议股票槽位：`{pos_pct}%` ｜ 波动率风险预算：`{vol_pct}%` ｜ 空余货基挂靠：`{sweep_pct}%` ➔ `{sweep_tgt}`）",
+            f"- **【风控裁决】**：**{verdict.get('verdict_label')}**（建议股票槽位：`{pos_pct}%` ｜ 波动率风险预算：`{vol_pct}%` ｜ 空余货基挂靠：`{sweep_pct}%` ➔ `{sweep_tgt}`）",
             f"- **【工具调用与证据轨迹】**：本次会话共执行 `{len(tool_calls)}` 次工具调用，固化 `{session.get('evidence_count', 0)}` 份不可变 `SHA256` 证据快照",
             f"- **【波段硬止损纪律】**：场内 `MA20 = {q.get('ma20')}`（连续 2 日跌破且斜率转负退出；单笔 `+12%` 卖半锁利；满 20 日到期按当日排名重新选择，见 strategy_spec.md）",
             *([f"- **【与纯规则裁决的差异】**：纯规则 `{session['decision_delta_vs_rule_only']['rule_only_verdict']}` → 最终 `{session['decision_delta_vs_rule_only']['final_verdict']}`（{session['decision_delta_vs_rule_only']['reason']}）"] if session.get('decision_delta_vs_rule_only') else []),
@@ -163,7 +163,7 @@ def render_markdown_report(pack: dict) -> str:
                 f"`{str(eids.get('history') or '')[:10]}…` / `{str(eids.get('finance') or '')[:10]}…` |"
             )
 
-        lines.extend(["", "#### 2. 八大智能体协同立论、质询与裁决纪要", ""])
+        lines.extend(["", "#### 2. 各模块检查纪要（括号内标注规则/LLM 与验证状态）", ""])
         for item in memos:
             lines.append(f"- **{item['title']}**：{item['memo']}")
         lines.append("")
@@ -171,7 +171,7 @@ def render_markdown_report(pack: dict) -> str:
     lines.extend([
         "---",
         "",
-        "> **合规免责声明**：本报告由短线量化模型与多智能体团队基于公开行情与披露公告自动核验生成，仅用于投研逻辑验证与模拟盘记录，**不构成任何真实证券投资建议，严禁向真实券商下单**。",
+        "> **合规免责声明**：本报告由短线量化模型与重仓风控模块基于公开行情与披露公告自动核验生成，仅用于投研逻辑验证与模拟盘记录，**不构成任何真实证券投资建议，严禁向真实券商下单**。",
     ])
     return "\n".join(lines) + "\n"
 
@@ -260,14 +260,14 @@ def main() -> None:
         t["execution_card"] = build_card(t)
     card_path = REPORTS_DIR / f"{pack.get('trading_day')}_今日执行卡{suffix}.md"
     card_path.write_text(render_cards_md(pack), encoding="utf-8")
-    print(f"[MultiAgent] 一分钟执行卡: {card_path}")
-    out_path = Path(args.out) if args.out else (REPORTS_DIR / f"{pack.get('trading_day')}_短线ETF技术面x八智能体穿透会诊报告{suffix}.md")
+    print(f"[Card] 一分钟执行卡: {card_path}")
+    out_path = Path(args.out) if args.out else (REPORTS_DIR / f"{pack.get('trading_day')}_短线ETF量化x重仓风控详细报告{suffix}.md")
     out_path.write_text(md, encoding="utf-8")
-    print(f"[MultiAgent] 已生成多智能体会诊报告: {out_path}")
+    print(f"[Report] 已生成详细报告: {out_path}")
 
     if not args.no_site:
         snap_path = export_web_dashboard_data(pack, custom_codes=codes or None)
-        print(f"[MultiAgent] 已同步更新在线工作台与智能体轨迹: {snap_path}")
+        print(f"[Site] 已同步更新在线工作台数据: {snap_path}")
 
     for t in pack.get("committee_targets") or []:
         v = (t.get("part2_eight_role_evidence_pack") or {}).get("baseline_synergy_verdict") or {}

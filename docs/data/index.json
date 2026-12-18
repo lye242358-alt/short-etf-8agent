@@ -1,23 +1,15 @@
 {
-  "updated_at": "2026-12-18T16:23:03+08:00",
+  "updated_at": "2026-12-18T16:30:21+08:00",
   "latest_id": "2026-12-18",
   "snapshots": [
     {
       "id": "2026-12-18",
       "file": "data/snapshots/2026-12-18.json",
       "trading_day": "2026-12-18",
-      "as_of": "2026-12-18T16:22:12+08:00",
+      "as_of": "2026-12-18T16:30:01+08:00",
       "leaderboard_count": 32,
-      "passed_count": 3,
+      "passed_count": 2,
       "targets": [
-        {
-          "etf_code": "159851",
-          "etf_name": "金融科技ETF华宝",
-          "industry_group": "金融科技",
-          "verdict_code": "DIVERGENCE_HALF",
-          "verdict_label": "🟡 底层分歧降仓（13%）",
-          "position_ratio": 0.13
-        },
         {
           "etf_code": "588200",
           "etf_name": "科创芯片ETF嘉实",
@@ -25,6 +17,14 @@
           "verdict_code": "DIVERGENCE_HALF",
           "verdict_label": "🟡 底层分歧降仓（9%）",
           "position_ratio": 0.09
+        },
+        {
+          "etf_code": "159996",
+          "etf_name": "家电ETF国泰",
+          "industry_group": "家电",
+          "verdict_code": "DIVERGENCE_HALF",
+          "verdict_label": "🟡 底层分歧降仓（22%）",
+          "position_ratio": 0.22
         }
       ]
     },

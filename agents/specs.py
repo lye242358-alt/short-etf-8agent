@@ -4,8 +4,8 @@ from __future__ import annotations
 AGENT_SPECS: dict[str, dict] = {
     "leader": {
         "id": "leader",
-        "name": "主控规划与裁决智能体",
-        "short_name": "主控智能体",
+        "name": "主控裁决（规则公式）",
+        "short_name": "主控裁决",
         "role_type": "orchestrator",
         "engine": "rule（仓位公式）+ 可选 LLM 叙述",
         "badge": "规划与夏普裁决",
@@ -19,7 +19,7 @@ AGENT_SPECS: dict[str, dict] = {
     },
     "data_quality": {
         "id": "data_quality",
-        "name": "数据审计智能体",
+        "name": "数据审计（规则）",
         "short_name": "数据审计员",
         "role_type": "verifier",
         "engine": "rule",
@@ -30,7 +30,7 @@ AGENT_SPECS: dict[str, dict] = {
     },
     "industry": {
         "id": "industry",
-        "name": "行业景气智能体",
+        "name": "行业景气（规则，仅提示）",
         "short_name": "行业研究员",
         "role_type": "specialist",
         "engine": "rule",
@@ -41,7 +41,7 @@ AGENT_SPECS: dict[str, dict] = {
     },
     "fundamentals": {
         "id": "fundamentals",
-        "name": "基本面穿透智能体",
+        "name": "基本面穿透（规则，未回测）",
         "short_name": "基本面研究员",
         "role_type": "specialist",
         "engine": "rule",
@@ -52,7 +52,7 @@ AGENT_SPECS: dict[str, dict] = {
     },
     "valuation": {
         "id": "valuation",
-        "name": "估值安全垫智能体",
+        "name": "估值参考（规则，仅提示）",
         "short_name": "估值研究员",
         "role_type": "specialist",
         "engine": "rule",
@@ -63,7 +63,7 @@ AGENT_SPECS: dict[str, dict] = {
     },
     "market": {
         "id": "market",
-        "name": "量价与背离智能体",
+        "name": "重仓破位风控（规则，已回测有效）",
         "short_name": "行情分析师",
         "role_type": "specialist",
         "engine": "rule",
@@ -74,8 +74,8 @@ AGENT_SPECS: dict[str, dict] = {
     },
     "risk": {
         "id": "risk",
-        "name": "风控反证智能体",
-        "short_name": "风控反证官",
+        "name": "公告风险 Agent（LLM + 护栏）",
+        "short_name": "公告风险 Agent",
         "role_type": "critic",
         "engine": "LLM 公告定性（rule/single/debate，含护栏）+ 规则检查",
         "badge": "交叉质询排雷",
@@ -88,7 +88,7 @@ AGENT_SPECS: dict[str, dict] = {
     },
     "teacher": {
         "id": "teacher",
-        "name": "执行顾问智能体",
+        "name": "执行卡（模板）",
         "short_name": "执行顾问",
         "role_type": "communicator",
         "engine": "rule（模板）",

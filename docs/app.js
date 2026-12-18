@@ -1,4 +1,4 @@
-/* 选股与 ETF 投研 · 短线量化漏斗 × 八智能体状态机协同工作台 */
+/* 选股与 ETF 投研 · 短线量化漏斗 × 重仓破位风控 × 公告风险 Agent 工作台 */
 (() => {
   const state = {
     tab: 'committee', // committee | short | portfolio | market
@@ -130,7 +130,7 @@
     appendChatMsg({
       cls: 'msg-user',
       speaker: '任务目标',
-      text: `启动五阶段多智能体状态机，对 ${t.etf_code} ${t.etf_name}（${t.industry_group}）执行技术面核验、重仓穿透取证与交叉质询裁决。`,
+      text: `启动会诊流程：对 ${t.etf_code} ${t.etf_name}（${t.industry_group}）执行技术面核验、重仓破位检查与公告风险定性。`,
     });
 
     state.replayStep = 1;
@@ -138,7 +138,7 @@
     await sleep(320);
     appendChatMsg({
       cls: '',
-      speaker: 'Phase 1 · 主控规划智能体 (Planner)',
+      speaker: '步骤 1 · 量化门禁检查',
       text: `已拆解 5 步有向任务图：先校验量化门禁与 ATR 波动率风险预算（买点分 ${t.part1_quant_verdict?.buy_score ?? '—'}），再调度工具链穿透前三大权重股采集日线/财报(含扣非)/公告 SHA256 证据，随后启动五专员立论与风控交叉质询。`,
     });
 
@@ -160,7 +160,7 @@
     const claims = sess.debate_rounds?.round1_specialist_claims || [];
     appendChatMsg({
       cls: '',
-      speaker: 'Phase 3 · 五位领域智能体并发立论',
+      speaker: '步骤 3 · 各模块检查结论（规则）',
       text: claims
         .map((c) => `• **${c.agent_name}** [${c.engine || 'rule'} · 立场:${c.stance}${c.evidence_coverage != null ? ` · 证据覆盖:${Math.round(c.evidence_coverage * 100)}%` : ''}]：${c.claim.slice(0, 88)}…`)
         .join('\n'),
@@ -171,7 +171,7 @@
     await sleep(380);
     appendChatMsg({
       cls: 'msg-critic',
-      speaker: 'Phase 4 · 风控反证智能体 (Critic Cross-Examination)',
+      speaker: '步骤 4 · 风控检查（重仓破位 + 公告风险）',
       text: challenges.length
         ? challenges.map((ch) => `⚠️ 质询 [${ch.target_agent}]：${ch.issue} ➔ 请求动作：${ch.action_request}`).join('\n')
         : '已完成交叉反证排查：前三大重仓龙头均守住 MA20 且近 45 日无重大负面合规公告，未发起否决质询。',
@@ -210,7 +210,7 @@
           {
             role: 'system',
             content:
-              '你是选股与短线ETF多智能体团队的主控裁决官。请严格基于提供的真实量化与重仓财报证据回答用户问题，分【量化与重仓事实】【风控反证】【操作纪律】三点简洁作答（220字以内），严禁编造任何未提供的数字，且声明不构成真实投资建议。',
+              '你是短线ETF投研助手。请严格基于提供的真实量化与重仓证据回答用户问题，分【量化与重仓事实】【风控反证】【操作纪律】三点简洁作答（220字以内），严禁编造任何未提供的数字，且声明不构成真实投资建议。',
           },
           {
             role: 'user',
@@ -268,7 +268,7 @@
       await sleep(240);
       appendChatMsg({
         cls: 'msg-verdict',
-        speaker: '主控规划与裁决智能体 (夏普风险预算协同)',
+        speaker: '主控裁决（规则）',
         text: `**回测口径与局限**：全周期 2020–2026 夏普 **${st.sharpe ?? '—'}**（累计 +${st.cum_return_pct ?? '—'}%，最大回撤 ${st.mdd_pct ?? '—'}%）——注意这是**样本内**数字，参数在全样本上迭代过。Walk-forward：只用 2020–2023 选参，2024–2026 样本外夏普 **${state.walkForward?.out_of_sample?.test?.sharpe ?? '—'}**（网格中位数 ${state.walkForward?.robustness?.test_sharpe_median ?? '—'}，训练/测试夏普秩相关 ${state.walkForward?.robustness?.train_test_sharpe_spearman ?? '—'}，说明收益主要来自策略结构与 2025 年行情，而非精调参数）。前缀截断检验只证明信号不读未来 K 线，不能排除标的池幸存者偏差。LLM 层未进入回测（避免预训练语料前视），其价值由 eval/ 离线评测衡量。空余资金挂靠 **${sampleSz.cash_sweep_target || '511360 短融ETF / 同大厂货基C'}**。`,
       });
     } else if (/持仓|模拟舱|止损|账户/.test(qText)) {
@@ -282,7 +282,7 @@
       await sleep(240);
       appendChatMsg({
         cls: 'msg-verdict',
-        speaker: '风控反证智能体 & 主控智能体',
+        speaker: '风控检查 & 主控裁决',
         text: p?.ok
           ? `当前短线模拟舱总资产 **¥${money(p.total_equity)}**（累计 **${pctSigned(p.return_pct)}**，相对沪深300超额 **${ppSigned(p.excess_pct)}**）。第一大重仓行业为 **${p.portfolio_sell_monitor?.top_industry || '—'}**（占比 ${pct100(p.portfolio_sell_monitor?.top_industry_weight_pct)}，红线 ≤35%）。${alerts.length ? `检出临近/触发风控预警：${alerts.map((a) => `${a.code} ${a.name || ''} (${a.status || a.action})`).join('；')}` : '当前在持仓位均受 L1-L3 三层风控实时监控，未触发强制清仓熔断。'}`
           : '当前未加载模拟舱持仓明细。',
@@ -299,7 +299,7 @@
       await sleep(240);
       appendChatMsg({
         cls: 'msg-critic',
-        speaker: '风控反证智能体 (Critic)',
+        speaker: '风控检查',
         text: chs.length
           ? chs.map((c, i) => `${i + 1}. **${c.issue}** ➔ 质询建议：${c.action_request}`).join('\n')
           : `针对 ${matchedTarget.etf_name} 的前三大重仓股未发现跌破 MA20 或重大风险公告。`,
@@ -307,7 +307,7 @@
       await sleep(220);
       appendChatMsg({
         cls: 'msg-verdict',
-        speaker: '主控规划与裁决智能体',
+        speaker: '主控裁决（规则）',
         text: `${res.note || matchedTarget.part2_eight_role_evidence_pack?.baseline_synergy_verdict?.rationale || ''}`,
       });
     } else if (matchedCand || codeMatch) {
@@ -327,13 +327,13 @@
         const qv = tHit.part1_quant_verdict || {};
         appendChatMsg({
           cls: '',
-          speaker: '基本面与量价智能体',
+          speaker: '基本面与量价模块',
           text: `**${tHit.etf_code} ${tHit.etf_name}** 买点分 **${qv.buy_score ?? '—'}**，防守线 **MA20 = ${qv.ma20 ?? '—'}**，日振幅 **ATR14% = ${qv.atr_pct ?? '—'}%**（波动率预算 **${Math.round(Number(v.vol_budget_ratio ?? 1) * 100)}%**）。前三大重仓龙头：${lds.map((l) => `${l.name}(权重${l.weight_pct}%, PE=${l.pe_ttm}, ${l.technical_alignment?.below_ma20 ? '⚠️破MA20' : '✅站上MA20'})`).join('；')}。`,
         });
         await sleep(220);
         appendChatMsg({
           cls: 'msg-verdict',
-          speaker: '主控智能体 & 执行顾问',
+          speaker: '主控裁决 & 执行卡',
           text: `最终裁定：**${v.verdict_label}**。${v.rationale}`,
         });
       } else if (matchedCand) {
@@ -344,13 +344,13 @@
           : '';
         appendChatMsg({
           cls: 'msg-verdict',
-          speaker: '主控规划与裁决智能体',
+          speaker: '主控裁决（规则）',
           text: `**${matchedCand.code} ${matchedCand.name}**（${matchedCand.group}）：现价 **${price(matchedCand.price)}**，MA20 防守线 **${price(matchedCand.ma20)}**，四维动量 **${matchedCand.tech4d_score ?? '—'}**，处于 RRG **${matchedCand.rrg_quad || '—'}**，买点分 **${matchedCand.buy_score ?? '未入初筛'}**${vbTxt}。${passed ? '单标的量化已过线。' : `受黄金权限铁律拦截（原因：**${matchedCand.pure_block_reason || matchedCand.block_reason}**），禁止强行开仓。`} ${top3Txt}`,
         });
       } else {
         appendChatMsg({
           cls: '',
-          speaker: '主控智能体',
+          speaker: '主控裁决',
           text: `当前离线快照未包含代码 ${code} 的明细，可点击右上角「⚡ 云端重算」在 GitHub Actions 中填入 ${code} 触发全量穿透取证。`,
         });
       }
@@ -365,7 +365,7 @@
       await sleep(240);
       appendChatMsg({
         cls: 'msg-verdict',
-        speaker: '主控智能体团队汇总',
+        speaker: '会诊汇总',
         text: passedList.length
           ? `今日（${pack.trading_day}）全市场共 **${passedList.length} 只**行业 ETF 通过第一关单标的量化筛选：${passedList.map((p) => `**${p.code} ${p.name}**（${p.buy_score}分/${p.buy_grade}级，MA20=${p.ma20}）`).join('、')}。其中焦点标的已完成前三大重仓股穿透与风控反证质询，可点击上方焦点按钮查看完整辩论链。`
           : `今日全市场无满足 ≥65 分门禁的行业 ETF，按黄金铁律保持空仓防守。`,
@@ -399,7 +399,7 @@
         appendChatMsg({
           cls: 'msg-critic',
           speaker: '访客自带 API 调用提示',
-          text: `在线大模型请求未成功（${err.message}），已完整保留上方本地确定性多智能体推理结果。`,
+          text: `在线大模型请求未成功（${err.message}），已完整保留上方本地规则引擎结果。`,
         });
       }
     }
@@ -543,7 +543,7 @@
       <div class="kpi-grid">
         <div class="kpi-card clickable ${state.tab === 'committee' ? 'active-kpi' : ''}" data-switch-tab="committee">
           <div class="kpi-label">
-            <span>多智能体协同裁决 (${toolCnt ? `${toolCnt}次工具调用` : `${targets.length}焦点`})</span>
+            <span>风控裁决 (${toolCnt ? `${toolCnt}次工具回执` : `${targets.length}焦点`})</span>
             <span class="pill ${vPillCls}">建议槽位 ${ratioPct}%</span>
           </div>
           ${t0 ? `
@@ -587,12 +587,12 @@
   }
 
   /* =========================================================================
-   * TAB 1: 多智能体协同室 (Stateful 5-Phase Agent Loop + Live Console + Evidence)
+   * TAB 1: 今日会诊（规则决策 + 公告风险 Agent + 证据）
    * ========================================================================= */
   function renderCommitteeTab(pack) {
     const targets = pack.committee_targets || [];
     if (!targets.length) {
-      return '<div class="card"><h2>焦点 ETF 八智能体穿透协同室</h2><p class="muted">当期快照暂无穿透标的。</p></div>';
+      return '<div class="card"><h2>焦点 ETF 重仓穿透风控</h2><p class="muted">当期快照暂无穿透标的。</p></div>';
     }
     if (state.activeTargetIdx >= targets.length) state.activeTargetIdx = 0;
 
@@ -634,12 +634,12 @@
     ];
 
     return `
-      <!-- 多智能体状态机控制台 & 免Key实时派工对话 -->
+      <!-- 会诊回放 & 问答 -->
       <div class="card" style="border-left:4px solid var(--accent);">
         <div class="row-between">
           <div>
             <div class="eyebrow">STATEFUL MULTI-AGENT ORCHESTRATOR · 会话 ${esc(sess.session_id || `mas-${pack.trading_day}-${t.etf_code}`)}</div>
-            <h2>五阶段多智能体推理管线 &amp; 在线派工交互台（免 API Key 开箱即用）</h2>
+            <h2>会诊流程回放 &amp; 问答台（规则引擎决策，LLM 只做公告风险定性）</h2>
           </div>
           <div class="actions">
             <button class="btn small primary" id="btn-replay-agent" ${state.chatBusy ? 'disabled' : ''}>▶ 动态回放 5 阶段推理</button>
@@ -668,7 +668,7 @@
           <div class="row-between" style="gap:8px;">
             <div class="filter-bar">
               <span class="muted" style="font-weight:600;">一键派工体验：</span>
-              <button class="btn small quick-ask" data-q="派八个智能体评估 ${esc(t.etf_code)} ${esc(t.etf_name)} 现在能不能买？">评估 ${esc(t.etf_name)}</button>
+              <button class="btn small quick-ask" data-q="评估 ${esc(t.etf_code)} ${esc(t.etf_name)} 现在能不能买？">评估 ${esc(t.etf_name)}</button>
               <button class="btn small quick-ask" data-q="为什么风控反证官对 ${esc(t.etf_name)} 提出分歧或降仓质询？">查看风控反证质询</button>
               <button class="btn small quick-ask" data-q="回测夏普是怎么算的？样本外表现如何？有哪些局限？">回测口径与样本外</button>
               <button class="btn small quick-ask" data-q="汇总今天所有单标的过线的行业 ETF 机会">今日过线行业汇总</button>
@@ -678,7 +678,7 @@
           </div>
 
           <form id="agent-ask-form" class="inline-form" style="margin-top:8px;">
-            <input id="agent-ask-input" type="text" placeholder="向多智能体团队提问，例如：评估 588200 / 半导体能不能买 / 为什么降半仓 / 检查模拟舱持仓…" style="flex:1;min-width:240px;" ${state.chatBusy ? 'disabled' : ''} />
+            <input id="agent-ask-input" type="text" placeholder="提问，例如：评估 588200 / 半导体能不能买 / 为什么降半仓 / 检查模拟舱持仓…" style="flex:1;min-width:240px;" ${state.chatBusy ? 'disabled' : ''} />
             <button type="submit" class="btn primary" ${state.chatBusy ? 'disabled' : ''}>${state.chatBusy ? '推理中…' : '发送派工'}</button>
           </form>
 
@@ -698,7 +698,7 @@
         <div class="row-between" style="margin-bottom:10px;">
           <div>
             <div class="eyebrow">双引擎互补裁决 · 交易基准日 ${esc(pack.trading_day)} · 采样 ${esc((pack.as_of || '').replace('T', ' '))}</div>
-            <h2>Part 1 确定性技术面漏斗 × Part 2 前三大重仓选股多智能体排雷</h2>
+            <h2>第一关 量化漏斗 × 第二关 重仓破位风控与公告排雷</h2>
           </div>
           ${targets.length > 1 ? `
             <div class="seg-bar">
@@ -867,17 +867,17 @@
         </div>
       </div>
 
-      <!-- 多智能体辩论流 / Tool Calls 工具轨迹 / 角色权限矩阵 三视图面板 -->
+      <!-- 检查结论 / 工具回执 / 模块说明 三视图面板 -->
       <div class="card">
         <div class="row-between" style="margin-bottom:10px;">
           <div>
-            <div class="eyebrow">PART 2 · MULTI-AGENT DEBATE, TOOL TRACE &amp; GOVERNANCE</div>
-            <h2>八大智能体交叉辩论、工具调用日志与架构权限</h2>
+            <div class="eyebrow">PART 2 · RISK CHECKS, TOOL TRACE &amp; MODULE MAP</div>
+            <h2>风控检查、工具回执与模块说明（哪些是规则、哪些用大模型、哪些已验证）</h2>
           </div>
           <div class="seg-bar">
-            <button class="seg-btn ${state.agentTraceTab === 'debate' ? 'active' : ''}" data-trace-tab="debate">多轮辩论与角色纪要</button>
-            <button class="seg-btn ${state.agentTraceTab === 'tools' ? 'active' : ''}" data-trace-tab="tools">Tool Calls 工具轨迹 (${toolCalls.length})</button>
-            <button class="seg-btn ${state.agentTraceTab === 'specs' ? 'active' : ''}" data-trace-tab="specs">8 智能体权限架构</button>
+            <button class="seg-btn ${state.agentTraceTab === 'debate' ? 'active' : ''}" data-trace-tab="debate">检查结论与纪要</button>
+            <button class="seg-btn ${state.agentTraceTab === 'tools' ? 'active' : ''}" data-trace-tab="tools">工具回执 (${toolCalls.length})</button>
+            <button class="seg-btn ${state.agentTraceTab === 'specs' ? 'active' : ''}" data-trace-tab="specs">模块与引擎</button>
           </div>
         </div>
 
@@ -885,7 +885,7 @@
           ${challenges.length ? `
             <div class="challenge-card">
               <div class="row-between" style="margin-bottom:4px;">
-                <strong>⚡ Round 2 · 风控反证智能体（Critic）发起 ${challenges.length} 项交叉质询</strong>
+                <strong>⚡ 风控检查发现 ${challenges.length} 项问题</strong>
                 <span class="pill warn">主控响应：${esc(resolution.action || '已采纳修正')}</span>
               </div>
               ${challenges.map((ch) => `<div style="margin-top:3px;">• 质询对象 <code>${esc(ch.target_agent)}</code>：<strong>${esc(ch.issue)}</strong> ➔ <em>${esc(ch.action_request)}</em></div>`).join('')}
@@ -912,14 +912,14 @@
           </div>
         ` : state.agentTraceTab === 'tools' ? `
           <div class="banner info">
-            <strong>可观测工具调用链（Observable Tool Use）：</strong>以下记录了本次多智能体会话在取证阶段自动执行的全部底层确定性工具调用、输入参数与产出的不可变 SHA256 证据哈希，杜绝大模型凭空捏造财务或行情数值。
+            <strong>可观测工具调用链（Observable Tool Use）：</strong>以下记录了本次会诊在取证阶段由上游管线执行的工具调用、输入参数与不可变 SHA256 证据哈希；状态按实际是否取到数据判定。
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>调用方智能体</th>
+                  <th>调用方模块</th>
                   <th>工具函数 (Tool Name)</th>
                   <th>输入参数 (JSON Args)</th>
                   <th>返回观测摘要 (Observation)</th>
@@ -941,15 +941,15 @@
           </div>
         ` : `
           <div class="banner info">
-            <strong>多智能体职责隔离与黄金铁律（Guardrails）：</strong>8 个智能体按 Orchestrator（主控）、Verifier（数据审计）、Specialist（四大领域研究）、Critic（独立唱反调风控）、Communicator（执行转化）分层协同；当第一关确定性量化评分未达 65 分或触发 MA20 止损线时，系统剥夺智能体开仓权限以保护夏普比率。
+            <strong>模块分工（如实标注）：</strong>决策由确定性规则完成；只有「公告风险 Agent」会调用大模型，且只能让判断更谨慎；「重仓破位风控」经历史持仓回测证明有效（夏普 1.00→1.09，回撤 −22.9%→−19.5%）；其余模块只提供背景提示。第一关量化未过线时，任何模块都不能翻案买入。
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>智能体标识</th>
-                  <th>角色名称</th>
-                  <th>架构类型</th>
+                  <th>模块标识</th>
+                  <th>模块名称</th>
+                  <th>引擎</th>
                   <th>绑定专属工具 (Bound Tools)</th>
                   <th>权限边界与职责</th>
                 </tr>
@@ -959,7 +959,7 @@
                   <tr>
                     <td class="mono"><strong>${esc(ag.id)}</strong></td>
                     <td><strong>${esc(ag.name)}</strong></td>
-                    <td><span class="pill ${ag.role_type === 'orchestrator' ? 'ok' : ag.role_type === 'critic' ? 'warn' : 'info'}">${esc(ag.role_type)}</span></td>
+                    <td><span class="pill ${String(ag.engine || '').includes('LLM') ? 'warn' : 'info'}">${esc(ag.engine || ag.role_type)}</span></td>
                     <td class="mono muted" style="font-size:11px;white-space:normal;max-width:260px;">${esc((ag.bound_tools || []).join(', '))}</td>
                     <td style="white-space:normal;min-width:260px;">${esc(ag.authority)}</td>
                   </tr>`).join('')}
@@ -1722,7 +1722,7 @@
           </div>
           <div class="modal-body">
             <div class="banner info">
-              <strong>默认免 Key 即可完整交互：</strong>本系统内置基于 SHA256 证据快照的确定性多智能体推理机，<strong>无需填写任何 API Key</strong> 即可回放 5 阶段推理轨迹与派工问答。<br/>
+              <strong>默认免 Key 即可完整交互：</strong>本系统的决策由确定性规则完成，<strong>无需填写任何 API Key</strong> 即可回放会诊流程与问答。<br/>
               若您希望测试在线大模型自由推理增强，可填入您自有的 OpenAI 兼容 API Key（<strong>密钥仅保存在您当前浏览器的本地存储中，项目作者不提供公共密钥，亦无任何后端收集密钥</strong>）。
             </div>
             <div style="display:flex;flex-direction:column;gap:10px;">
@@ -1782,13 +1782,13 @@
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l5-5 3.5 3.5L17 7"/><path d="M13 7h4v4"/></svg>
             </div>
             <div>
-              <div class="eyebrow">短线20日夏普波动率风险预算漏斗 × 场外联接C × 五阶段八智能体重仓穿透系统</div>
+              <div class="eyebrow">短线 20 日行业 ETF 量化漏斗 × 重仓破位风控（已回测）× 公告风险 Agent（LLM + 护栏）</div>
               <h1>选股与 ETF 投研</h1>
             </div>
           </div>
           <div class="actions">
             <nav class="tabs" aria-label="主工作台切换">
-              <button class="tab ${state.tab === 'committee' ? 'active' : ''}" data-tab="committee">智能体协同室</button>
+              <button class="tab ${state.tab === 'committee' ? 'active' : ''}" data-tab="committee">今日会诊</button>
               <button class="tab ${state.tab === 'short' ? 'active' : ''}" data-tab="short">短线选基与场外C</button>
               <button class="tab ${state.tab === 'portfolio' ? 'active' : ''}" data-tab="portfolio">模拟舱与七年实证</button>
               <button class="tab ${state.tab === 'market' ? 'active' : ''}" data-tab="market">重仓穿透与份额</button>
@@ -1811,7 +1811,7 @@
         ${bodyHtml}
 
         <footer class="footer-note">
-          <strong>合规与风险免责声明：</strong>本系统所有行业 ETF 量化打分、场外联接 C 匹配、前十大重仓选股穿透及多智能体辩论裁决均基于公开行情与披露公告自动核验生成（底层绑定 SHA256 不可变证据指纹），<strong>仅用于学术/投研方法验证与前瞻模拟盘记录，不构成任何真实证券或基金投资建议，严禁据此向真实券商下单</strong>。
+          <strong>合规与风险免责声明：</strong>本系统所有行业 ETF 量化打分、场外联接 C 匹配、前十大重仓选股穿透及风控裁决均基于公开行情与披露公告自动核验生成（底层绑定 SHA256 不可变证据指纹），<strong>仅用于学术/投研方法验证与前瞻模拟盘记录，不构成任何真实证券或基金投资建议，严禁据此向真实券商下单</strong>。
         </footer>
       </div>
 
