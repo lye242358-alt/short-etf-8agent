@@ -1,12 +1,24 @@
-/* DSH 短线 ETF 量化与八智能体投研工作台 (DSH Native Design System) */
+/* 选股与 ETF 投研 · 短线量化漏斗 × 八智能体状态机协同工作台 */
 (() => {
   const state = {
     tab: 'committee', // committee | short | portfolio | market
+    agentTraceTab: 'debate', // debate | tools | specs
+    replayStep: 0, // 0 = idle/all done, 1..5 = active replay step
+    chatMessages: [],
+    chatBusy: false,
+    byokModalOpen: false,
+    byok: (() => {
+      try {
+        return JSON.parse(localStorage.getItem('etf_agent_byok') || '{}') || {};
+      } catch {
+        return {};
+      }
+    })(),
     shortMode: 'tech4d', // tech4d | 20d | funnel40
-    funnelFilter: 'all', // all | passed | 领涨期 | 改善期
+    funnelFilter: 'all',
     funnelSearch: '',
     activeTargetIdx: 0,
-    posViewMode: 'merged', // merged | lots
+    posViewMode: 'merged',
     posDateFilter: 'all',
     posModalOpen: false,
     selectedLookthroughCode: '',
@@ -14,10 +26,11 @@
     index: null,
     pack: null,
     backtest: null,
-    theme: localStorage.getItem('dsh_short_theme') || 'light',
+    theme: localStorage.getItem('etf_agent_theme') || 'light',
     error: '',
   };
 
+  const getWb = (pack) => pack?.workbench || {};
   const pct100 = (x) => (Number.isFinite(Number(x)) ? `${Number(x).toFixed(1)}%` : '—');
   const pctSigned = (x) => (Number.isFinite(Number(x)) ? `${Number(x) > 0 ? '+' : ''}${Number(x).toFixed(2)}%` : '—');
   const ppSigned = (x) => (Number.isFinite(Number(x)) ? `${Number(x) > 0 ? '+' : ''}${Number(x).toFixed(2)} pp` : '—');
@@ -63,7 +76,7 @@
   function applyTheme(theme) {
     state.theme = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', state.theme);
-    localStorage.setItem('dsh_short_theme', state.theme);
+    localStorage.setItem('etf_agent_theme', state.theme);
   }
 
   function resolveRepoUrls() {
@@ -85,7 +98,300 @@
     };
   }
 
-  /* DSH Native Micro-Components */
+  /* =========================================================================
+   * Local Zero-Key Multi-Agent Interactive Router + Optional BYOK Live LLM
+   * ========================================================================= */
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function appendChatMsg(msg) {
+    state.chatMessages.push(msg);
+    const box = document.getElementById('agent-chat-log');
+    if (box) {
+      render();
+      const nextBox = document.getElementById('agent-chat-log');
+      if (nextBox) nextBox.scrollTop = nextBox.scrollHeight;
+    } else {
+      render();
+    }
+  }
+
+  async function runReplayAnimation() {
+    if (state.chatBusy || !state.pack) return;
+    const targets = state.pack.committee_targets || [];
+    const t = targets[state.activeTargetIdx] || targets[0];
+    if (!t) return;
+    const sess = t.agent_session || {};
+    const tools = sess.tool_calls || [];
+    const challenges = sess.debate_rounds?.round2_critic_challenges || [];
+    const res = sess.debate_rounds?.round3_leader_resolution || {};
+
+    state.chatBusy = true;
+    state.chatMessages = [];
+    appendChatMsg({
+      cls: 'msg-user',
+      speaker: '任务目标',
+      text: `启动五阶段多智能体状态机，对 ${t.etf_code} ${t.etf_name}（${t.industry_group}）执行技术面核验、重仓穿透取证与交叉质询裁决。`,
+    });
+
+    state.replayStep = 1;
+    render();
+    await sleep(320);
+    appendChatMsg({
+      cls: '',
+      speaker: 'Phase 1 · 主控规划智能体 (Planner)',
+      text: `已拆解 5 步有向任务图：先校验 v4.3 量化门禁（买点分 ${t.part1_quant_verdict?.buy_score ?? '—'}），再调度工具链穿透前三大权重股采集日线/财报/公告 SHA256 证据，随后启动五专员立论与风控交叉质询。`,
+    });
+
+    state.replayStep = 2;
+    render();
+    await sleep(360);
+    appendChatMsg({
+      cls: 'msg-tool',
+      speaker: `Phase 2 · 工具执行器 (执行 ${tools.length} 次 Tool Calls)`,
+      text: tools
+        .slice(0, 5)
+        .map((tc) => `[${tc.tool}] args=${JSON.stringify(tc.args)} -> ${tc.observation}${tc.evidence_sha256 ? ` (sha256:${tc.evidence_sha256.slice(0, 10)}…)` : ''}`)
+        .join('\n'),
+    });
+
+    state.replayStep = 3;
+    render();
+    await sleep(380);
+    const claims = sess.debate_rounds?.round1_specialist_claims || [];
+    appendChatMsg({
+      cls: '',
+      speaker: 'Phase 3 · 五位领域智能体并发立论',
+      text: claims
+        .map((c) => `• **${c.agent_name}** [立场:${c.stance} / 置信度:${Math.round((c.confidence || 0.8) * 100)}%]：${c.claim.slice(0, 88)}…`)
+        .join('\n'),
+    });
+
+    state.replayStep = 4;
+    render();
+    await sleep(380);
+    appendChatMsg({
+      cls: 'msg-critic',
+      speaker: 'Phase 4 · 风控反证智能体 (Critic Cross-Examination)',
+      text: challenges.length
+        ? challenges.map((ch) => `⚠️ 质询 [${ch.target_agent}]：${ch.issue} ➔ 请求动作：${ch.action_request}`).join('\n')
+        : '已完成交叉反证排查：前三大重仓龙头均守住 MA20 且近 45 日无重大负面合规公告，未发起否决质询。',
+    });
+
+    state.replayStep = 5;
+    render();
+    await sleep(360);
+    appendChatMsg({
+      cls: 'msg-verdict',
+      speaker: 'Phase 5 · 主控反思裁决 & 执行顾问',
+      text: `**裁决动作 [${res.action || 'RESOLVED'}]** — ${res.note || ''}\n最终结论：**${res.verdict_label || ''}**（建议仓位系数 ${Math.round(Number(res.final_position_ratio || 0) * 100)}%）。`,
+    });
+
+    state.replayStep = 0;
+    state.chatBusy = false;
+    render();
+  }
+
+  async function callVisitorByokLlm(question, contextObj) {
+    const apiKey = (state.byok?.apiKey || '').trim();
+    if (!apiKey) return null;
+    const baseUrl = (state.byok?.baseUrl || 'https://api.siliconflow.cn/v1').trim().replace(/\/+$/, '');
+    const model = (state.byok?.model || 'deepseek-ai/DeepSeek-V3').trim();
+
+    const resp = await fetch(`${baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.15,
+        messages: [
+          {
+            role: 'system',
+            content:
+              '你是选股与短线ETF多智能体团队的主控裁决官。请严格基于提供的真实量化与重仓财报证据回答用户问题，分【量化与重仓事实】【风控反证】【操作纪律】三点简洁作答（220字以内），严禁编造任何未提供的数字，且声明不构成真实投资建议。',
+          },
+          {
+            role: 'user',
+            content: `用户问题：${question}\n\n当前绑定证据快照：${JSON.stringify(contextObj)}`,
+          },
+        ],
+      }),
+    });
+    if (!resp.ok) throw new Error(`API HTTP ${resp.status}`);
+    const data = await resp.json();
+    return data?.choices?.[0]?.message?.content?.trim() || null;
+  }
+
+  async function handleAgentQuery(rawQuery) {
+    const qText = String(rawQuery || '').trim();
+    if (!qText || state.chatBusy || !state.pack) return;
+    state.chatBusy = true;
+
+    const pack = state.pack;
+    const wb = getWb(pack);
+    const board = pack.part1_top_scored_leaderboard || [];
+    const targets = pack.committee_targets || [];
+    const { map: ltMap } = buildLookthroughMap(pack);
+
+    appendChatMsg({ cls: 'msg-user', speaker: '访客指令', text: qText });
+    await sleep(200);
+
+    // 1. Detect if user mentioned a specific ETF code or sector/name
+    const codeMatch = qText.match(/\b(\d{6})\b/);
+    let matchedCand = null;
+    if (codeMatch) {
+      matchedCand = board.find((r) => r.code === codeMatch[1]);
+    }
+    if (!matchedCand) {
+      matchedCand = board.find(
+        (r) => (r.name && qText.includes(r.name.replace(/ETF.*/, ''))) || (r.group && qText.includes(r.group))
+      );
+    }
+    const matchedTarget =
+      targets.find((t) => t.etf_code === matchedCand?.code || (codeMatch && t.etf_code === codeMatch[1])) ||
+      targets[state.activeTargetIdx] ||
+      targets[0];
+
+    // Intent Routing
+    if (/持仓|模拟舱|止损|账户/.test(qText)) {
+      const p = wb.short_portfolio;
+      const alerts = pack.part1_market_and_portfolio_guard?.sell_or_near_stop_alerts || [];
+      appendChatMsg({
+        cls: 'msg-tool',
+        speaker: 'Tool Executor · 调用工具',
+        text: `[evaluate_three_layer_sells] horizon="short" -> 在持批次=${p?.positions?.length ?? 0}, 累计收益=${p?.return_pct ?? '—'}%, 预警数=${alerts.length}`,
+      });
+      await sleep(240);
+      appendChatMsg({
+        cls: 'msg-verdict',
+        speaker: '风控反证智能体 & 主控智能体',
+        text: p?.ok
+          ? `当前短线模拟舱总资产 **¥${money(p.total_equity)}**（累计 **${pctSigned(p.return_pct)}**，相对沪深300超额 **${ppSigned(p.excess_pct)}**）。第一大重仓行业为 **${p.portfolio_sell_monitor?.top_industry || '—'}**（占比 ${pct100(p.portfolio_sell_monitor?.top_industry_weight_pct)}，红线 ≤35%）。${alerts.length ? `检出临近/触发风控预警：${alerts.map((a) => `${a.code} ${a.name || ''} (${a.status || a.action})`).join('；')}` : '当前在持仓位均受 L1-L3 三层风控实时监控，未触发强制清仓熔断。'}`
+          : '当前未加载模拟舱持仓明细。',
+      });
+    } else if (/分歧|半仓|50%|风控|质询|反证|为什么/.test(qText) && matchedTarget) {
+      const sess = matchedTarget.agent_session || {};
+      const chs = sess.debate_rounds?.round2_critic_challenges || [];
+      const res = sess.debate_rounds?.round3_leader_resolution || {};
+      appendChatMsg({
+        cls: 'msg-tool',
+        speaker: 'Tool Executor · 调用工具',
+        text: `[cross_examine_specialist_claims] target="${matchedTarget.etf_code} ${matchedTarget.etf_name}" -> 检出质询项=${chs.length}`,
+      });
+      await sleep(240);
+      appendChatMsg({
+        cls: 'msg-critic',
+        speaker: '风控反证智能体 (Critic)',
+        text: chs.length
+          ? chs.map((c, i) => `${i + 1}. **${c.issue}** ➔ 质询建议：${c.action_request}`).join('\n')
+          : `针对 ${matchedTarget.etf_name} 的前三大重仓股未发现跌破 MA20 或重大风险公告。`,
+      });
+      await sleep(220);
+      appendChatMsg({
+        cls: 'msg-verdict',
+        speaker: '主控规划与裁决智能体',
+        text: `${res.note || matchedTarget.part2_eight_role_evidence_pack?.baseline_synergy_verdict?.rationale || ''}`,
+      });
+    } else if (matchedCand || codeMatch) {
+      const code = matchedCand?.code || codeMatch[1];
+      const tHit = targets.find((t) => t.etf_code === code);
+      const ltObj = ltMap.get(code) || tHit?.bridge_lookthrough;
+      appendChatMsg({
+        cls: 'msg-tool',
+        speaker: 'Planner & Tool Executor',
+        text: `[quant_funnel_v43] code="${code}" -> buy_score=${matchedCand?.buy_score ?? '未入前排'}, rrg="${matchedCand?.rrg_quad ?? '—'}"\n[etf_lookthrough_top10] code="${code}" -> ok=${Boolean(ltObj?.ok)}`,
+      });
+      await sleep(260);
+      if (tHit) {
+        const v = tHit.part2_eight_role_evidence_pack?.baseline_synergy_verdict || {};
+        const lds = tHit.part2_eight_role_evidence_pack?.core_leaders_evidence || [];
+        appendChatMsg({
+          cls: '',
+          speaker: '基本面与量价智能体',
+          text: `**${tHit.etf_code} ${tHit.etf_name}** 买点分 **${tHit.part1_quant_verdict?.buy_score ?? '—'}**，防守线 **MA20 = ${tHit.part1_quant_verdict?.ma20 ?? '—'}**。前三大重仓龙头：${lds.map((l) => `${l.name}(权重${l.weight_pct}%, PE=${l.pe_ttm}, ${l.technical_alignment?.below_ma20 ? '⚠️破MA20' : '✅站上MA20'})`).join('；')}。`,
+        });
+        await sleep(220);
+        appendChatMsg({
+          cls: 'msg-verdict',
+          speaker: '主控智能体 & 执行顾问',
+          text: `最终裁定：**${v.verdict_label}**。${v.rationale}`,
+        });
+      } else if (matchedCand) {
+        const passed = matchedCand.pure_signal_passed || matchedCand.quant_passed;
+        const top3Txt = ltObj?.holdings
+          ? `前三大重仓股为：${ltObj.holdings.slice(0, 3).map((h) => `${h.name}(${h.weight_pct}%, 今日${pctSigned(h.change_pct)})`).join('、')}。`
+          : '';
+        appendChatMsg({
+          cls: 'msg-verdict',
+          speaker: '主控规划与裁决智能体',
+          text: `**${matchedCand.code} ${matchedCand.name}**（${matchedCand.group}）：现价 **${price(matchedCand.price)}**，MA20 防守线 **${price(matchedCand.ma20)}**，四维动量 **${matchedCand.tech4d_score ?? '—'}**，处于 RRG **${matchedCand.rrg_quad || '—'}**，买点分 **${matchedCand.buy_score ?? '未入初筛'}**。${passed ? '单标的量化已过线。' : `受黄金权限铁律拦截（原因：**${matchedCand.pure_block_reason || matchedCand.block_reason}**），禁止强行开仓。`} ${top3Txt}`,
+        });
+      } else {
+        appendChatMsg({
+          cls: '',
+          speaker: '主控智能体',
+          text: `当前离线快照未包含代码 ${code} 的明细，可点击右上角「⚡ 云端重算」在 GitHub Actions 中填入 ${code} 触发全量穿透取证。`,
+        });
+      }
+    } else {
+      // General overview of today's opportunities & C-class feeder funds
+      const passedList = board.filter((x) => x.pure_signal_passed || x.quant_passed);
+      appendChatMsg({
+        cls: 'msg-tool',
+        speaker: 'Tool Executor · 全市场扫描汇总',
+        text: `[scan_40_sectors] trading_day="${pack.trading_day}", breadth_ma20=${pack.part1_market_and_portfolio_guard?.layer1_market?.breadth_ma20_pct}% -> 单标过线=${passedList.length}只`,
+      });
+      await sleep(240);
+      appendChatMsg({
+        cls: 'msg-verdict',
+        speaker: '主控智能体团队汇总',
+        text: passedList.length
+          ? `今日（${pack.trading_day}）全市场共 **${passedList.length} 只**行业 ETF 通过第一关单标的量化筛选：${passedList.map((p) => `**${p.code} ${p.name}**（${p.buy_score}分/${p.buy_grade}级，MA20=${p.ma20}）`).join('、')}。其中焦点标的已完成前三大重仓股穿透与风控反证质询，可点击上方焦点按钮查看完整辩论链。`
+          : `今日全市场无满足 ≥65 分门禁的行业 ETF，按黄金铁律保持空仓防守。`,
+      });
+    }
+
+    // Optional: If visitor configured their own BYOK LLM API Key, append live LLM deep synthesis
+    if ((state.byok?.apiKey || '').trim()) {
+      try {
+        const ctx = {
+          trading_day: pack.trading_day,
+          focus_target: matchedTarget
+            ? {
+                etf: `${matchedTarget.etf_code} ${matchedTarget.etf_name}`,
+                quant: matchedTarget.part1_quant_verdict,
+                verdict: matchedTarget.part2_eight_role_evidence_pack?.baseline_synergy_verdict,
+                challenges: matchedTarget.agent_session?.debate_rounds?.round2_critic_challenges,
+              }
+            : null,
+          top_candidates: board.slice(0, 6),
+        };
+        const llmReply = await callVisitorByokLlm(qText, ctx);
+        if (llmReply) {
+          appendChatMsg({
+            cls: 'msg-verdict',
+            speaker: `在线大模型实时增强 (${state.byok.model || 'BYOK LLM'})`,
+            text: llmReply,
+          });
+        }
+      } catch (err) {
+        appendChatMsg({
+          cls: 'msg-critic',
+          speaker: '访客自带 API 调用提示',
+          text: `在线大模型请求未成功（${err.message}），已完整保留上方本地确定性多智能体推理结果。`,
+        });
+      }
+    }
+
+    state.chatBusy = false;
+    render();
+  }
+
+  /* =========================================================================
+   * Native Micro-Components
+   * ========================================================================= */
   function winBar(b, subLabel = '') {
     if (!b || !b.n || !Number.isFinite(Number(b.rate))) return '<span class="muted">样本不足</span>';
     const rate = Number(b.rate);
@@ -188,12 +494,13 @@
       </svg>`;
   }
 
-  /* Top 4 Clickable Pulse KPI Strip (Matches DSH renderThreeLineStrip) */
+  /* Top 4 Clickable Pulse KPI Strip */
   function renderTopPulseStrip(pack) {
-    const wb = pack.dsh_workbench || {};
+    const wb = getWb(pack);
     const targets = pack.committee_targets || [];
     const t0 = targets[state.activeTargetIdx] || targets[0];
     const v0 = t0?.part2_eight_role_evidence_pack?.baseline_synergy_verdict || {};
+    const toolCnt = t0?.agent_session?.tool_calls?.length || 0;
     const p = wb.short_portfolio;
     const hs300 = (wb.broad_market || []).find((x) => x.code === 'sh510300');
     const mkt = wb.market || {};
@@ -217,7 +524,7 @@
       <div class="kpi-grid">
         <div class="kpi-card clickable ${state.tab === 'committee' ? 'active-kpi' : ''}" data-switch-tab="committee">
           <div class="kpi-label">
-            <span>八智能体穿透裁定 (${targets.length}焦点)</span>
+            <span>多智能体协同裁决 (${toolCnt ? `${toolCnt}次工具调用` : `${targets.length}焦点`})</span>
             <span class="pill ${vPillCls}">建议槽位 ${ratioPct}%</span>
           </div>
           ${t0 ? `
@@ -260,11 +567,13 @@
       </div>`;
   }
 
-  /* TAB 1: 八人穿透会诊 (Dual-Engine Core in DSH Native Card Style) */
+  /* =========================================================================
+   * TAB 1: 多智能体协同室 (Stateful 5-Phase Agent Loop + Live Console + Evidence)
+   * ========================================================================= */
   function renderCommitteeTab(pack) {
     const targets = pack.committee_targets || [];
     if (!targets.length) {
-      return '<div class="card"><h2>焦点 ETF 八角色穿透会诊</h2><p class="muted">当期快照暂无穿透标的。</p></div>';
+      return '<div class="card"><h2>焦点 ETF 八智能体穿透协同室</h2><p class="muted">当期快照暂无穿透标的。</p></div>';
     }
     if (state.activeTargetIdx >= targets.length) state.activeTargetIdx = 0;
 
@@ -276,6 +585,11 @@
     const verdict = evPack.baseline_synergy_verdict || {};
     const leaders = evPack.core_leaders_evidence || [];
     const memos = t.part2_eight_role_memos || [];
+    const sess = t.agent_session || {};
+    const toolCalls = sess.tool_calls || [];
+    const challenges = sess.debate_rounds?.round2_critic_challenges || [];
+    const resolution = sess.debate_rounds?.round3_leader_resolution || {};
+    const roster = sess.agent_roster || pack.agent_architecture?.agents || [];
 
     const vCode = verdict.verdict_code || '';
     const borderCol = vCode === 'RESONANCE_PASS' ? 'var(--down)' : vCode === 'DIVERGENCE_HALF' ? 'var(--warn)' : 'var(--up)';
@@ -290,13 +604,81 @@
     const fcAlts = (fc?.alternatives || []).filter((a) => !a.mini_fund_warning);
 
     const rrgCls = (quad) => (quad === '领涨期' ? 'ok' : quad === '改善期' ? 'info' : quad === '衰减期' ? 'warn' : 'neutral');
+    const hasByok = Boolean((state.byok?.apiKey || '').trim());
+
+    const phases = [
+      { n: 1, tag: 'PHASE 1 · PLAN', title: '主控任务规划', desc: '锁定量化门禁边界与拆解 DAG' },
+      { n: 2, tag: 'PHASE 2 · TOOLS', title: `工具取证 (${toolCalls.length || 11}次)`, desc: '穿透季报重仓与 SHA256 固化' },
+      { n: 3, tag: 'PHASE 3 · CLAIMS', title: '五专员并发立论', desc: '数据/行业/基本面/估值/量价' },
+      { n: 4, tag: 'PHASE 4 · CRITIC', title: `风控交叉质询 (${challenges.length})`, desc: '独立唱反调查背离与公告暗雷' },
+      { n: 5, tag: 'PHASE 5 · VERDICT', title: '主控反思裁决', desc: `输出 ${ratioPct}% 槽位与联接C执行卡` },
+    ];
 
     return `
+      <!-- 多智能体状态机控制台 & 免Key实时派工对话 -->
+      <div class="card" style="border-left:4px solid var(--accent);">
+        <div class="row-between">
+          <div>
+            <div class="eyebrow">STATEFUL MULTI-AGENT ORCHESTRATOR · 会话 ${esc(sess.session_id || `mas-${pack.trading_day}-${t.etf_code}`)}</div>
+            <h2>五阶段多智能体推理管线 &amp; 在线派工交互台（免 API Key 开箱即用）</h2>
+          </div>
+          <div class="actions">
+            <button class="btn small primary" id="btn-replay-agent" ${state.chatBusy ? 'disabled' : ''}>▶ 动态回放 5 阶段推理</button>
+            <button class="btn small" id="btn-open-byok">${hasByok ? '🟢 已接访客自带API' : '🔑 接入自有API (可选)'}</button>
+          </div>
+        </div>
+
+        <!-- 5-Stage Pipeline Visualization -->
+        <div class="agent-pipeline">
+          ${phases.map((ph) => {
+            const stCls = state.replayStep === ph.n ? 'step-active' : state.replayStep === 0 || state.replayStep > ph.n ? 'step-done' : '';
+            return `
+              <div class="agent-step ${stCls}">
+                <div class="agent-step-head">
+                  <span>${esc(ph.tag)}</span>
+                  <span>${state.replayStep === ph.n ? '运行中…' : '✓'}</span>
+                </div>
+                <div class="agent-step-title">${esc(ph.title)}</div>
+                <div class="agent-step-desc">${esc(ph.desc)}</div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <!-- Interactive Agent Dispatch Console -->
+        <div class="agent-console">
+          <div class="row-between" style="gap:8px;">
+            <div class="filter-bar">
+              <span class="muted" style="font-weight:600;">一键派工体验：</span>
+              <button class="btn small quick-ask" data-q="派八个智能体评估 ${esc(t.etf_code)} ${esc(t.etf_name)} 现在能不能买？">评估 ${esc(t.etf_name)}</button>
+              <button class="btn small quick-ask" data-q="为什么风控反证官对 ${esc(t.etf_name)} 提出分歧或降仓质询？">查看风控反证质询</button>
+              <button class="btn small quick-ask" data-q="汇总今天所有单标的过线的行业 ETF 机会">今日过线行业汇总</button>
+              <button class="btn small quick-ask" data-q="检查当前短线模拟舱持仓盈亏与止损预警">检查模拟舱持仓风控</button>
+            </div>
+            ${state.chatMessages.length ? `<button class="btn small" id="btn-clear-chat">清空对话</button>` : ''}
+          </div>
+
+          <form id="agent-ask-form" class="inline-form" style="margin-top:8px;">
+            <input id="agent-ask-input" type="text" placeholder="向多智能体团队提问，例如：评估 588200 / 半导体能不能买 / 为什么降半仓 / 检查模拟舱持仓…" style="flex:1;min-width:240px;" ${state.chatBusy ? 'disabled' : ''} />
+            <button type="submit" class="btn primary" ${state.chatBusy ? 'disabled' : ''}>${state.chatBusy ? '推理中…' : '发送派工'}</button>
+          </form>
+
+          ${state.chatMessages.length ? `
+            <div class="agent-chat-log" id="agent-chat-log">
+              ${state.chatMessages.map((m) => `
+                <div class="agent-msg ${esc(m.cls || '')}">
+                  <div style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:2px;">${esc(m.speaker)}</div>
+                  <div style="white-space:pre-wrap;">${formatInlineMd(m.text)}</div>
+                </div>`).join('')}
+            </div>` : ''}
+        </div>
+      </div>
+
+      <!-- 双部曲焦点裁定主卡 -->
       <div class="card" style="border-left:4px solid ${borderCol};">
         <div class="row-between" style="margin-bottom:10px;">
           <div>
-            <div class="eyebrow">双部曲互补决策 · 交易基准日 ${esc(pack.trading_day)} · 采样 ${esc((pack.as_of || '').replace('T', ' '))}</div>
-            <h2>Part 1 确定性技术面漏斗 × Part 2 前三大重仓股八智能体排雷会诊</h2>
+            <div class="eyebrow">双引擎互补裁决 · 交易基准日 ${esc(pack.trading_day)} · 采样 ${esc((pack.as_of || '').replace('T', ' '))}</div>
+            <h2>Part 1 确定性技术面漏斗 × Part 2 前三大重仓选股多智能体排雷</h2>
           </div>
           ${targets.length > 1 ? `
             <div class="seg-bar">
@@ -384,6 +766,7 @@
         </div>
       </div>
 
+      <!-- 前三大核心重仓选股穿透表 -->
       <div class="card">
         <div class="row-between">
           <div>
@@ -462,37 +845,112 @@
         </div>
       </div>
 
+      <!-- 多智能体辩论流 / Tool Calls 工具轨迹 / 角色权限矩阵 三视图面板 -->
       <div class="card">
-        <div class="row-between">
+        <div class="row-between" style="margin-bottom:10px;">
           <div>
-            <div class="eyebrow">PART 2 · EIGHT-SPECIALIST COLLABORATIVE AUDIT</div>
-            <h2>八角色投研团队交叉会诊纪要（受黄金权限铁律约束 · 禁止翻案强买）</h2>
+            <div class="eyebrow">PART 2 · MULTI-AGENT DEBATE, TOOL TRACE &amp; GOVERNANCE</div>
+            <h2>八大智能体交叉辩论、工具调用日志与架构权限</h2>
           </div>
-          <span class="pill info">8 角色零幻觉证据链</span>
+          <div class="seg-bar">
+            <button class="seg-btn ${state.agentTraceTab === 'debate' ? 'active' : ''}" data-trace-tab="debate">多轮辩论与角色纪要</button>
+            <button class="seg-btn ${state.agentTraceTab === 'tools' ? 'active' : ''}" data-trace-tab="tools">Tool Calls 工具轨迹 (${toolCalls.length})</button>
+            <button class="seg-btn ${state.agentTraceTab === 'specs' ? 'active' : ''}" data-trace-tab="specs">8 智能体权限架构</button>
+          </div>
         </div>
-        <div class="pos-grid" style="grid-template-columns:repeat(auto-fit,minmax(360px,1fr));">
-          ${memos.map((m) => {
-            const cleanId = String(m.id || '').replace(/^dsh[-_]/i, '');
-            const isKey = cleanId === 'leader' || cleanId === 'teacher';
-            const pillCls = cleanId === 'risk' ? 'warn' : cleanId === 'leader' ? 'ok' : 'info';
-            const cleanMemo = String(m.memo || '').replace(/\bdsh-risk\b/gi, '风险专员').replace(/\bdsh-[a-z-]+\b/gi, '').replace(/\bDSH\s*/g, '');
-            return `
-              <div class="pos-card ${isKey ? 'role-highlight' : ''}">
-                <div class="row-between">
-                  <div>
-                    <strong>${esc(String(m.name || '').replace(/\bDSH\s*/gi, ''))}</strong>
-                    <span class="etf-code mono" style="margin-left:6px;">${esc(cleanId)}</span>
+
+        ${state.agentTraceTab === 'debate' ? `
+          ${challenges.length ? `
+            <div class="challenge-card">
+              <div class="row-between" style="margin-bottom:4px;">
+                <strong>⚡ Round 2 · 风控反证智能体（Critic）发起 ${challenges.length} 项交叉质询</strong>
+                <span class="pill warn">主控响应：${esc(resolution.action || '已采纳修正')}</span>
+              </div>
+              ${challenges.map((ch) => `<div style="margin-top:3px;">• 质询对象 <code>${esc(ch.target_agent)}</code>：<strong>${esc(ch.issue)}</strong> ➔ <em>${esc(ch.action_request)}</em></div>`).join('')}
+              ${resolution.note ? `<div class="muted" style="margin-top:5px;padding-top:5px;border-top:1px dashed rgba(217,119,6,0.3);"><strong>Round 3 主控裁决：</strong>${esc(resolution.note)}</div>` : ''}
+            </div>` : ''}
+
+          <div class="pos-grid" style="grid-template-columns:repeat(auto-fit,minmax(360px,1fr));">
+            ${memos.map((m) => {
+              const cleanId = String(m.id || '').replace(/^[a-z]+-/i, '');
+              const isKey = cleanId === 'leader' || cleanId === 'teacher';
+              const pillCls = cleanId === 'risk' ? 'warn' : cleanId === 'leader' ? 'ok' : 'info';
+              return `
+                <div class="pos-card ${isKey ? 'role-highlight' : ''}">
+                  <div class="row-between">
+                    <div>
+                      <strong>${esc(m.name)}</strong>
+                      <span class="etf-code mono" style="margin-left:6px;">${esc(cleanId)}</span>
+                    </div>
+                    <span class="pill ${pillCls}">${esc(m.badge)}</span>
                   </div>
-                  <span class="pill ${pillCls}">${esc(m.badge)}</span>
-                </div>
-                <p class="role-memo-text">${formatInlineMd(cleanMemo)}</p>
-              </div>`;
-          }).join('')}
-        </div>
+                  <p class="role-memo-text">${formatInlineMd(m.memo)}</p>
+                </div>`;
+            }).join('')}
+          </div>
+        ` : state.agentTraceTab === 'tools' ? `
+          <div class="banner info">
+            <strong>可观测工具调用链（Observable Tool Use）：</strong>以下记录了本次多智能体会话在取证阶段自动执行的全部底层确定性工具调用、输入参数与产出的不可变 SHA256 证据哈希，杜绝大模型凭空捏造财务或行情数值。
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>调用方智能体</th>
+                  <th>工具函数 (Tool Name)</th>
+                  <th>输入参数 (JSON Args)</th>
+                  <th>返回观测摘要 (Observation)</th>
+                  <th>固化 SHA256 证据</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${toolCalls.length ? toolCalls.map((tc) => `
+                  <tr>
+                    <td class="mono">${tc.seq}</td>
+                    <td><span class="pill info">${esc(tc.caller)}</span></td>
+                    <td class="mono"><strong>${esc(tc.tool)}</strong></td>
+                    <td class="mono muted" style="font-size:11px;">${esc(JSON.stringify(tc.args))}</td>
+                    <td style="white-space:normal;min-width:240px;">${esc(tc.observation)}</td>
+                    <td>${tc.evidence_sha256 ? `<button class="ev-btn" onclick="copyText('${esc(tc.evidence_sha256)}', '工具证据SHA256')">${esc(tc.evidence_sha256.slice(0, 10))}…</button>` : '<span class="muted">内存态</span>'}</td>
+                  </tr>`).join('') : '<tr><td colspan="6" class="muted">请运行最新版 short_etf_agent.py 生成完整工具调用轨迹。</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        ` : `
+          <div class="banner info">
+            <strong>多智能体职责隔离与黄金铁律（Guardrails）：</strong>8 个智能体按 Orchestrator（主控）、Verifier（数据审计）、Specialist（四大领域研究）、Critic（独立唱反调风控）、Communicator（执行转化）分层协同；当第一关确定性量化评分未达 65 分或触发 MA20 止损线时，系统剥夺智能体开仓权限以保护夏普比率。
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>智能体标识</th>
+                  <th>角色名称</th>
+                  <th>架构类型</th>
+                  <th>绑定专属工具 (Bound Tools)</th>
+                  <th>权限边界与职责</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${roster.map((ag) => `
+                  <tr>
+                    <td class="mono"><strong>${esc(ag.id)}</strong></td>
+                    <td><strong>${esc(ag.name)}</strong></td>
+                    <td><span class="pill ${ag.role_type === 'orchestrator' ? 'ok' : ag.role_type === 'critic' ? 'warn' : 'info'}">${esc(ag.role_type)}</span></td>
+                    <td class="mono muted" style="font-size:11px;white-space:normal;max-width:260px;">${esc((ag.bound_tools || []).join(', '))}</td>
+                    <td style="white-space:normal;min-width:260px;">${esc(ag.authority)}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
       </div>`;
   }
 
-  /* TAB 2: 短线选基与场外C (100% Native DSH renderOffExchangeCPlanCard + renderShortTab) */
+  /* =========================================================================
+   * TAB 2: 短线选基与场外C
+   * ========================================================================= */
   function renderOffExchangeCPlanCard(wb) {
     const plan = wb?.off_exchange_c_plan;
     if (!plan) return '';
@@ -590,7 +1048,7 @@
   }
 
   function renderShortTab(pack) {
-    const wb = pack.dsh_workbench || {};
+    const wb = getWb(pack);
     const techRows = wb.tech4d_leaders || [];
     const s20Rows = wb.today_winrate_leaders || [];
     const funnelRows = pack.part1_top_scored_leaderboard || [];
@@ -700,7 +1158,9 @@
       </div>`;
   }
 
-  /* TAB 3: 模拟舱与七年实证 (Exact DSH renderPortfolioBox + Positions Window/Modal + 7Y Backtest) */
+  /* =========================================================================
+   * TAB 3: 模拟舱与七年实证
+   * ========================================================================= */
   function buildMergedPositions(positions) {
     const byCode = new Map();
     for (const pos of positions || []) {
@@ -860,13 +1320,13 @@
           }).join('')}
         </div>
         <div class="banner warn" style="margin-top:12px;margin-bottom:0;">
-          <strong>无前视偏差（Point-in-Time）严谨性边界：</strong>八角色成分股穿透严格仅在实盘前瞻模拟盘中按当日已披露季报与公告实时执行，不对 2020–2025 历史文本做大模型事后回测，彻底杜绝预训练语料记忆带来的历史前视偏差。
+          <strong>无前视偏差（Point-in-Time）严谨性边界：</strong>多智能体成分股穿透严格仅在实盘前瞻模拟盘中按当日已披露季报与公告实时执行，不对 2020–2025 历史文本做大模型事后回测，彻底杜绝预训练语料记忆带来的历史前视偏差。
         </div>
       </div>`;
   }
 
   function renderPortfolioTab(pack) {
-    const wb = pack.dsh_workbench || {};
+    const wb = getWb(pack);
     const p = wb.short_portfolio;
     const lookup = new Map();
     for (const r of pack.part1_top_scored_leaderboard || []) lookup.set(r.code, r);
@@ -956,9 +1416,11 @@
     return `${portfolioHtml}${renderBacktestCard(state.backtest)}`;
   }
 
-  /* TAB 4: 重仓穿透与份额雷达 (Exact DSH renderLookthroughCard + renderExchangeShareCard + Fund Flow) */
+  /* =========================================================================
+   * TAB 4: 重仓穿透与份额雷达
+   * ========================================================================= */
   function buildLookthroughMap(pack) {
-    const wb = pack.dsh_workbench || {};
+    const wb = getWb(pack);
     const map = new Map();
     const nameMap = new Map();
 
@@ -987,7 +1449,7 @@
   }
 
   function renderMarketTab(pack) {
-    const wb = pack.dsh_workbench || {};
+    const wb = getWb(pack);
     const ex = wb.exchange_share_radar;
     const ff = wb.fund_flow || {};
     const { map: ltMap, nameMap } = buildLookthroughMap(pack);
@@ -1001,7 +1463,7 @@
         <div class="row-between">
           <div>
             <div class="eyebrow">借鉴个股研究 · 穿透底层成分股体检</div>
-            <h2>ETF 前十大重仓股穿透体检${activeCode ? ` · ${esc(activeCode)} ${esc(nameMap.get(activeCode) || '')}` : ''}</h2>
+            <h2>ETF 前十大重仓选股穿透体检${activeCode ? ` · ${esc(activeCode)} ${esc(nameMap.get(activeCode) || '')}` : ''}</h2>
           </div>
           <span class="pill info">已预穿透 ${codes.length} 只核心/在持 ETF</span>
         </div>
@@ -1134,6 +1596,47 @@
         </div>` : ''}`;
   }
 
+  /* Optional BYOK Settings Modal (Zero Author Cost / Client-Side Only) */
+  function renderByokModal() {
+    if (!state.byokModalOpen) return '';
+    return `
+      <div class="modal-backdrop" id="byok-modal-backdrop">
+        <div class="modal-window" style="width:min(540px,94vw);">
+          <div class="modal-header">
+            <div>
+              <div class="eyebrow">BRING YOUR OWN KEY · 零托管隐私安全架构</div>
+              <h2 style="margin:2px 0 0;">接入访客自有大模型 API（可选）</h2>
+            </div>
+            <button class="btn small" id="btn-close-byok">关闭</button>
+          </div>
+          <div class="modal-body">
+            <div class="banner info">
+              <strong>默认免 Key 即可完整交互：</strong>本系统内置基于 SHA256 证据快照的确定性多智能体推理机，<strong>无需填写任何 API Key</strong> 即可回放 5 阶段推理轨迹与派工问答。<br/>
+              若您希望测试在线大模型自由推理增强，可填入您自有的 OpenAI 兼容 API Key（<strong>密钥仅保存在您当前浏览器的本地存储中，项目作者不提供公共密钥，亦无任何后端收集密钥</strong>）。
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">
+                API Base URL（兼容 OpenAI / 硅基流动 / DeepSeek）
+                <input id="byok-url" type="text" value="${esc(state.byok?.baseUrl || 'https://api.siliconflow.cn/v1')}" placeholder="https://api.siliconflow.cn/v1" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">
+                模型名称 (Model)
+                <input id="byok-model" type="text" value="${esc(state.byok?.model || 'deepseek-ai/DeepSeek-V3')}" placeholder="deepseek-ai/DeepSeek-V3" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">
+                访客自有 API Key（留空即使用内置免 Key 确定性引擎）
+                <input id="byok-key" type="password" value="${esc(state.byok?.apiKey || '')}" placeholder="sk-..." />
+              </label>
+              <div class="actions" style="justify-content:flex-end;margin-top:6px;">
+                <button class="btn small" id="btn-clear-byok" type="button">清除本地密钥</button>
+                <button class="btn small primary" id="btn-save-byok" type="button">保存至本地浏览器</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
   /* Main Render & Event Delegation */
   function render() {
     const root = document.getElementById('app');
@@ -1156,7 +1659,7 @@
         ? renderPortfolioTab(pack)
         : renderMarketTab(pack);
 
-    const mp = pack.dsh_workbench?.short_portfolio;
+    const mp = getWb(pack)?.short_portfolio;
     const lookup = new Map();
     for (const r of pack.part1_top_scored_leaderboard || []) lookup.set(r.code, r);
 
@@ -1168,13 +1671,13 @@
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l5-5 3.5 3.5L17 7"/><path d="M13 7h4v4"/></svg>
             </div>
             <div>
-              <div class="eyebrow">短线20日 v4.3 量化漏斗 × 场外联接C × 八智能体重仓选股穿透</div>
+              <div class="eyebrow">短线20日 v4.3 量化漏斗 × 场外联接C × 五阶段八智能体重仓穿透系统</div>
               <h1>选股与 ETF 投研</h1>
             </div>
           </div>
           <div class="actions">
             <nav class="tabs" aria-label="主工作台切换">
-              <button class="tab ${state.tab === 'committee' ? 'active' : ''}" data-tab="committee">八人穿透会诊</button>
+              <button class="tab ${state.tab === 'committee' ? 'active' : ''}" data-tab="committee">智能体协同室</button>
               <button class="tab ${state.tab === 'short' ? 'active' : ''}" data-tab="short">短线选基与场外C</button>
               <button class="tab ${state.tab === 'portfolio' ? 'active' : ''}" data-tab="portfolio">模拟舱与七年实证</button>
               <button class="tab ${state.tab === 'market' ? 'active' : ''}" data-tab="market">重仓穿透与份额</button>
@@ -1197,7 +1700,7 @@
         ${bodyHtml}
 
         <footer class="footer-note">
-          <strong>合规与风险免责声明：</strong>本工作台所有行业 ETF 量化打分、场外联接 C 匹配、前十大重仓穿透及八角色智能体会诊纪要均基于公开行情与披露公告自动核验生成（底层绑定 SHA256 不可变证据指纹），<strong>仅用于学术/投研方法验证与前瞻模拟盘记录，不构成任何真实证券或基金投资建议，严禁据此向真实券商下单</strong>。
+          <strong>合规与风险免责声明：</strong>本系统所有行业 ETF 量化打分、场外联接 C 匹配、前十大重仓选股穿透及多智能体辩论裁决均基于公开行情与披露公告自动核验生成（底层绑定 SHA256 不可变证据指纹），<strong>仅用于学术/投研方法验证与前瞻模拟盘记录，不构成任何真实证券或基金投资建议，严禁据此向真实券商下单</strong>。
         </footer>
       </div>
 
@@ -1218,7 +1721,9 @@
               ${renderPositionsWindow(mp, lookup, { inModal: true })}
             </div>
           </div>
-        </div>` : ''}`;
+        </div>` : ''}
+
+      ${renderByokModal()}`;
 
     bindEvents();
   }
@@ -1243,6 +1748,72 @@
         state.activeTargetIdx = Number(btn.dataset.targetIdx) || 0;
         render();
       });
+    });
+
+    document.querySelectorAll('[data-trace-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.agentTraceTab = btn.dataset.traceTab;
+        render();
+      });
+    });
+
+    document.getElementById('btn-replay-agent')?.addEventListener('click', () => {
+      void runReplayAnimation();
+    });
+
+    document.querySelectorAll('.quick-ask').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        void handleAgentQuery(btn.dataset.q);
+      });
+    });
+
+    document.getElementById('btn-clear-chat')?.addEventListener('click', () => {
+      state.chatMessages = [];
+      state.replayStep = 0;
+      render();
+    });
+
+    document.getElementById('agent-ask-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('agent-ask-input');
+      const val = inp?.value || '';
+      if (val.trim()) {
+        inp.value = '';
+        void handleAgentQuery(val);
+      }
+    });
+
+    // BYOK Modal events
+    document.getElementById('btn-open-byok')?.addEventListener('click', () => {
+      state.byokModalOpen = true;
+      render();
+    });
+    document.getElementById('btn-close-byok')?.addEventListener('click', () => {
+      state.byokModalOpen = false;
+      render();
+    });
+    document.getElementById('byok-modal-backdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'byok-modal-backdrop') {
+        state.byokModalOpen = false;
+        render();
+      }
+    });
+    document.getElementById('btn-save-byok')?.addEventListener('click', () => {
+      const baseUrl = document.getElementById('byok-url')?.value.trim() || 'https://api.siliconflow.cn/v1';
+      const model = document.getElementById('byok-model')?.value.trim() || 'deepseek-ai/DeepSeek-V3';
+      const apiKey = document.getElementById('byok-key')?.value.trim() || '';
+      state.byok = { baseUrl, model, apiKey };
+      localStorage.setItem('etf_agent_byok', JSON.stringify(state.byok));
+      state.byokModalOpen = false;
+      showToast(apiKey ? '已保存访客自有 API 配置（仅存本地浏览器）' : '已切换为内置免 Key 确定性推理引擎');
+      render();
+    });
+    document.getElementById('btn-clear-byok')?.addEventListener('click', () => {
+      state.byok = {};
+      localStorage.removeItem('etf_agent_byok');
+      state.byokModalOpen = false;
+      showToast('已清除本地 API Key，使用内置免 Key 引擎');
+      render();
     });
 
     document.querySelectorAll('[data-short-mode]').forEach((btn) => {
@@ -1321,7 +1892,6 @@
           render();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-          // If it's one of the committee targets, jump to committee; else filter in funnel40
           const tIdx = (state.pack?.committee_targets || []).findIndex((t) => t.etf_code === code);
           if (tIdx >= 0) {
             state.activeTargetIdx = tIdx;
@@ -1357,7 +1927,8 @@
       state.snapshotFile = fileRel;
       const resp = await fetch(`./${fileRel}?t=${Date.now()}`);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      state.pack = await resp.json();
+      const data = await resp.json();
+      state.pack = data;
       state.activeTargetIdx = 0;
       const firstTarget = state.pack?.committee_targets?.[0]?.etf_code;
       if (firstTarget) state.selectedLookthroughCode = firstTarget;

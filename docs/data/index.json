@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-18T08:48:27+08:00",
+  "updated_at": "2026-12-18T09:21:52+08:00",
   "latest_id": "2026-12-18",
   "snapshots": [
     {
       "id": "2026-12-18",
       "file": "data/snapshots/2026-12-18.json",
       "trading_day": "2026-12-18",
-      "as_of": "2026-12-18T08:47:50+08:00",
-      "leaderboard_count": 33,
+      "as_of": "2026-12-18T09:21:35+08:00",
+      "leaderboard_count": 32,
       "passed_count": 4,
       "targets": [
         {

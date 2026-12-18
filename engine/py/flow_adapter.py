@@ -381,7 +381,7 @@ def fetch_sector_fund_flows() -> dict:
 def _find_latest_review() -> tuple[dict | None, str | None, bool]:
     """Locate the newest complete review.json across plugin_data & legacy dirs."""
     candidates: list[Path] = []
-    env_root = os.environ.get("DSH_DATA_ROOT")
+    env_root = os.environ.get("ETF_DATA_ROOT")
     if env_root:
         candidates.append(Path(env_root) / "runs" / "sector-etf")
     candidates.extend([

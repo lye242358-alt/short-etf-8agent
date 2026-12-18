@@ -55,7 +55,7 @@ code, .mono {
 
 .wrap { max-width: 1260px; margin: 0 auto; padding: 18px 20px 44px; }
 
-/* Header & Navigation (Exact DSH Workbench Signature) */
+/* Header & Navigation (Royal-Blue Compact Workbench) */
 .topbar {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
   gap: 14px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
@@ -277,6 +277,106 @@ tr.highlight { background: var(--accent-soft); }
   opacity: 0; transform: translateY(8px); pointer-events: none; transition: all .18s ease;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
+
+/* Multi-Agent Pipeline, Tool Trace & Interactive Console (Royal-Blue Native Style) */
+.agent-pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.agent-step {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  position: relative;
+  transition: all .2s ease;
+}
+.agent-step.step-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.agent-step.step-done {
+  border-color: rgba(12, 166, 120, 0.35);
+}
+.agent-step-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.agent-step-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 3px;
+  color: var(--text);
+}
+.agent-step-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.agent-console {
+  background: var(--surface-subtle);
+  border: 1px solid rgba(59, 91, 219, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.agent-chat-log {
+  max-height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.agent-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.agent-msg.msg-user {
+  background: var(--accent-soft);
+  border-color: rgba(59, 91, 219, 0.28);
+  align-self: flex-end;
+  max-width: 88%;
+}
+.agent-msg.msg-tool {
+  font-family: "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
+  font-size: 11px;
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--accent);
+}
+.agent-msg.msg-critic {
+  border-left: 3px solid var(--warn);
+}
+.agent-msg.msg-verdict {
+  border-left: 3px solid var(--down);
+}
+.challenge-card {
+  background: var(--warn-bg);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 920px) {
+  .agent-pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 720px) {
   .wrap { padding: 12px 12px 36px; }

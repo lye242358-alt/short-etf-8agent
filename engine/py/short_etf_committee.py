@@ -399,7 +399,7 @@ def build_short_committee_snapshot(
             },
         })
 
-    # Attach sanitized full DSH short-term workbench data for the web UI
+    # Attach sanitized full short-term workbench data for the web UI
     rad_raw = flow.get("winrate_radar") or {}
     ff_raw = flow.get("fund_flow") or {}
     short_p = dict((flow.get("three_portfolios") or {}).get("short") or {})
@@ -424,7 +424,7 @@ def build_short_committee_snapshot(
         except Exception:
             pass
 
-    dsh_workbench = {
+    workbench = {
         "as_of": flow.get("as_of") or now_sh.isoformat(timespec="seconds"),
         "broad_market": flow.get("broad_market") or [],
         "market": rad_raw.get("market") or {},
@@ -460,7 +460,7 @@ def build_short_committee_snapshot(
         "part1_today_quant_picks": quant_picks,
         "part1_top_scored_leaderboard": quant_candidates[:40],
         "committee_targets": targets_detail,
-        "dsh_workbench": dsh_workbench,
+        "workbench": workbench,
     }
 
 

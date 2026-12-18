@@ -5098,14 +5098,14 @@
           }
         ],
         "eight_role_assignments": {
-          "leader": "主控统筹（dsh-etf-short-agent）：结合 Part 1 量化得分与 Part 2 八人会诊，在黄金边界内裁定最终三档仓位（100% / 50% / 0%否决）并汇总双版结论",
-          "dsh-data-quality": "核查母 ETF 份额/估值时效与前三大重仓龙头行情及公告去重证据（严禁补零或用过期财报冒充当期）",
-          "dsh-industry": "研判【金融科技】赛道近期真实产业催化与景气持续性，区分真主升波段与一日游题材",
-          "dsh-fundamentals": "穿透核查前三大重仓龙头的最新单季营收/净利增速、毛利率与经营现金流质量",
-          "dsh-valuation": "结合 ETF 历史 PE/PB 分位与前三大龙头调和估值，评估短线动量的安全垫与泡沫透支度",
-          "dsh-market": "比对母 ETF(159851) 与前三大权重龙头的 MA20/量价同步性，排查“权重暗破位、指数掩护出货”背离",
-          "dsh-risk": "独立唱反调：深挖前三大重仓股减持/解禁/亏损/监管函/拥挤度过热等失效点，行使降仓或一票否决建议权",
-          "dsh-teacher": "在不改动任何数字、止损线与证据边界的前提下，输出普通基民秒懂的大白话操作与场外联接 C 执行指南"
+          "leader": "主控统筹：结合 Part 1 量化得分与 Part 2 八人会诊，在黄金边界内裁定最终三档仓位（100% / 50% / 0%否决）并汇总双版结论",
+          "data-quality": "核查母 ETF 份额/估值时效与前三大重仓龙头行情及公告去重证据（严禁补零或用过期财报冒充当期）",
+          "industry": "研判【金融科技】赛道近期真实产业催化与景气持续性，区分真主升波段与一日游题材",
+          "fundamentals": "穿透核查前三大重仓龙头的最新单季营收/净利增速、毛利率与经营现金流质量",
+          "valuation": "结合 ETF 历史 PE/PB 分位与前三大龙头调和估值，评估短线动量的安全垫与泡沫透支度",
+          "market": "比对母 ETF(159851) 与前三大权重龙头的 MA20/量价同步性，排查“权重暗破位、指数掩护出货”背离",
+          "risk": "独立唱反调：深挖前三大重仓股减持/解禁/亏损/监管函/拥挤度过热等失效点，行使降仓或一票否决建议权",
+          "teacher": "在不改动任何数字、止损线与证据边界的前提下，输出普通基民秒懂的大白话操作与场外联接 C 执行指南"
         },
         "baseline_synergy_verdict": {
           "verdict_code": "DIVERGENCE_HALF",
@@ -5121,77 +5121,442 @@
       "part2_eight_role_memos": [
         {
           "id": "data_quality",
-          "name": "数据清洗专员",
-          "title": "data-quality（数据清洗专员）",
-          "badge": "证据审计",
+          "name": "数据审计智能体",
+          "title": "数据审计智能体",
+          "badge": "证据链审计",
           "accent": "slate",
           "memo": "已完成母 ETF 季报持仓基准（`2026-09-30`）与前 3 大重仓龙头三源取证去重；行情 OHLC 异常隔离项共 `3` 处。证据短链：东方财富(300059): 日线`cf82a4b73b48`/财务`f8fe5f4a68aa`/公告`d6486164aec4`；同花顺(300033): 日线`dcea168fc83e`/财务`5643218dd7ab`/公告`3ba538e40cc5`；恒生电子(600570): 日线`64267f96fc32`/财务`10416c9df445`/公告`f48b364bd668`。",
           "llm_enhanced": false
         },
         {
           "id": "industry",
-          "name": "行业景气专员",
-          "title": "industry（行业景气专员）",
-          "badge": "赛道轮动",
+          "name": "行业景气智能体",
+          "title": "行业景气智能体",
+          "badge": "赛道与申赎",
           "accent": "blue",
           "memo": "【金融科技】当前处于 RRG `领涨期` 象限，一级市场该 ETF 近 5 日份额净申赎 `—` 亿元（`平稳`），全行业近 20 日净申赎 `—` 亿元，前十大集中度 `52.03%`（前三大 `27.65%`），龙头驱动属性显著。",
           "llm_enhanced": false
         },
         {
           "id": "fundamentals",
-          "name": "基本面专员",
-          "title": "fundamentals（基本面专员）",
-          "badge": "财报穿透",
+          "name": "基本面穿透智能体",
+          "title": "基本面穿透智能体",
+          "badge": "重仓财报穿透",
           "accent": "indigo",
           "memo": "穿透核查前三大权重龙头财务事实：**东方财富**（权重 `10.83%`，PE(TTM)=19，报告期 `2026-09-30`：营业总收入=15559791853.09、归母净利润=11907023170.67、扣非净利润=11463112307.4）；**同花顺**（权重 `10.73%`，PE(TTM)=36.1，报告期 `2026-09-30`：营业总收入=4793867260.17、归母净利润=2036798655.69、扣非净利润=2008699493.64）；**恒生电子**（权重 `6.09%`，PE(TTM)=32.1，报告期 `2026-09-30`：营业总收入=3292355258.57、归母净利润=575718282.31、扣非净利润=495398084.7）",
           "llm_enhanced": false
         },
         {
           "id": "valuation",
-          "name": "估值安全垫专员",
-          "title": "valuation（估值安全垫专员）",
-          "badge": "估值分位",
+          "name": "估值安全垫智能体",
+          "title": "估值安全垫智能体",
+          "badge": "估值分位核验",
           "accent": "purple",
           "memo": "母 ETF 估值锚评级 `未知`（PE `None` / 历史分位 `None%`；PB `None` / 历史分位 `None%`；股息率 `None%`）；前十大重仓调和加权 PE(TTM) `35.3` 倍、PB `4.34` 倍。",
           "llm_enhanced": false
         },
         {
           "id": "market",
-          "name": "母子行情背离专员",
-          "title": "market（母子行情背离专员）",
-          "badge": "量价同步",
+          "name": "量价与背离智能体",
+          "title": "量价与背离智能体",
+          "badge": "母子均线同步",
           "accent": "cyan",
-          "memo": "母 ETF 现价 `0.565` vs `MA20(0.55)` / `MA60(0.567)`，Clenow 趋势质量 `82.6%` (R²=`None`)，量价健康度 `1.35`，拥挤度 `12.9%`；今日前十大内部 `6` 涨 `4` 跌（加权 `-0.15%`）。 ⚠️ 结构背离提示：核心重仓 东方财富(300059), 同花顺(300033) 当前处于各自日线 MA20 下方！",
+          "memo": "母 ETF 现价 `0.565` vs `MA20(0.55)` / `MA60(0.567)`，Clenow 趋势质量 `82.6%` (R²=`None`)，量价健康度 `1.35`，拥挤度 `12.9%`；今日前十大内部 `6` 涨 `4` 跌（加权 `-0.15%`）。 结构背离提示：核心重仓 东方财富(300059), 同花顺(300033) 当前处于各自日线 MA20 下方！",
           "llm_enhanced": false
         },
         {
           "id": "risk",
-          "name": "独立风控反证专员",
-          "title": "risk（独立风控反证专员）",
-          "badge": "唱反调排雷",
+          "name": "风控反证智能体",
+          "title": "风控反证智能体",
+          "badge": "交叉质询排雷",
           "accent": "amber",
-          "memo": "独立反证排查检出风险点：重仓龙头 东方财富(权重10.83%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化；重仓龙头 同花顺(权重10.73%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化",
+          "memo": "独立交叉质询检出反证点：重仓龙头 东方财富(权重10.83%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化；重仓龙头 同花顺(权重10.73%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化",
           "llm_enhanced": false
         },
         {
           "id": "leader",
-          "name": "短线主控负责人",
-          "title": "leader（短线主控负责人）",
-          "badge": "最终裁定",
+          "name": "主控规划与裁决智能体",
+          "title": "主控规划与裁决智能体",
+          "badge": "规划与最终裁决",
           "accent": "emerald",
           "memo": "第一部分量化动量达标（68.1分/B级），但穿透前三大龙头存在 2 项基本面/结构分歧，建议八人团队重点复核并降半仓执行、紧守 MA20(0.55) 止损线。",
           "llm_enhanced": false
         },
         {
           "id": "teacher",
-          "name": "通俗表达编辑",
-          "title": "teacher（通俗表达编辑）",
+          "name": "执行顾问智能体",
+          "title": "执行顾问智能体",
           "badge": "白话执行卡",
           "accent": "teal",
-          "memo": "大白话总结：`159851 金融科技ETF华宝` 在第一关技术打分拿了 `68.1` 分（`单标的通过`），第二关八人团队掀开盖子检查了它肚子里占比最高的三家龙头公司，最终给出 **🟡 技术过线但底层有分歧（建议 50% 半仓试错）**。记住波段生命线就是 **MA20（`0.55` 元）**，连破两天就撤退，绝不跟短线波段谈恋爱。场外投资者可关注同指数稳健联接 C：`013478 华宝中证金融科技主题ETF发起式联接C`（规模 `13.74` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.55` 上方再操作）。",
+          "memo": "执行顾问总结：`159851 金融科技ETF华宝` 在第一关技术打分拿了 `68.1` 分（`单标的通过`），第二关多智能体团队穿透核查了占比最高的三家重仓龙头并经风控官交叉质询，最终裁定 **🟡 技术过线但底层有分歧（建议 50% 半仓试错）**。波段防守生命线为 **MA20（`0.55` 元）**，连破两天无条件退出。场外投资者可关注同指数稳健联接 C：`013478 华宝中证金融科技主题ETF发起式联接C`（规模 `13.74` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.55` 上方再操作）。",
           "llm_enhanced": false
         }
-      ]
+      ],
+      "agent_session": {
+        "session_id": "mas-2026-12-17-159851",
+        "mode": "deterministic_evidence_multi_agent",
+        "executed_at": "2026-12-18T09:21:52+08:00",
+        "agent_roster": [
+          {
+            "id": "leader",
+            "name": "主控规划与裁决智能体",
+            "short_name": "主控智能体",
+            "role_type": "orchestrator",
+            "badge": "规划与最终裁决",
+            "bound_tools": [
+              "decompose_research_plan",
+              "enforce_quant_iron_rule",
+              "synthesize_position_verdict"
+            ],
+            "authority": "负责拆解目标任务、调度专员取证、回应风控反证质询并在黄金铁律内裁定三档仓位（100% / 50% / 0%），无权推翻量化未过线或破 MA20 止损纪律。",
+            "system_prompt": "你是短线(20日)ETF与重仓选股多智能体团队的主控裁决官。你必须综合第一关确定性技术面量化漏斗结果、五位领域智能体的立论主张以及风控反证智能体的质询意见，严格遵守『量化未过线禁止翻案买入』铁律，在120字内给出最终仓位裁决理由，严禁编造输入证据以外的任何数字。"
+          },
+          {
+            "id": "data_quality",
+            "name": "数据审计智能体",
+            "short_name": "数据审计员",
+            "role_type": "verifier",
+            "badge": "证据链审计",
+            "bound_tools": [
+              "audit_ohlc_receipt",
+              "verify_sha256_chain",
+              "clean_45d_announcements"
+            ],
+            "authority": "核验母 ETF 季报基准时效及重仓龙头日线、财报、公告 SHA256 证据完整性，隔离异常记录，严禁补零。",
+            "system_prompt": "你是数据审计智能体，只依据工具采集的回执检查时效性、异常隔离项与 SHA256 证据链完整性，如实报告数据缺口。"
+          },
+          {
+            "id": "industry",
+            "name": "行业景气智能体",
+            "short_name": "行业研究员",
+            "role_type": "specialist",
+            "badge": "赛道与申赎",
+            "bound_tools": [
+              "scan_rrg_quadrant",
+              "query_exchange_share_flow"
+            ],
+            "authority": "结合 RRG 相对轮动象限、一级市场交易所官方份额净申赎与重仓集中度研判赛道景气持续性。",
+            "system_prompt": "你是行业景气智能体，结合 RRG 象限、交易所官方 ETF 份额净申赎与龙头集中度评估行业资金共识。"
+          },
+          {
+            "id": "fundamentals",
+            "name": "基本面穿透智能体",
+            "short_name": "基本面研究员",
+            "role_type": "specialist",
+            "badge": "重仓财报穿透",
+            "bound_tools": [
+              "lookthrough_top_holdings",
+              "extract_quarterly_financials"
+            ],
+            "authority": "穿透核查母 ETF 前三大核心权重股的最新单季营收、归母净利、扣非净利及阶段性亏损成因。",
+            "system_prompt": "你是基本面穿透智能体，专门核查前三大重仓龙头最新披露期的真实营收、净利润与盈利质量，不得改动原始报告期。"
+          },
+          {
+            "id": "valuation",
+            "name": "估值安全垫智能体",
+            "short_name": "估值研究员",
+            "role_type": "specialist",
+            "badge": "估值分位核验",
+            "bound_tools": [
+              "query_index_pe_pb_percentile",
+              "calc_harmonic_holdings_valuation"
+            ],
+            "authority": "交叉比对母 ETF 指数历史 PE/PB 分位与前十大重仓股调和估值，识别高估值泡沫透支风险。",
+            "system_prompt": "你是估值安全垫智能体，交叉核对指数 PE/PB 历史分位与重仓龙头调和市盈率/市净率，评估右侧交易安全边际。"
+          },
+          {
+            "id": "market",
+            "name": "量价与背离智能体",
+            "short_name": "行情分析师",
+            "role_type": "specialist",
+            "badge": "母子均线同步",
+            "bound_tools": [
+              "calc_clenow_momentum",
+              "detect_parent_child_ma20_divergence"
+            ],
+            "authority": "比对母 ETF 与前三大重仓股各自的 MA20 站位、Clenow 趋势质量与量价健康度，捉拿『指数掩护、权重暗破位』背离。",
+            "system_prompt": "你是量价与母子背离智能体，专门比对母 ETF 与前三大权重股相对各自 MA20 的站位同步性及拥挤度。"
+          },
+          {
+            "id": "risk",
+            "name": "风控反证智能体",
+            "short_name": "风控反证官",
+            "role_type": "critic",
+            "badge": "交叉质询排雷",
+            "bound_tools": [
+              "scan_negative_announcements_45d",
+              "cross_examine_specialist_claims"
+            ],
+            "authority": "独立唱反调（Devil's Advocate）：审查专员看多主张，检索近 45 日减持/立案/亏损/背离/高拥挤失效点，发起降仓或否决质询。",
+            "system_prompt": "你是独立的风控反证智能体（Critic）。你的职责是专门针对前面专员的乐观主张找漏洞、找反证（龙头跌破MA20、近45日减持或合规风险、阶段性亏损、拥挤度逼近85%警戒线），明确提出仓位下调或否决质询。"
+          },
+          {
+            "id": "teacher",
+            "name": "执行顾问智能体",
+            "short_name": "执行顾问",
+            "role_type": "communicator",
+            "badge": "白话执行卡",
+            "bound_tools": [
+              "match_off_exchange_feeder_c",
+              "build_action_checklist"
+            ],
+            "authority": "在不篡改任何数字与止损纪律的前提下，将多智能体裁决转化为场内 MA20 止损纪律与场外稳健联接 C（≥1亿）一分钟操作指南。",
+            "system_prompt": "你是执行顾问智能体，负责把最终裁决翻译成清晰直白的场内 MA20 防守线与场外联接 C 7天免罚操作指引。"
+          }
+        ],
+        "plan_dag": [
+          {
+            "step": 1,
+            "phase": "PLAN",
+            "owner": "leader",
+            "goal": "校验 159851 金融科技ETF华宝 第一关技术面门禁状态（买点分 68.1/B，过线=True）并锁定权限边界",
+            "status": "completed"
+          },
+          {
+            "step": 2,
+            "phase": "TOOL_EXECUTION",
+            "owner": "data_quality",
+            "goal": "穿透提取 159851 前 3 大核心重仓股，并发调用日线、财报、近45日公告清洗工具生成 SHA256 证据链",
+            "status": "completed"
+          },
+          {
+            "step": 3,
+            "phase": "SPECIALIST_CLAIMS",
+            "owner": "industry,fundamentals,valuation,market",
+            "goal": "四位领域智能体基于绑定工具证据并行输出独立主张（Stance + Confidence + Evidence SHA256）",
+            "status": "completed"
+          },
+          {
+            "step": 4,
+            "phase": "CRITIC_CHALLENGE",
+            "owner": "risk",
+            "goal": "风控反证智能体审查所有看多主张，针对母子均线背离、高拥挤度或负面公告发起交叉质询（Challenge）",
+            "status": "completed"
+          },
+          {
+            "step": 5,
+            "phase": "LEADER_RESOLUTION",
+            "owner": "leader,teacher",
+            "goal": "主控智能体逐项裁决风控质询，收敛三档建议仓位并由执行顾问生成场内/场外联接 C 操作清单",
+            "status": "completed"
+          }
+        ],
+        "tool_calls": [
+          {
+            "seq": 1,
+            "caller": "leader",
+            "tool": "quant_funnel_v43",
+            "args": {
+              "etf_code": "159851",
+              "min_buy_score": 65.0,
+              "max_pe_pct": 80.0,
+              "max_crowd_pct": 85.0
+            },
+            "status": "ok",
+            "evidence_sha256": null,
+            "observation": "现价 0.565 vs MA20(0.55), 四维动量 88.1, RRG=领涨期, 买点分=68.1(B), 单标过线=True"
+          },
+          {
+            "seq": 2,
+            "caller": "fundamentals",
+            "tool": "etf_lookthrough_top10",
+            "args": {
+              "etf_code": "159851",
+              "top_core": 3
+            },
+            "status": "ok",
+            "evidence_sha256": null,
+            "observation": "季报基准 2026-09-30, 前十大权重 52.03%, 前三大核心权重 27.65%, 调和 PE=35.3x"
+          },
+          {
+            "seq": 3,
+            "caller": "market",
+            "tool": "fetch_daily_bars_and_ma20",
+            "args": {
+              "symbol": "300059",
+              "name": "东方财富",
+              "window": 60
+            },
+            "status": "ok",
+            "evidence_sha256": "45e094550abc9eaa119818ec2aac4439cb375d61912c76f01ccbe4e68e94ba6b",
+            "observation": "东方财富(300059) 现价 17.88 vs MA20(18.3), 跌破MA20=True"
+          },
+          {
+            "seq": 4,
+            "caller": "fundamentals",
+            "tool": "extract_quarterly_financials",
+            "args": {
+              "symbol": "300059",
+              "name": "东方财富"
+            },
+            "status": "ok",
+            "evidence_sha256": "f8fe5f4a68aa96de312ade6547e68b543a7f15ee55aed86c0512773db87e18bb",
+            "observation": "东方财富 报告期 2026-09-30, PE(TTM)=19, 已提取 9 项核心财务指标"
+          },
+          {
+            "seq": 5,
+            "caller": "data_quality",
+            "tool": "clean_45d_announcements",
+            "args": {
+              "symbol": "300059",
+              "lookback_days": 45
+            },
+            "status": "ok",
+            "evidence_sha256": "d6486164aec4f2951f176a524a1710a0f279dcecc656dc913982efc65bba0f2f",
+            "observation": "东方财富 近45日去重后风险线索 0 条"
+          },
+          {
+            "seq": 6,
+            "caller": "market",
+            "tool": "fetch_daily_bars_and_ma20",
+            "args": {
+              "symbol": "300033",
+              "name": "同花顺",
+              "window": 60
+            },
+            "status": "ok",
+            "evidence_sha256": "3f16ed3360ff494d5f91b109d27e91c2741f5a165206846961e620e079d8f084",
+            "observation": "同花顺(300033) 现价 193.79 vs MA20(200.01), 跌破MA20=True"
+          },
+          {
+            "seq": 7,
+            "caller": "fundamentals",
+            "tool": "extract_quarterly_financials",
+            "args": {
+              "symbol": "300033",
+              "name": "同花顺"
+            },
+            "status": "ok",
+            "evidence_sha256": "5643218dd7ab7a54a163e2f817e2d8b02c5dd43eefe8f41020911a63a54de9c4",
+            "observation": "同花顺 报告期 2026-09-30, PE(TTM)=36.1, 已提取 9 项核心财务指标"
+          },
+          {
+            "seq": 8,
+            "caller": "data_quality",
+            "tool": "clean_45d_announcements",
+            "args": {
+              "symbol": "300033",
+              "lookback_days": 45
+            },
+            "status": "ok",
+            "evidence_sha256": "3ba538e40cc54f5191ca36bf3a772f41664e27bf628b83a1f65adb215c2f22c7",
+            "observation": "同花顺 近45日去重后风险线索 0 条"
+          },
+          {
+            "seq": 9,
+            "caller": "market",
+            "tool": "fetch_daily_bars_and_ma20",
+            "args": {
+              "symbol": "600570",
+              "name": "恒生电子",
+              "window": 60
+            },
+            "status": "ok",
+            "evidence_sha256": "1601cc458cb58608261a27d486d1f11ec871b6e0c68e79bd7a09504babd23b62",
+            "observation": "恒生电子(600570) 现价 22.91 vs MA20(21.18), 跌破MA20=False"
+          },
+          {
+            "seq": 10,
+            "caller": "fundamentals",
+            "tool": "extract_quarterly_financials",
+            "args": {
+              "symbol": "600570",
+              "name": "恒生电子"
+            },
+            "status": "ok",
+            "evidence_sha256": "10416c9df4456a638f731f6feb1cb02bcf9168554a69e563c4d758fd7f292b8a",
+            "observation": "恒生电子 报告期 2026-09-30, PE(TTM)=32.1, 已提取 9 项核心财务指标"
+          },
+          {
+            "seq": 11,
+            "caller": "data_quality",
+            "tool": "clean_45d_announcements",
+            "args": {
+              "symbol": "600570",
+              "lookback_days": 45
+            },
+            "status": "ok",
+            "evidence_sha256": "f48b364bd6680b681c25eecb3cbf18cb2ccf575db375cad8071d73981ed7b31b",
+            "observation": "恒生电子 近45日去重后风险线索 0 条"
+          },
+          {
+            "seq": 12,
+            "caller": "teacher",
+            "tool": "match_off_exchange_feeder_c",
+            "args": {
+              "etf_code": "159851",
+              "min_scale_yi": 1.0
+            },
+            "status": "ok",
+            "evidence_sha256": null,
+            "observation": "匹配稳健联接C: 013478 华宝中证金融科技主题ETF发起式联接C (规模 13.74 亿)"
+          }
+        ],
+        "debate_rounds": {
+          "round1_specialist_claims": [
+            {
+              "agent_id": "data_quality",
+              "agent_name": "数据审计智能体",
+              "stance": "verified",
+              "confidence": 0.96,
+              "claim": "已完成母 ETF 季报持仓基准（`2026-09-30`）与前 3 大重仓龙头三源取证去重；行情 OHLC 异常隔离项共 `3` 处。证据短链：东方财富(300059): 日线`cf82a4b73b48`/财务`f8fe5f4a68aa`/公告`d6486164aec4`；同花顺(300033): 日线`dcea168fc83e`/财务`5643218dd7ab`/公告`3ba538e40cc5`；恒生电子(600570): 日线`64267f96fc32`/财务`10416c9df445`/公告`f48b364bd668`。"
+            },
+            {
+              "agent_id": "industry",
+              "agent_name": "行业景气智能体",
+              "stance": "bullish",
+              "confidence": 0.82,
+              "claim": "【金融科技】当前处于 RRG `领涨期` 象限，一级市场该 ETF 近 5 日份额净申赎 `—` 亿元（`平稳`），全行业近 20 日净申赎 `—` 亿元，前十大集中度 `52.03%`（前三大 `27.65%`），龙头驱动属性显著。"
+            },
+            {
+              "agent_id": "fundamentals",
+              "agent_name": "基本面穿透智能体",
+              "stance": "bullish",
+              "confidence": 0.85,
+              "claim": "穿透核查前三大权重龙头财务事实：**东方财富**（权重 `10.83%`，PE(TTM)=19，报告期 `2026-09-30`：营业总收入=15559791853.09、归母净利润=11907023170.67、扣非净利润=11463112307.4）；**同花顺**（权重 `10.73%`，PE(TTM)=36.1，报告期 `2026-09-30`：营业总收入=4793867260.17、归母净利润=2036798655.69、扣非净利润=2008699493.64）；**恒生电子**（权重 `6.09%`，PE(TTM)=32.1，报告期 `2026-09-30`：营业总收入=3292355258.57、归母净利润=575718282.31、扣非净利润=495398084.7）"
+            },
+            {
+              "agent_id": "valuation",
+              "agent_name": "估值安全垫智能体",
+              "stance": "neutral",
+              "confidence": 0.75,
+              "claim": "母 ETF 估值锚评级 `未知`（PE `None` / 历史分位 `None%`；PB `None` / 历史分位 `None%`；股息率 `None%`）；前十大重仓调和加权 PE(TTM) `35.3` 倍、PB `4.34` 倍。"
+            },
+            {
+              "agent_id": "market",
+              "agent_name": "量价与背离智能体",
+              "stance": "cautious",
+              "confidence": 0.55,
+              "claim": "母 ETF 现价 `0.565` vs `MA20(0.55)` / `MA60(0.567)`，Clenow 趋势质量 `82.6%` (R²=`None`)，量价健康度 `1.35`，拥挤度 `12.9%`；今日前十大内部 `6` 涨 `4` 跌（加权 `-0.15%`）。 结构背离提示：核心重仓 东方财富(300059), 同花顺(300033) 当前处于各自日线 MA20 下方！"
+            }
+          ],
+          "round2_critic_challenges": [
+            {
+              "challenger": "risk",
+              "target_agent": "market,industry",
+              "severity": "medium",
+              "issue": "重仓龙头 东方财富(300059, 权重 10.83%) 现价 17.88 已跌破自身 MA20(18.3)",
+              "action_request": "警惕母 ETF 指数掩护、底层权重走弱分化，建议拒绝满仓或下调至 50% 半仓试错"
+            },
+            {
+              "challenger": "risk",
+              "target_agent": "market,industry",
+              "severity": "medium",
+              "issue": "重仓龙头 同花顺(300033, 权重 10.73%) 现价 193.79 已跌破自身 MA20(200.01)",
+              "action_request": "警惕母 ETF 指数掩护、底层权重走弱分化，建议拒绝满仓或下调至 50% 半仓试错"
+            }
+          ],
+          "round3_leader_resolution": {
+            "action": "CRITIC_DOWNGRADE_ACCEPTED",
+            "note": "采纳风控反证官关于底层龙头背离/分歧的 2 项质询：将建议仓位从 100% 下调至 50% 半仓试错。",
+            "final_position_ratio": 0.5,
+            "verdict_label": "🟡 技术过线但底层有分歧（建议 50% 半仓试错）",
+            "leader_synthesis": "第一部分量化动量达标（68.1分/B级），但穿透前三大龙头存在 2 项基本面/结构分歧，建议八人团队重点复核并降半仓执行、紧守 MA20(0.55) 止损线。",
+            "advisor_summary": "执行顾问总结：`159851 金融科技ETF华宝` 在第一关技术打分拿了 `68.1` 分（`单标的通过`），第二关多智能体团队穿透核查了占比最高的三家重仓龙头并经风控官交叉质询，最终裁定 **🟡 技术过线但底层有分歧（建议 50% 半仓试错）**。波段防守生命线为 **MA20（`0.55` 元）**，连破两天无条件退出。场外投资者可关注同指数稳健联接 C：`013478 华宝中证金融科技主题ETF发起式联接C`（规模 `13.74` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.55` 上方再操作）。"
+          }
+        },
+        "evidence_count": 24
+      }
     },
     {
       "etf_code": "588200",
@@ -5852,14 +6217,14 @@
           }
         ],
         "eight_role_assignments": {
-          "leader": "主控统筹（dsh-etf-short-agent）：结合 Part 1 量化得分与 Part 2 八人会诊，在黄金边界内裁定最终三档仓位（100% / 50% / 0%否决）并汇总双版结论",
-          "dsh-data-quality": "核查母 ETF 份额/估值时效与前三大重仓龙头行情及公告去重证据（严禁补零或用过期财报冒充当期）",
-          "dsh-industry": "研判【半导体】赛道近期真实产业催化与景气持续性，区分真主升波段与一日游题材",
-          "dsh-fundamentals": "穿透核查前三大重仓龙头的最新单季营收/净利增速、毛利率与经营现金流质量",
-          "dsh-valuation": "结合 ETF 历史 PE/PB 分位与前三大龙头调和估值，评估短线动量的安全垫与泡沫透支度",
-          "dsh-market": "比对母 ETF(588200) 与前三大权重龙头的 MA20/量价同步性，排查“权重暗破位、指数掩护出货”背离",
-          "dsh-risk": "独立唱反调：深挖前三大重仓股减持/解禁/亏损/监管函/拥挤度过热等失效点，行使降仓或一票否决建议权",
-          "dsh-teacher": "在不改动任何数字、止损线与证据边界的前提下，输出普通基民秒懂的大白话操作与场外联接 C 执行指南"
+          "leader": "主控统筹：结合 Part 1 量化得分与 Part 2 八人会诊，在黄金边界内裁定最终三档仓位（100% / 50% / 0%否决）并汇总双版结论",
+          "data-quality": "核查母 ETF 份额/估值时效与前三大重仓龙头行情及公告去重证据（严禁补零或用过期财报冒充当期）",
+          "industry": "研判【半导体】赛道近期真实产业催化与景气持续性，区分真主升波段与一日游题材",
+          "fundamentals": "穿透核查前三大重仓龙头的最新单季营收/净利增速、毛利率与经营现金流质量",
+          "valuation": "结合 ETF 历史 PE/PB 分位与前三大龙头调和估值，评估短线动量的安全垫与泡沫透支度",
+          "market": "比对母 ETF(588200) 与前三大权重龙头的 MA20/量价同步性，排查“权重暗破位、指数掩护出货”背离",
+          "risk": "独立唱反调：深挖前三大重仓股减持/解禁/亏损/监管函/拥挤度过热等失效点，行使降仓或一票否决建议权",
+          "teacher": "在不改动任何数字、止损线与证据边界的前提下，输出普通基民秒懂的大白话操作与场外联接 C 执行指南"
         },
         "baseline_synergy_verdict": {
           "verdict_code": "RESONANCE_PASS",
@@ -5874,77 +6239,435 @@
       "part2_eight_role_memos": [
         {
           "id": "data_quality",
-          "name": "数据清洗专员",
-          "title": "data-quality（数据清洗专员）",
-          "badge": "证据审计",
+          "name": "数据审计智能体",
+          "title": "数据审计智能体",
+          "badge": "证据链审计",
           "accent": "slate",
           "memo": "已完成母 ETF 季报持仓基准（`2026-09-30`）与前 3 大重仓龙头三源取证去重；行情 OHLC 异常隔离项共 `3` 处。证据短链：寒武纪(688256): 日线`607938be3b3d`/财务`f355881fff83`/公告`c12caaaf2e1f`；中微公司(688012): 日线`01833a7eded6`/财务`3ab0614ce834`/公告`5d0edd067eab`；澜起科技(688008): 日线`40c99ff09504`/财务`3240b43004c8`/公告`48dab019effe`。",
           "llm_enhanced": false
         },
         {
           "id": "industry",
-          "name": "行业景气专员",
-          "title": "industry（行业景气专员）",
-          "badge": "赛道轮动",
+          "name": "行业景气智能体",
+          "title": "行业景气智能体",
+          "badge": "赛道与申赎",
           "accent": "blue",
           "memo": "【半导体】当前处于 RRG `改善期` 象限，一级市场该 ETF 近 5 日份额净申赎 `6.86` 亿元（`机构顺势加仓`），全行业近 20 日净申赎 `210.65` 亿元，前十大集中度 `60.65%`（前三大 `26.13%`），龙头驱动属性显著。",
           "llm_enhanced": false
         },
         {
           "id": "fundamentals",
-          "name": "基本面专员",
-          "title": "fundamentals（基本面专员）",
-          "badge": "财报穿透",
+          "name": "基本面穿透智能体",
+          "title": "基本面穿透智能体",
+          "badge": "重仓财报穿透",
           "accent": "indigo",
           "memo": "穿透核查前三大权重龙头财务事实：**寒武纪**（权重 `9.7%`，PE(TTM)=142.8，报告期 `2026-09-30`：营业总收入=9526401914.25、归母净利润=3714522759.8、扣非净利润=3523141104.43）；**中微公司**（权重 `8.33%`，PE(TTM)=51.6，报告期 `最新披露期`：详见绑定财务证据）；**澜起科技**（权重 `8.1%`，PE(TTM)=47.7，报告期 `2026-09-30`：营业总收入=5414416191.47、归母净利润=3237117611.82、扣非净利润=2327274703.46）",
           "llm_enhanced": false
         },
         {
           "id": "valuation",
-          "name": "估值安全垫专员",
-          "title": "valuation（估值安全垫专员）",
-          "badge": "估值分位",
+          "name": "估值安全垫智能体",
+          "title": "估值安全垫智能体",
+          "badge": "估值分位核验",
           "accent": "purple",
-          "memo": "母 ETF 估值锚评级 `适中`（PE `35.19` / 历史分位 `20.2%`；PB `4.75` / 历史分位 `77.8%`；股息率 `0.75%`）；前十大重仓调和加权 PE(TTM) `82.2` 倍、PB `11.04` 倍。 ⚠️ 注意低 PE 分位但高 PB 结构，仅适用右侧趋势交易，破位切忌死扛。",
+          "memo": "母 ETF 估值锚评级 `适中`（PE `35.19` / 历史分位 `20.2%`；PB `4.75` / 历史分位 `77.8%`；股息率 `0.75%`）；前十大重仓调和加权 PE(TTM) `82.2` 倍、PB `11.04` 倍。 注意低 PE 分位但高 PB 结构，仅适用右侧趋势交易，破位切忌死扛。",
           "llm_enhanced": false
         },
         {
           "id": "market",
-          "name": "母子行情背离专员",
-          "title": "market（母子行情背离专员）",
-          "badge": "量价同步",
+          "name": "量价与背离智能体",
+          "title": "量价与背离智能体",
+          "badge": "母子均线同步",
           "accent": "cyan",
-          "memo": "母 ETF 现价 `0.91` vs `MA20(0.895)` / `MA60(0.933)`，Clenow 趋势质量 `102.6%` (R²=`None`)，量价健康度 `1.24`，拥挤度 `53.9%`；今日前十大内部 `2` 涨 `8` 跌（加权 `-0.63%`）。 ⚠️ 结构背离提示：核心重仓 寒武纪(688256) 当前处于各自日线 MA20 下方！",
+          "memo": "母 ETF 现价 `0.91` vs `MA20(0.895)` / `MA60(0.933)`，Clenow 趋势质量 `102.6%` (R²=`None`)，量价健康度 `1.24`，拥挤度 `53.9%`；今日前十大内部 `2` 涨 `8` 跌（加权 `-0.63%`）。 结构背离提示：核心重仓 寒武纪(688256) 当前处于各自日线 MA20 下方！",
           "llm_enhanced": false
         },
         {
           "id": "risk",
-          "name": "独立风控反证专员",
-          "title": "risk（独立风控反证专员）",
-          "badge": "唱反调排雷",
+          "name": "风控反证智能体",
+          "title": "风控反证智能体",
+          "badge": "交叉质询排雷",
           "accent": "amber",
-          "memo": "独立反证排查检出风险点：重仓龙头 寒武纪(权重9.7%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化",
+          "memo": "独立交叉质询检出反证点：重仓龙头 寒武纪(权重9.7%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化",
           "llm_enhanced": false
         },
         {
           "id": "leader",
-          "name": "短线主控负责人",
-          "title": "leader（短线主控负责人）",
-          "badge": "最终裁定",
+          "name": "主控规划与裁决智能体",
+          "title": "主控规划与裁决智能体",
+          "badge": "规划与最终裁决",
           "accent": "emerald",
           "memo": "第一部分短线单标的量化过线（69.6分/B级，RRG 改善期），且前三大重仓龙头均站稳 MA20、未检出重大公告暗雷，技术趋势与底层基本面整体共振。（注：模拟舱今日已建仓该方向，组合层提示「底层重仓股同源仓位(159516,588100)已占32.1%≥28%」，空仓账户可按标准槽位执行，已满额账户安心持有勿重复超配）",
           "llm_enhanced": false
         },
         {
           "id": "teacher",
-          "name": "通俗表达编辑",
-          "title": "teacher（通俗表达编辑）",
+          "name": "执行顾问智能体",
+          "title": "执行顾问智能体",
           "badge": "白话执行卡",
           "accent": "teal",
-          "memo": "大白话总结：`588200 科创芯片ETF嘉实` 在第一关技术打分拿了 `69.6` 分（`单标的通过`），第二关八人团队掀开盖子检查了它肚子里占比最高的三家龙头公司，最终给出 **🟢 技术面 × 基本面共振达标（单标的 100% 放行 · 模拟舱已持满勿重复加码）**。记住波段生命线就是 **MA20（`0.895` 元）**，连破两天就撤退，绝不跟短线波段谈恋爱。场外投资者可关注同指数稳健联接 C：`017470 嘉实上证科创板芯片ETF发起联接C`（规模 `101.59` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.895` 上方再操作）。",
+          "memo": "执行顾问总结：`588200 科创芯片ETF嘉实` 在第一关技术打分拿了 `69.6` 分（`单标的通过`），第二关多智能体团队穿透核查了占比最高的三家重仓龙头并经风控官交叉质询，最终裁定 **🟢 技术面 × 基本面共振达标（单标的 100% 放行 · 模拟舱已持满勿重复加码）**。波段防守生命线为 **MA20（`0.895` 元）**，连破两天无条件退出。场外投资者可关注同指数稳健联接 C：`017470 嘉实上证科创板芯片ETF发起联接C`（规模 `101.59` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.895` 上方再操作）。",
           "llm_enhanced": false
         }
-      ]
+      ],
+      "agent_session": {
+        "session_id": "mas-2026-12-17-588200",
+        "mode": "deterministic_evidence_multi_agent",
+        "executed_at": "2026-12-18T09:21:52+08:00",
+        "agent_roster": [
+          {
+            "id": "leader",
+            "name": "主控规划与裁决智能体",
+            "short_name": "主控智能体",
+            "role_type": "orchestrator",
+            "badge": "规划与最终裁决",
+            "bound_tools": [
+              "decompose_research_plan",
+              "enforce_quant_iron_rule",
+              "synthesize_position_verdict"
+            ],
+            "authority": "负责拆解目标任务、调度专员取证、回应风控反证质询并在黄金铁律内裁定三档仓位（100% / 50% / 0%），无权推翻量化未过线或破 MA20 止损纪律。",
+            "system_prompt": "你是短线(20日)ETF与重仓选股多智能体团队的主控裁决官。你必须综合第一关确定性技术面量化漏斗结果、五位领域智能体的立论主张以及风控反证智能体的质询意见，严格遵守『量化未过线禁止翻案买入』铁律，在120字内给出最终仓位裁决理由，严禁编造输入证据以外的任何数字。"
+          },
+          {
+            "id": "data_quality",
+            "name": "数据审计智能体",
+            "short_name": "数据审计员",
+            "role_type": "verifier",
+            "badge": "证据链审计",
+            "bound_tools": [
+              "audit_ohlc_receipt",
+              "verify_sha256_chain",
+              "clean_45d_announcements"
+            ],
+            "authority": "核验母 ETF 季报基准时效及重仓龙头日线、财报、公告 SHA256 证据完整性，隔离异常记录，严禁补零。",
+            "system_prompt": "你是数据审计智能体，只依据工具采集的回执检查时效性、异常隔离项与 SHA256 证据链完整性，如实报告数据缺口。"
+          },
+          {
+            "id": "industry",
+            "name": "行业景气智能体",
+            "short_name": "行业研究员",
+            "role_type": "specialist",
+            "badge": "赛道与申赎",
+            "bound_tools": [
+              "scan_rrg_quadrant",
+              "query_exchange_share_flow"
+            ],
+            "authority": "结合 RRG 相对轮动象限、一级市场交易所官方份额净申赎与重仓集中度研判赛道景气持续性。",
+            "system_prompt": "你是行业景气智能体，结合 RRG 象限、交易所官方 ETF 份额净申赎与龙头集中度评估行业资金共识。"
+          },
+          {
+            "id": "fundamentals",
+            "name": "基本面穿透智能体",
+            "short_name": "基本面研究员",
+            "role_type": "specialist",
+            "badge": "重仓财报穿透",
+            "bound_tools": [
+              "lookthrough_top_holdings",
+              "extract_quarterly_financials"
+            ],
+            "authority": "穿透核查母 ETF 前三大核心权重股的最新单季营收、归母净利、扣非净利及阶段性亏损成因。",
+            "system_prompt": "你是基本面穿透智能体，专门核查前三大重仓龙头最新披露期的真实营收、净利润与盈利质量，不得改动原始报告期。"
+          },
+          {
+            "id": "valuation",
+            "name": "估值安全垫智能体",
+            "short_name": "估值研究员",
+            "role_type": "specialist",
+            "badge": "估值分位核验",
+            "bound_tools": [
+              "query_index_pe_pb_percentile",
+              "calc_harmonic_holdings_valuation"
+            ],
+            "authority": "交叉比对母 ETF 指数历史 PE/PB 分位与前十大重仓股调和估值，识别高估值泡沫透支风险。",
+            "system_prompt": "你是估值安全垫智能体，交叉核对指数 PE/PB 历史分位与重仓龙头调和市盈率/市净率，评估右侧交易安全边际。"
+          },
+          {
+            "id": "market",
+            "name": "量价与背离智能体",
+            "short_name": "行情分析师",
+            "role_type": "specialist",
+            "badge": "母子均线同步",
+            "bound_tools": [
+              "calc_clenow_momentum",
+              "detect_parent_child_ma20_divergence"
+            ],
+            "authority": "比对母 ETF 与前三大重仓股各自的 MA20 站位、Clenow 趋势质量与量价健康度，捉拿『指数掩护、权重暗破位』背离。",
+            "system_prompt": "你是量价与母子背离智能体，专门比对母 ETF 与前三大权重股相对各自 MA20 的站位同步性及拥挤度。"
+          },
+          {
+            "id": "risk",
+            "name": "风控反证智能体",
+            "short_name": "风控反证官",
+            "role_type": "critic",
+            "badge": "交叉质询排雷",
+            "bound_tools": [
+              "scan_negative_announcements_45d",
+              "cross_examine_specialist_claims"
+            ],
+            "authority": "独立唱反调（Devil's Advocate）：审查专员看多主张，检索近 45 日减持/立案/亏损/背离/高拥挤失效点，发起降仓或否决质询。",
+            "system_prompt": "你是独立的风控反证智能体（Critic）。你的职责是专门针对前面专员的乐观主张找漏洞、找反证（龙头跌破MA20、近45日减持或合规风险、阶段性亏损、拥挤度逼近85%警戒线），明确提出仓位下调或否决质询。"
+          },
+          {
+            "id": "teacher",
+            "name": "执行顾问智能体",
+            "short_name": "执行顾问",
+            "role_type": "communicator",
+            "badge": "白话执行卡",
+            "bound_tools": [
+              "match_off_exchange_feeder_c",
+              "build_action_checklist"
+            ],
+            "authority": "在不篡改任何数字与止损纪律的前提下，将多智能体裁决转化为场内 MA20 止损纪律与场外稳健联接 C（≥1亿）一分钟操作指南。",
+            "system_prompt": "你是执行顾问智能体，负责把最终裁决翻译成清晰直白的场内 MA20 防守线与场外联接 C 7天免罚操作指引。"
+          }
+        ],
+        "plan_dag": [
+          {
+            "step": 1,
+            "phase": "PLAN",
+            "owner": "leader",
+            "goal": "校验 588200 科创芯片ETF嘉实 第一关技术面门禁状态（买点分 69.6/B，过线=True）并锁定权限边界",
+            "status": "completed"
+          },
+          {
+            "step": 2,
+            "phase": "TOOL_EXECUTION",
+            "owner": "data_quality",
+            "goal": "穿透提取 588200 前 3 大核心重仓股，并发调用日线、财报、近45日公告清洗工具生成 SHA256 证据链",
+            "status": "completed"
+          },
+          {
+            "step": 3,
+            "phase": "SPECIALIST_CLAIMS",
+            "owner": "industry,fundamentals,valuation,market",
+            "goal": "四位领域智能体基于绑定工具证据并行输出独立主张（Stance + Confidence + Evidence SHA256）",
+            "status": "completed"
+          },
+          {
+            "step": 4,
+            "phase": "CRITIC_CHALLENGE",
+            "owner": "risk",
+            "goal": "风控反证智能体审查所有看多主张，针对母子均线背离、高拥挤度或负面公告发起交叉质询（Challenge）",
+            "status": "completed"
+          },
+          {
+            "step": 5,
+            "phase": "LEADER_RESOLUTION",
+            "owner": "leader,teacher",
+            "goal": "主控智能体逐项裁决风控质询，收敛三档建议仓位并由执行顾问生成场内/场外联接 C 操作清单",
+            "status": "completed"
+          }
+        ],
+        "tool_calls": [
+          {
+            "seq": 1,
+            "caller": "leader",
+            "tool": "quant_funnel_v43",
+            "args": {
+              "etf_code": "588200",
+              "min_buy_score": 65.0,
+              "max_pe_pct": 80.0,
+              "max_crowd_pct": 85.0
+            },
+            "status": "ok",
+            "evidence_sha256": null,
+            "observation": "现价 0.91 vs MA20(0.895), 四维动量 89.3, RRG=改善期, 买点分=69.6(B), 单标过线=True"
+          },
+          {
+            "seq": 2,
+            "caller": "fundamentals",
+            "tool": "etf_lookthrough_top10",
+            "args": {
+              "etf_code": "588200",
+              "top_core": 3
+            },
+            "status": "ok",
+            "evidence_sha256": null,
+            "observation": "季报基准 2026-09-30, 前十大权重 60.65%, 前三大核心权重 26.13%, 调和 PE=82.2x"
+          },
+          {
+            "seq": 3,
+            "caller": "market",
+            "tool": "fetch_daily_bars_and_ma20",
+            "args": {
+              "symbol": "688256",
+              "name": "寒武纪",
+              "window": 60
+            },
+            "status": "ok",
+            "evidence_sha256": "b92ad51189e7459f7cb2147f93c8e02ce5908acbba46e46ec46153daf6c209cb",
+            "observation": "寒武纪(688256) 现价 947.04 vs MA20(1001.52), 跌破MA20=True"
+          },
+          {
+            "seq": 4,
+            "caller": "fundamentals",
+            "tool": "extract_quarterly_financials",
+            "args": {
+              "symbol": "688256",
+              "name": "寒武纪"
+            },
+            "status": "ok",
+            "evidence_sha256": "f355881fff833d0cb373ac63cedfdcb3f0f2741468334f5c878371c7fdf70a31",
+            "observation": "寒武纪 报告期 2026-09-30, PE(TTM)=142.8, 已提取 9 项核心财务指标"
+          },
+          {
+            "seq": 5,
+            "caller": "data_quality",
+            "tool": "clean_45d_announcements",
+            "args": {
+              "symbol": "688256",
+              "lookback_days": 45
+            },
+            "status": "ok",
+            "evidence_sha256": "c12caaaf2e1ff47ceb78a037fa1191c7751eecda9ea49237a91b02cc79f25334",
+            "observation": "寒武纪 近45日去重后风险线索 0 条"
+          },
+          {
+            "seq": 6,
+            "caller": "market",
+            "tool": "fetch_daily_bars_and_ma20",
+            "args": {
+              "symbol": "688012",
+              "name": "中微公司",
+              "window": 60
+            },
+            "status": "ok",
+            "evidence_sha256": "e7c3dffc4959ee617d5a0fd41d98d80e42248177a508564a4d07edaa90d17459",
+            "observation": "中微公司(688012) 现价 271 vs MA20(266.35), 跌破MA20=False"
+          },
+          {
+            "seq": 7,
+            "caller": "fundamentals",
+            "tool": "extract_quarterly_financials",
+            "args": {
+              "symbol": "688012",
+              "name": "中微公司"
+            },
+            "status": "gap",
+            "evidence_sha256": "3ab0614ce8345c9c8d97a78431fa457e9d7fda4fd3cf3051345cb80386cfa05f",
+            "observation": "中微公司 报告期 最新期, PE(TTM)=51.6, 已提取 0 项核心财务指标"
+          },
+          {
+            "seq": 8,
+            "caller": "data_quality",
+            "tool": "clean_45d_announcements",
+            "args": {
+              "symbol": "688012",
+              "lookback_days": 45
+            },
+            "status": "ok",
+            "evidence_sha256": "5d0edd067eab9952b17d523e85be11252d78815c794487e4709918df26d4edcf",
+            "observation": "中微公司 近45日去重后风险线索 0 条"
+          },
+          {
+            "seq": 9,
+            "caller": "market",
+            "tool": "fetch_daily_bars_and_ma20",
+            "args": {
+              "symbol": "688008",
+              "name": "澜起科技",
+              "window": 60
+            },
+            "status": "ok",
+            "evidence_sha256": "7794829cb31ccb601bc7c7914fdb93b76f694074cf54098baf63fdcb535fee56",
+            "observation": "澜起科技(688008) 现价 149.95 vs MA20(141.82), 跌破MA20=False"
+          },
+          {
+            "seq": 10,
+            "caller": "fundamentals",
+            "tool": "extract_quarterly_financials",
+            "args": {
+              "symbol": "688008",
+              "name": "澜起科技"
+            },
+            "status": "ok",
+            "evidence_sha256": "3240b43004c82d0e9d45b495eaa32f343990df56b1c9794662775188afbf4302",
+            "observation": "澜起科技 报告期 2026-09-30, PE(TTM)=47.7, 已提取 9 项核心财务指标"
+          },
+          {
+            "seq": 11,
+            "caller": "data_quality",
+            "tool": "clean_45d_announcements",
+            "args": {
+              "symbol": "688008",
+              "lookback_days": 45
+            },
+            "status": "ok",
+            "evidence_sha256": "48dab019effebf4a7d50091040d8ebbf8af02f6f54d37cfbf8a5b9324a3d24fa",
+            "observation": "澜起科技 近45日去重后风险线索 0 条"
+          },
+          {
+            "seq": 12,
+            "caller": "teacher",
+            "tool": "match_off_exchange_feeder_c",
+            "args": {
+              "etf_code": "588200",
+              "min_scale_yi": 1.0
+            },
+            "status": "ok",
+            "evidence_sha256": null,
+            "observation": "匹配稳健联接C: 017470 嘉实上证科创板芯片ETF发起联接C (规模 101.59 亿)"
+          }
+        ],
+        "debate_rounds": {
+          "round1_specialist_claims": [
+            {
+              "agent_id": "data_quality",
+              "agent_name": "数据审计智能体",
+              "stance": "verified",
+              "confidence": 0.96,
+              "claim": "已完成母 ETF 季报持仓基准（`2026-09-30`）与前 3 大重仓龙头三源取证去重；行情 OHLC 异常隔离项共 `3` 处。证据短链：寒武纪(688256): 日线`607938be3b3d`/财务`f355881fff83`/公告`c12caaaf2e1f`；中微公司(688012): 日线`01833a7eded6`/财务`3ab0614ce834`/公告`5d0edd067eab`；澜起科技(688008): 日线`40c99ff09504`/财务`3240b43004c8`/公告`48dab019effe`。"
+            },
+            {
+              "agent_id": "industry",
+              "agent_name": "行业景气智能体",
+              "stance": "bullish",
+              "confidence": 0.82,
+              "claim": "【半导体】当前处于 RRG `改善期` 象限，一级市场该 ETF 近 5 日份额净申赎 `6.86` 亿元（`机构顺势加仓`），全行业近 20 日净申赎 `210.65` 亿元，前十大集中度 `60.65%`（前三大 `26.13%`），龙头驱动属性显著。"
+            },
+            {
+              "agent_id": "fundamentals",
+              "agent_name": "基本面穿透智能体",
+              "stance": "bullish",
+              "confidence": 0.85,
+              "claim": "穿透核查前三大权重龙头财务事实：**寒武纪**（权重 `9.7%`，PE(TTM)=142.8，报告期 `2026-09-30`：营业总收入=9526401914.25、归母净利润=3714522759.8、扣非净利润=3523141104.43）；**中微公司**（权重 `8.33%`，PE(TTM)=51.6，报告期 `最新披露期`：详见绑定财务证据）；**澜起科技**（权重 `8.1%`，PE(TTM)=47.7，报告期 `2026-09-30`：营业总收入=5414416191.47、归母净利润=3237117611.82、扣非净利润=2327274703.46）"
+            },
+            {
+              "agent_id": "valuation",
+              "agent_name": "估值安全垫智能体",
+              "stance": "cautious",
+              "confidence": 0.75,
+              "claim": "母 ETF 估值锚评级 `适中`（PE `35.19` / 历史分位 `20.2%`；PB `4.75` / 历史分位 `77.8%`；股息率 `0.75%`）；前十大重仓调和加权 PE(TTM) `82.2` 倍、PB `11.04` 倍。 注意低 PE 分位但高 PB 结构，仅适用右侧趋势交易，破位切忌死扛。"
+            },
+            {
+              "agent_id": "market",
+              "agent_name": "量价与背离智能体",
+              "stance": "cautious",
+              "confidence": 0.55,
+              "claim": "母 ETF 现价 `0.91` vs `MA20(0.895)` / `MA60(0.933)`，Clenow 趋势质量 `102.6%` (R²=`None`)，量价健康度 `1.24`，拥挤度 `53.9%`；今日前十大内部 `2` 涨 `8` 跌（加权 `-0.63%`）。 结构背离提示：核心重仓 寒武纪(688256) 当前处于各自日线 MA20 下方！"
+            }
+          ],
+          "round2_critic_challenges": [
+            {
+              "challenger": "risk",
+              "target_agent": "market,industry",
+              "severity": "medium",
+              "issue": "重仓龙头 寒武纪(688256, 权重 9.7%) 现价 947.04 已跌破自身 MA20(1001.52)",
+              "action_request": "警惕母 ETF 指数掩护、底层权重走弱分化，建议拒绝满仓或下调至 50% 半仓试错"
+            }
+          ],
+          "round3_leader_resolution": {
+            "action": "CONSENSUS_APPROVED",
+            "note": "技术面与重仓基本面达成多智能体共振，风控质询未见阻塞性暗雷，批准 100% 标准短线槽位。",
+            "final_position_ratio": 1,
+            "verdict_label": "🟢 技术面 × 基本面共振达标（单标的 100% 放行 · 模拟舱已持满勿重复加码）",
+            "leader_synthesis": "第一部分短线单标的量化过线（69.6分/B级，RRG 改善期），且前三大重仓龙头均站稳 MA20、未检出重大公告暗雷，技术趋势与底层基本面整体共振。（注：模拟舱今日已建仓该方向，组合层提示「底层重仓股同源仓位(159516,588100)已占32.1%≥28%」，空仓账户可按标准槽位执行，已满额账户安心持有勿重复超配）",
+            "advisor_summary": "执行顾问总结：`588200 科创芯片ETF嘉实` 在第一关技术打分拿了 `69.6` 分（`单标的通过`），第二关多智能体团队穿透核查了占比最高的三家重仓龙头并经风控官交叉质询，最终裁定 **🟢 技术面 × 基本面共振达标（单标的 100% 放行 · 模拟舱已持满勿重复加码）**。波段防守生命线为 **MA20（`0.895` 元）**，连破两天无条件退出。场外投资者可关注同指数稳健联接 C：`017470 嘉实上证科创板芯片ETF发起联接C`（规模 `101.59` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.895` 上方再操作）。"
+          }
+        },
+        "evidence_count": 24
+      }
     }
   ]
 }

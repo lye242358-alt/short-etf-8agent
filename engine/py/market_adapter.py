@@ -1,6 +1,6 @@
 """Standalone Python market & fundamental data fetcher using public Eastmoney / Tencent / CNINFO APIs.
 
-Produces receipts compatible with DSH stock-data contracts (register.js, research.js, financial-values.js).
+Produces structured market and fundamental data receipts with source URLs and timestamps.
 """
 from __future__ import annotations
 
@@ -458,7 +458,7 @@ def dispatch(argv: list[str]) -> dict:
             "kind": kind,
             "symbol": sym,
             "retrieved_at": now_iso(),
-            "error": f"独立适配器暂未覆盖 {kind}；如需完整三表/PDF/分钟线/资金流，请确保 DSH stock_team Python 环境可用。",
+            "error": f"独立适配器暂未覆盖 {kind}；如需完整三表/PDF/分钟线/资金流，请检查扩展数据源环境。",
         }
     return {"ok": False, "error": f"未知模式: {mode}"}
 
