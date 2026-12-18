@@ -18641,5 +18641,5 @@
       }
     ]
   },
-  "schema": "dsh.short_etf_committee.v1"
+  "schema": "short_etf_committee.v1"
 }

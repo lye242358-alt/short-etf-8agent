@@ -29,7 +29,8 @@ from statistics import mean
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent
 DEFAULT_BARS_LONG = WORKSPACE / "01_ETF回测与前瞻模拟盘/技术面深度因子实证_2026-11-27/bars_2019_2026"
-DEFAULT_REVIEW_JSON = Path.home() / ".gemini/antigravity/plugin_data/dsh-stock-research/runs/sector-etf/2026-11-26/review.json"
+_PRIMARY_REV = Path.home() / ".gemini/antigravity/plugin_data/stock-etf-research/runs/sector-etf/2026-11-26/review.json"
+DEFAULT_REVIEW_JSON = _PRIMARY_REV if _PRIMARY_REV.is_file() else (Path.home() / ".gemini/antigravity/plugin_data/dsh-stock-research/runs/sector-etf/2026-11-26/review.json")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 
 # Standard Institutional Thresholds (Zero Decimal Cherry-Picking)

@@ -7198,7 +7198,7 @@
       }
     }
   ],
-  "schema": "dsh.short_etf_committee.v1",
+  "schema": "short_etf_committee.v1",
   "agent_architecture": {
     "paradigm": "5-Phase Stateful Multi-Agent System (Planner -> ToolExecutor -> Parallel Specialists -> Critic -> Orchestrator)",
     "agent_count": 8,
