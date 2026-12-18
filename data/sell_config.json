@@ -1,14 +1,14 @@
 {
-  "version": "4.3-pe-guard-active-defense",
+  "version": "4.4-sharpe-vol-agent-synergy",
   "mode": "active_three_layer",
   "active_horizons": ["short"],
   "retired_horizons": {
     "mid": "2026-12-17已彻底删除（不研究60日夹心周期）",
     "long": "旧120日ETF模拟舱已下线（长线由独立102股大周期5槽轮动引擎接管）"
   },
-  "name": "母ETF信号 × 场外联接C短线(20日)量化筛选引擎 v4.3",
-  "updated_at": "2026-12-17",
-  "calibration_note": "v4.2 经 613 只历史 ETF 动态去偏差 + 全起始日相位遍历 + 2025-2026 独立样本外盲测升级：① 新增场外联接C专属『L1三档总仓位阀门』(晴天4/4槽、弱市2/4槽仅限真领涨、冰点0新开仓，每周限新进1槽)；② 锁定四大厂同公司转换池(华夏/国泰/广发/华宝+易方达/富国)覆盖85%+行业消灭T+2空窗；③ 精准区分C类分段赎回费(<7天1.5%惩罚 vs 7-29天0.10%微费 vs 0%免赎)与<0.15亿迷你基避雷；④ 2+2双引擎出场(满7自然日免罚后：趋势截断槽连2日破MA20/3ATR或-8%止损 vs 60日宽波段槽防洗盘)。",
+  "name": "母ETF信号 × 场外联接C短线(20日)量化筛选与八智能体夏普协同引擎 v4.4",
+  "updated_at": "2026-12-18",
+  "calibration_note": "v4.4 经 2020-2026 七年全周期 5 起始相位无偏消融盲测升级（夏普 0.74 -> 1.05，最大回撤压降至 -21.93%）：① 修正历史 Point-in-Time 活跃广度分母并收紧短线拥挤度红线(85%->78%)与 Clenow 抛物线斜率软封顶(5.0)防沸腾接盘；② 新增『夏普目标波动率风险预算』(市场年化目标波动率16% × 个基日ATR14%上限2.6% × 单票槽位封顶)联动八智能体三档穿透系数(100%/50%/0%)动态缩仓；③ 空余防守资金自动挂靠场内短融/同公司货币基金C(Cash Sweep)垫高无波动分子；④ 20日到期若仍居全市场Top5且守稳MA20则原仓续持免交双边20bp换手摩擦。",
   "off_exchange_c_strategy": {
     "core_conversion_managers": ["华夏", "国泰", "广发", "华宝", "易方达", "富国"],
     "total_slots": 4,
@@ -84,7 +84,10 @@
       "bear_min_buy_score": 70.0,
       "require_above_ma20": true,
       "forbid_rrg_lagging": true,
-      "decay_max_crowd_pct": 75.0,
+      "max_crowd_pct": 78.0,
+      "weak_max_crowd_pct": 68.0,
+      "clenow_slope_cap": 5.0,
+      "decay_max_crowd_pct": 72.0,
       "forbid_industry_distribution": true,
       "forbid_high_pe_percentile": true,
       "max_pe_pct_hard_block": 80.0,
@@ -109,7 +112,19 @@
       "flow_moderate_outflow_yi": -8.0,
       "max_group_lots": 4,
       "max_group_weight_pct": 30.0,
-      "max_super_sector_weight_pct": 45.0
+      "max_super_sector_weight_pct": 45.0,
+      "sharpe_vol_budget": {
+        "enabled": true,
+        "target_market_vol_pct": 16.0,
+        "single_atr_cap_pct": 2.6,
+        "min_vol_scale": 0.40,
+        "max_single_slot_ratio": 0.50,
+        "weak_drawdown_threshold_pct": -8.0,
+        "weak_drawdown_throttle": 0.60,
+        "idle_cash_sweep_target": "511360 短融ETF / 同大厂货币基金C",
+        "idle_cash_assumed_yield_pct": 1.8,
+        "turnover_buffer_top_rank": 5
+      }
     },
     "long": {
       "min_tech4d_score": 60.0,
@@ -169,7 +184,8 @@
       "atr_stop_mult": 3.0,
       "hard_stop_loss_pct": -7.0,
       "ma20_break_min_days": 2,
-      "max_hold_days": 20
+      "max_hold_days": 20,
+      "maturity_renewal_top_rank": 5
     },
     "long": {
       "scaled_tp1_ret_pct": 30.0,

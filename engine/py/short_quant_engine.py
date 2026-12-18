@@ -173,7 +173,7 @@ def _execute_sell_shares(ledger: dict, pos: dict, sell_shares: int, sell_px: flo
     return rec
 
 
-def evaluate_three_layer_sells(horizon: str, ledger: dict, ind_map: dict, market_state: dict, cfg: dict, today: str) -> dict:
+def evaluate_three_layer_sells(horizon: str, ledger: dict, ind_map: dict, market_state: dict, cfg: dict, today: str, top_ranked_codes: set[str] | None = None) -> dict:
     """Evaluate sell signals. In maturity_only mode, disables all early L1/L2/L3 exits and only sells at max_hold_days."""
     open_positions = [p for p in ledger.get("positions", []) if p.get("status", "open") == "open"]
     maturity_only = cfg.get("mode") == "maturity_only"
@@ -354,8 +354,19 @@ def evaluate_three_layer_sells(horizon: str, ledger: dict, ind_map: dict, market
                     action = "SELL_ALL"
                     reason = f"分批止盈后余仓回落至成本保本线({ep:.3f})，自动清仓保住全部盈利"
                 elif days_held >= max_days:
-                    action, sell_ratio, layer_hit = "SELL_ALL", 1.0, "L3周期到期轮动"
-                    reason = f"单笔持仓满 {days_held}/{max_days} 交易日，自动到期轮动卖出"
+                    can_renew = bool(
+                        horizon == "short"
+                        and top_ranked_codes
+                        and pos["code"] in top_ranked_codes
+                        and (not ind.get("below_ma20_2d"))
+                        and (ma20 is None or px >= ma20)
+                        and (crowd is None or float(crowd) <= 78.0)
+                    )
+                    if can_renew:
+                        ref_warnings.append("满20日仍居Top前排·免换续持(省20bp)")
+                    else:
+                        action, sell_ratio, layer_hit = "SELL_ALL", 1.0, "L3周期到期轮动"
+                        reason = f"单笔持仓满 {days_held}/{max_days} 交易日，自动到期轮动卖出"
                 elif horizon == "short":
                     if days_held >= int(l3_cfg["ma20_break_min_days"]) and ind["below_ma20_2d"] and ind["ma20_slope_neg"]:
                         action, sell_ratio, layer_hit = "SELL_ALL", 1.0, "L3均线破位防守"
@@ -495,6 +506,71 @@ def _score_market_env(market_state: dict | None, max_pts: float = 10.0) -> tuple
     if breadth is not None and float(breadth) < 40.0:
         flags.append(f"广度偏弱({float(breadth):.1f}%)")
     return round(min(max_pts, b_pts + t_pts), 2), flags
+
+
+def compute_sharpe_position_budget(
+    cand_raw: dict,
+    market_state: dict | None,
+    cfg: dict | None = None,
+    portfolio_dd_pct: float = 0.0,
+    agent_synergy_ratio: float = 1.0,
+    market_vol20_pct: float | None = None,
+) -> dict:
+    """Compute v4.4 Sharpe-optimal position ratio combining market realized vol target (16%), single-ETF ATR damper (2.6%), weak-market drawdown throttle, and 8-agent penetration ratio."""
+    bs_short = (((cfg or {}).get("buy_scoring") or {}).get("short") or {})
+    vb_cfg = bs_short.get("sharpe_vol_budget") or {}
+    sweep_target = vb_cfg.get("idle_cash_sweep_target", "511360 短融ETF / 同大厂货币基金C")
+    if not vb_cfg.get("enabled", True):
+        ag_r = max(0.0, min(1.0, float(agent_synergy_ratio)))
+        return {
+            "atr_pct": cand_raw.get("atr_pct"),
+            "market_vol_est_pct": market_vol20_pct,
+            "mkt_vol_scale": 1.0,
+            "single_atr_scale": 1.0,
+            "dd_scale": 1.0,
+            "agent_synergy_ratio": round(ag_r, 2),
+            "vol_budget_ratio": 1.0,
+            "final_position_ratio": round(ag_r, 3),
+            "cash_sweep_ratio": round(max(0.0, 1.0 - ag_r), 3),
+            "cash_sweep_target": sweep_target,
+        }
+
+    target_mvol = float(vb_cfg.get("target_market_vol_pct", 16.0))
+    single_cap = float(vb_cfg.get("single_atr_cap_pct", 2.6))
+    min_vscale = float(vb_cfg.get("min_vol_scale", 0.40))
+    dd_th = float(vb_cfg.get("weak_drawdown_threshold_pct", -8.0))
+    dd_mult = float(vb_cfg.get("weak_drawdown_throttle", 0.60))
+
+    px = float(cand_raw.get("today_price") or cand_raw.get("close") or 0.0)
+    atr_pct = cand_raw.get("atr_pct")
+    if atr_pct is None and cand_raw.get("atr14") is not None and px > 0:
+        atr_pct = round(float(cand_raw["atr14"]) / px * 100.0, 2)
+    eff_atr_pct = float(atr_pct) if (atr_pct is not None and float(atr_pct) > 0) else 2.0
+
+    eff_mvol = float(market_vol20_pct) if (market_vol20_pct is not None and float(market_vol20_pct) > 0) else target_mvol
+    mkt_vol_scale = min(1.0, max(min_vscale, target_mvol / eff_mvol))
+    single_atr_scale = min(1.0, single_cap / eff_atr_pct) if eff_atr_pct > single_cap else 1.0
+
+    hs300_up = bool((market_state or {}).get("hs300_above_ma60", True))
+    dd_scale = dd_mult if ((not hs300_up) and float(portfolio_dd_pct) <= dd_th) else 1.0
+
+    vol_budget_ratio = round(mkt_vol_scale * single_atr_scale * dd_scale, 3)
+    ag_ratio = max(0.0, min(1.0, float(agent_synergy_ratio)))
+    final_ratio = round(vol_budget_ratio * ag_ratio, 3)
+    return {
+        "atr_pct": round(eff_atr_pct, 2) if atr_pct is not None else None,
+        "market_vol_est_pct": round(eff_mvol, 2),
+        "target_market_vol_pct": target_mvol,
+        "single_atr_cap_pct": single_cap,
+        "mkt_vol_scale": round(mkt_vol_scale, 3),
+        "single_atr_scale": round(single_atr_scale, 3),
+        "dd_scale": round(dd_scale, 3),
+        "agent_synergy_ratio": round(ag_ratio, 2),
+        "vol_budget_ratio": vol_budget_ratio,
+        "final_position_ratio": final_ratio,
+        "cash_sweep_ratio": round(max(0.0, 1.0 - final_ratio), 3),
+        "cash_sweep_target": sweep_target,
+    }
 
 
 def score_buy_candidate(x: dict, horizon: str, cfg: dict | None = None, market_state: dict | None = None, flow_by_name: dict | None = None) -> dict:
@@ -724,6 +800,19 @@ def _collect_scored_candidates(flow: dict, horizon: str, ledger: dict | None = N
     ]
     holdings_w_map = get_holdings_weights_map(open_codes_unique + short_cand_codes[:15], allow_network=True) if (horizon == "short" and bs_cfg.get("enable_holdings_overlap_dedup", True)) else {}
 
+    # Estimate cross-sectional annualized market volatility from active ETFs' ATR% (fallback to target when sample < 5)
+    atr_samples = []
+    for item_v in by_code.values():
+        px_v = float(item_v.get("today_price") or item_v.get("close") or 0.0)
+        ap_v = item_v.get("atr_pct")
+        if ap_v is None and item_v.get("atr14") is not None and px_v > 0:
+            ap_v = float(item_v["atr14"]) / px_v * 100.0
+        if ap_v is not None and float(ap_v) > 0:
+            atr_samples.append(float(ap_v))
+    est_mkt_vol_pct = round((sum(atr_samples) / len(atr_samples)) * math.sqrt(252.0) * 0.62, 2) if len(atr_samples) >= 5 else None
+    port_risk = (ledger or {}).get("portfolio_risk_state") or {}
+    cur_pullback_dd = float(port_risk.get("pullback_from_peak_pct") or 0.0)
+
     rows = []
     for x in by_code.values():
         px = x.get("today_price") or x.get("close")
@@ -743,7 +832,7 @@ def _collect_scored_candidates(flow: dict, horizon: str, ledger: dict | None = N
 
         if not px or float(px) <= 0 or float(chg) >= 9.5:
             continue
-        if crowd is not None and float(crowd) > 85.0:
+        if horizon != "short" and crowd is not None and float(crowd) > 85.0:
             continue
 
         px_f = float(px)
@@ -752,6 +841,9 @@ def _collect_scored_candidates(flow: dict, horizon: str, ledger: dict | None = N
             gate_reasons.append("RRG落后期禁买")
         if horizon == "short":
             qualified = (score4d is not None and float(score4d) >= min_t4d)
+            max_crowd_th = float(bs_cfg.get("max_crowd_pct", 78.0))
+            if crowd is not None and float(crowd) > max_crowd_th:
+                gate_reasons.append(f"拥挤度过热防追顶({float(crowd):.1f}%>{max_crowd_th:.0f}%)")
             if bs_cfg.get("require_above_ma20", True) and ma20_ref > 0 and px_f < ma20_ref:
                 gate_reasons.append(f"跌破MA20({ma20_ref:.3f})")
             if rrg_q == "衰减期" and crowd is not None and float(crowd) > float(bs_cfg.get("decay_max_crowd_pct", 75.0)):
@@ -879,6 +971,15 @@ def _collect_scored_candidates(flow: dict, horizon: str, ledger: dict | None = N
         cap_blocked = len(block_reasons) > 0
         block_reason = "；".join(block_reasons) if block_reasons else None
 
+        sharpe_sizing = compute_sharpe_position_budget(
+            x,
+            market_state=market_state,
+            cfg=cfg,
+            portfolio_dd_pct=cur_pullback_dd,
+            agent_synergy_ratio=1.0,
+            market_vol20_pct=est_mkt_vol_pct,
+        ) if horizon == "short" else None
+
         rows.append({
             "raw": x,
             "price": px_f,
@@ -894,6 +995,7 @@ def _collect_scored_candidates(flow: dict, horizon: str, ledger: dict | None = N
             "buy_grade": sc["grade"],
             "score_breakdown": sc["breakdown"],
             "score_flags": sc["flags"],
+            "sharpe_sizing": sharpe_sizing,
             "cap_blocked": cap_blocked,
             "block_reason": block_reason,
         })
@@ -1091,12 +1193,18 @@ def run_engine(mode: str, horizons: list[str]) -> dict:
         tp = ledger.get("tranche_plan") or {}
         fee_rate = float(ledger.get("fee_bps", 10)) / 10000.0
 
-        eval_res = evaluate_three_layer_sells(h, ledger, ind_map, market_state, cfg, today)
+        min_score = float(tp.get("min_recommend_score", 70.0))
+        pre_ranked = _collect_scored_candidates(flow, horizon=h, ledger={"positions": []}, cfg=cfg, min_score=min_score)
+        renew_top_n = int((cfg.get("layer3_position_scaled") or {}).get(h, {}).get("maturity_renewal_top_rank", 5)) if h == "short" else 0
+        top_renew_codes = {r["code"] for r in [x for x in pre_ranked if not x["cap_blocked"]][:renew_top_n]} if renew_top_n > 0 else None
+
+        eval_res = evaluate_three_layer_sells(h, ledger, ind_map, market_state, cfg, today, top_ranked_codes=top_renew_codes)
         sells_executed = []
 
         if mode in ("daily_run", "execute_sells"):
             ledger["portfolio_risk_state"] = {
                 "peak_return_pct": eval_res["peak_return_pct"],
+                "pullback_from_peak_pct": eval_res["layer2_portfolio"]["pullback_from_peak_pct"],
                 "last_checked": ts,
                 "layer1_system_bear": eval_res["layer1_market"]["system_bear_triggered"],
             }
@@ -1114,7 +1222,6 @@ def run_engine(mode: str, horizons: list[str]) -> dict:
                 PATHS[h].write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
 
         # Preview today's scored candidates (also used in daily_run)
-        min_score = float(tp.get("min_recommend_score", 70.0))
         picks, today_top_candidates = _pick_today_recommendations(flow, horizon=h, min_score=min_score, ledger=ledger, cfg=cfg)
 
         # Auto-buy (+¥10,000 if recommended, else skip without funding)
@@ -1138,11 +1245,42 @@ def run_engine(mode: str, horizons: list[str]) -> dict:
                     ledger["funded_days"] = day_seq
                     ledger["cash"] = round(float(ledger.get("cash", 0.0)) + daily_budget, 2)
                     ledger["trades"].append({"time": ts, "action": "DEPOSIT", "day_seq": day_seq, "amount": daily_budget, "note": f"{today} 有达标推荐，自动补充当日 ¥{daily_budget:.0f} 本金"})
+                    vb_cfg = (((cfg.get("buy_scoring") or {}).get("short") or {}).get("sharpe_vol_budget") or {})
+                    max_slot_r = float(vb_cfg.get("max_single_slot_ratio", 0.50)) if h == "short" else 1.0
+                    from etf_lookthrough import lookthrough_etf
                     rem_b, outlay_sum = daily_budget, 0.0
                     day_pick_scores = []
                     for idx, cand in enumerate(picks):
                         x, px = cand["raw"], cand["price"]
-                        b = rem_b if idx == len(picks) - 1 else round(daily_budget / len(picks), 2)
+                        # Quick 8-agent constituent lookthrough check (loss-making heavyweight or sharp leader divergence -> 0.5x half-slot)
+                        agent_ratio = 1.0
+                        if h == "short":
+                            try:
+                                lt_q = lookthrough_etf(x["code"])
+                                core3 = [hd for hd in (lt_q.get("holdings") or []) if str(hd.get("symbol") or "")[:2] in ("00", "30", "60", "68")][:3]
+                                div_hits = 0
+                                if core3 and (x.get("today_change_pct") or 0.0) >= -0.3 and (core3[0].get("change_pct") or 0.0) <= -3.0:
+                                    div_hits += 1
+                                for hd in core3:
+                                    if hd.get("pe_ttm") is not None and float(hd["pe_ttm"]) < 0 and float(hd.get("weight_pct") or 0.0) >= 5.0:
+                                        div_hits += 1
+                                if div_hits >= 1 and not market_state.get("hs300_above_ma60", True):
+                                    agent_ratio = 0.5
+                                elif div_hits >= 2:
+                                    agent_ratio = 0.5
+                            except Exception:
+                                agent_ratio = 1.0
+                        sz = compute_sharpe_position_budget(
+                            x,
+                            market_state=market_state,
+                            cfg=cfg,
+                            portfolio_dd_pct=eval_res["layer2_portfolio"]["pullback_from_peak_pct"],
+                            agent_synergy_ratio=agent_ratio,
+                            market_vol20_pct=(cand.get("sharpe_sizing") or {}).get("market_vol_est_pct"),
+                        ) if h == "short" else {"final_position_ratio": 1.0, "vol_budget_ratio": 1.0, "agent_synergy_ratio": 1.0}
+                        slot_base = min(max_slot_r, 1.0 / len(picks))
+                        target_b = round(daily_budget * slot_base * float(sz["final_position_ratio"]), 2)
+                        b = min(rem_b, target_b)
                         shares = int(math.floor(b / (px * (1.0 + fee_rate)) / 100.0) * 100)
                         if shares < 100:
                             continue

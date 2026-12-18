@@ -122,12 +122,17 @@ def render_markdown_report(pack: dict) -> str:
         session = t.get("agent_session") or {}
         tool_calls = session.get("tool_calls") or []
 
+        pos_pct = int(round(float(verdict.get("recommended_position_ratio", 0)) * 100))
+        vol_pct = int(round(float(verdict.get("vol_budget_ratio", 1.0)) * 100))
+        sweep_pct = max(0, 100 - pos_pct)
+        sweep_tgt = verdict.get("cash_sweep_target") or "511360 短融ETF / 同大厂货币基金C"
+
         lines.extend([
             f"### 焦点 {idx}：`{t.get('etf_code')} {t.get('etf_name')}`（{t.get('industry_group')} · {t.get('selection_reason')}）",
             "",
-            f"- **【多智能体最终裁决】**：**{verdict.get('verdict_label')}**（建议标准槽位系数：`{int(float(verdict.get('recommended_position_ratio', 0)) * 100)}%`）",
+            f"- **【多智能体夏普协同裁决】**：**{verdict.get('verdict_label')}**（建议股票槽位：`{pos_pct}%` ｜ 波动率风险预算：`{vol_pct}%` ｜ 空余货基挂靠：`{sweep_pct}%` ➔ `{sweep_tgt}`）",
             f"- **【工具调用与证据轨迹】**：本次会话共执行 `{len(tool_calls)}` 次工具调用，固化 `{session.get('evidence_count', 0)}` 份不可变 `SHA256` 证据快照",
-            f"- **【波段硬止损生命线】**：场内 `MA20 = {q.get('ma20')}`（连续 2 个交易日收盘跌破且 MA20 5 日斜率转负无条件退出；单笔浮盈 `+12%` 阶梯止盈卖半）",
+            f"- **【波段硬止损与免换纪律】**：场内 `MA20 = {q.get('ma20')}`（连续 2 日跌破且斜率转负无条件退出；单笔 `+12%` 阶梯锁利半仓；满 20 日若仍居全市场 Top5 强则免换续持省 20bp）",
             "",
             "#### 1. 穿透前三大核心权重龙头证据总表",
             "",

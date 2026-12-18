@@ -176,24 +176,48 @@ async function collectLeaderEvidence(holding, paths) {
   };
 }
 
+function extractDeductedProfit(ld) {
+  const metrics = ld?.latest_finance_summary?.metrics || {};
+  for (const [k, v] of Object.entries(metrics)) {
+    if (k.includes('扣非') && v != null && Number.isFinite(Number(v))) {
+      return Number(v);
+    }
+  }
+  return null;
+}
+
 function buildBaselineSynergyVerdict(target, leadersEvidence) {
   const q = target.part1_quant_verdict || {};
+  const mktRegime = target.market_regime || {};
+  const hs300Up = mktRegime.hs300_above_ma60 !== false;
+  const sz = q.sharpe_sizing || {};
+  const volBudgetRatio = Number.isFinite(Number(sz.vol_budget_ratio)) ? Number(sz.vol_budget_ratio) : 1.0;
+  const cashSweepTarget = sz.cash_sweep_target || '511360 短融ETF / 同大厂货币基金C';
+
   const purePassed = Boolean(q.pure_signal_passed ?? q.quant_passed);
   const portfolioCapHit = purePassed && !q.quant_passed;
   if (!purePassed) {
     return {
       verdict_code: 'QUANT_BLOCKED',
-      verdict_label: '⛔ 量化门禁未过（0% 禁买 · 仅观察复盘）',
+      verdict_label: '⛔ 量化门禁未过（0% 禁买 · 闲置资金留存短融/货基）',
+      agent_tier_ratio: 0.0,
+      vol_budget_ratio: Number(volBudgetRatio.toFixed(3)),
       recommended_position_ratio: 0.0,
-      rationale: `第一部分纯技术面/估值门禁未通过（原因：${q.pure_block_reason || q.block_reason || '未达短线门禁'}）。按双部曲黄金铁律，八人团队不得推翻确定性量化风控强行开仓，仅对底层龙头做跟踪归因。`,
+      cash_sweep_ratio: 1.0,
+      cash_sweep_target: cashSweepTarget,
+      rationale: `第一部分纯技术面/估值门禁未通过（原因：${q.pure_block_reason || q.block_reason || '未达短线门禁'}）。按双部曲黄金铁律，八人团队不得推翻确定性量化风控强行开仓；100% 预算留存「${cashSweepTarget}」保护夏普比率。`,
     };
   }
 
   const cautions = [];
   const severeRisks = [];
+  let totalTopWeight = 0;
+  let belowMa20Weight = 0;
+  let heavyLeaderBroken = false;
 
-  for (const ld of leadersEvidence) {
+  leadersEvidence.forEach((ld, idx) => {
     const w = Number(ld.weight_pct || 0);
+    totalTopWeight += w;
     for (const rf of (ld.recent_45d_signals?.risk_flags || [])) {
       if (/(立案|调查|退市|违规|处罚)/.test(rf.title) && w >= 5.0) {
         severeRisks.push(`${ld.name}(${ld.symbol}, 权重${w}%) 近期重大监管/合规风险公告：《${rf.title}》(${rf.date})`);
@@ -201,43 +225,77 @@ function buildBaselineSynergyVerdict(target, leadersEvidence) {
         cautions.push(`${ld.name}(${ld.symbol}) 公告风险提示：《${rf.title}》(${rf.date})`);
       }
     }
-    if (ld.technical_alignment?.below_ma20 === true && w >= 8.0) {
-      cautions.push(`重仓龙头 ${ld.name}(权重${w}%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化`);
+    if (ld.technical_alignment?.below_ma20 === true) {
+      belowMa20Weight += w;
+      if (w >= 8.0) {
+        cautions.push(`重仓龙头 ${ld.name}(权重${w}%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化`);
+      }
+      if (idx === 0 || w >= 10.0) {
+        heavyLeaderBroken = true;
+      }
     }
+    const deductedNet = extractDeductedProfit(ld);
     if (ld.pe_ttm != null && Number(ld.pe_ttm) < 0 && w >= 5.0) {
       cautions.push(`重仓龙头 ${ld.name}(权重${w}%) 当前 PE(TTM)<0 处于阶段性亏损，需基本面与估值专员确认景气拐点`);
+    } else if (deductedNet !== null && deductedNet < 0 && w >= 5.0) {
+      cautions.push(`重仓龙头 ${ld.name}(权重${w}%) 归母微盈但扣非净利润为负(${(deductedNet / 1e8).toFixed(2)}亿元)，主业盈利安全垫偏弱`);
     }
+  });
+
+  if (q.atr_pct != null && Number(q.atr_pct) > 2.6) {
+    cautions.push(`母 ETF 日均振幅 ATR14% 达 ${q.atr_pct}%(>2.6% 夏普分母警戒线)，已激活波动率阻尼系数 ${volBudgetRatio.toFixed(2)}`);
   }
 
   if (severeRisks.length > 0) {
     return {
       verdict_code: 'RISK_VETO',
-      verdict_label: '🔴 暗雷一票否决建议（0% 跳过开仓）',
+      verdict_label: '🔴 暗雷一票否决建议（0% 跳过开仓 · 全额转短融/货基）',
+      agent_tier_ratio: 0.0,
+      vol_budget_ratio: Number(volBudgetRatio.toFixed(3)),
       recommended_position_ratio: 0.0,
-      rationale: `虽量化技术面过线，但底层高权重龙头检出重大合规/风险信号：${severeRisks.join('；')}。建议风险复核员执行一票否决。`,
+      cash_sweep_ratio: 1.0,
+      cash_sweep_target: cashSweepTarget,
+      rationale: `虽量化技术面过线，但底层高权重龙头检出重大合规/风险信号：${severeRisks.join('；')}。风控反证官执行一票否决，资金留存「${cashSweepTarget}」。`,
       cautions,
       severe_risks: severeRisks,
     };
   }
 
-  if (cautions.length >= 2) {
+  const brokenShare = totalTopWeight > 0 ? belowMa20Weight / totalTopWeight : 0;
+  const triggerHalf = cautions.length >= 2 || (!hs300Up && heavyLeaderBroken) || brokenShare >= 0.5;
+
+  if (triggerHalf) {
+    const finalRatio = Number((0.5 * volBudgetRatio).toFixed(2));
+    const sweepRatio = Number(Math.max(0, 1.0 - finalRatio).toFixed(2));
+    const volNote = volBudgetRatio < 0.99 ? ` × 波动率预算 ${Math.round(volBudgetRatio * 100)}% = 最终槽位 ${Math.round(finalRatio * 100)}%` : '';
     return {
       verdict_code: 'DIVERGENCE_HALF',
-      verdict_label: '🟡 技术过线但底层有分歧（建议 50% 半仓试错）',
-      recommended_position_ratio: 0.5,
-      rationale: `第一部分量化动量达标（${q.buy_score}分/${q.buy_grade}级），但穿透前三大龙头存在 ${cautions.length} 项基本面/结构分歧，建议八人团队重点复核并降半仓执行、紧守 MA20(${q.ma20}) 止损线。`,
+      verdict_label: `🟡 技术过线但底层有分歧（建议 ${Math.round(finalRatio * 100)}% 降仓试错 · 余仓挂货基）`,
+      agent_tier_ratio: 0.5,
+      vol_budget_ratio: Number(volBudgetRatio.toFixed(3)),
+      recommended_position_ratio: finalRatio,
+      cash_sweep_ratio: sweepRatio,
+      cash_sweep_target: cashSweepTarget,
+      rationale: `第一部分量化动量达标（${q.buy_score}分/${q.buy_grade}级），但穿透前三大龙头检出 ${cautions.length || 1} 项结构/盈利分歧（破MA20权重占比 ${Math.round(brokenShare * 100)}%），按八智能体风控裁定降半仓${volNote}，空余 ${Math.round(sweepRatio * 100)}% 留存「${cashSweepTarget}」增厚夏普分子，紧守 MA20(${q.ma20}) 防守线。`,
       cautions,
     };
   }
 
-  const capNote = portfolioCapHit ? `（注：模拟舱今日已建仓该方向，组合层提示「${q.block_reason}」，空仓账户可按标准槽位执行，已满额账户安心持有勿重复超配）` : '';
+  const finalRatio = Number((1.0 * volBudgetRatio).toFixed(2));
+  const sweepRatio = Number(Math.max(0, 1.0 - finalRatio).toFixed(2));
+  const volNote = volBudgetRatio < 0.99 ? `（经 ATR 波动率预算缩放至 ${Math.round(finalRatio * 100)}%，余 ${Math.round(sweepRatio * 100)}% 留存货基抑波）` : '';
+  const capNote = portfolioCapHit ? `（注：模拟舱今日已建仓该方向，组合层提示「${q.block_reason}」，空仓账户可按建议槽位执行，已满额账户勿重复超配）` : '';
   return {
     verdict_code: 'RESONANCE_PASS',
     verdict_label: portfolioCapHit
-      ? '🟢 技术面 × 基本面共振达标（单标的 100% 放行 · 模拟舱已持满勿重复加码）'
-      : '🟢 技术面 × 基本面共振放行（建议 100% 标准短线槽位）',
-    recommended_position_ratio: 1.0,
-    rationale: `第一部分短线单标的量化过线（${q.buy_score}分/${q.buy_grade}级，RRG ${q.rrg_quad || '强势'}），且前三大重仓龙头均站稳 MA20、未检出重大公告暗雷，技术趋势与底层基本面整体共振。${capNote}`,
+      ? `🟢 技术面 × 基本面共振达标（单标的 ${Math.round(finalRatio * 100)}% 放行 · 模拟舱已持满勿重复加码）`
+      : `🟢 技术面 × 基本面共振放行（建议 ${Math.round(finalRatio * 100)}% 夏普最优槽位）`,
+    agent_tier_ratio: 1.0,
+    vol_budget_ratio: Number(volBudgetRatio.toFixed(3)),
+    recommended_position_ratio: finalRatio,
+    cash_sweep_ratio: sweepRatio,
+    cash_sweep_target: cashSweepTarget,
+    rationale: `第一部分短线单标的量化过线（${q.buy_score}分/${q.buy_grade}级，RRG ${q.rrg_quad || '强势'}），且前三大重仓龙头核心趋势同步、主业盈利与公告未见暗雷，技术趋势与底层基本面整体共振。${volNote}${capNote}`,
     cautions,
   };
 }

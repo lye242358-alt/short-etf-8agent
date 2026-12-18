@@ -736,6 +736,9 @@ def build_winrate_radar(is_intraday: bool, flow_future=None, flow_by_name: dict 
             "ma20": round(float(r.get("ma20") or 0), 3),
             "ma60": round(float(r.get("ma60") or 0), 3),
             "ma120": mh.get("ma120"),
+            "atr14": round(float(r["atr14"]), 4) if r.get("atr14") is not None else None,
+            "atr_pct": round(float(r["atr14"]) / ref_close * 100.0, 2) if (r.get("atr14") is not None and ref_close > 0) else None,
+            "ma20_slope5_pct": round(float(r["ma_slope"]) * 100.0, 2) if r.get("ma_slope") is not None else None,
             "up": up,
             "signal": bool(r.get("signal")),
             "rel20_pp": rel_pp,
@@ -748,6 +751,7 @@ def build_winrate_radar(is_intraday: bool, flow_future=None, flow_by_name: dict 
             "dd120_pct": mh.get("dd120_pct"),
             "clenow25": mh.get("clenow25"),
             "r2_25": mh.get("r2_25"),
+            "clenow_r2": mh.get("r2_25"),
             "clenow60": mh.get("clenow60"),
             "er20": mh.get("er20"),
             "vol_health": mh.get("vol_health"),
@@ -1229,7 +1233,7 @@ def build_winrate_radar(is_intraday: bool, flow_future=None, flow_by_name: dict 
     tech4d_pool = [
         x for x in enriched
         if x.get("tech4d_score") is not None and float(x["tech4d_score"]) >= 70.0
-        and (x.get("crowd_pct") is None or float(x["crowd_pct"]) <= 85.0)
+        and (x.get("crowd_pct") is None or float(x["crowd_pct"]) <= 78.0)
         and str(x.get("rrg_quad") or "") != "落后期"
         and (float(x.get("today_price") or x.get("close") or 0) >= float(x.get("ma20") or 0))
         and not (str(x.get("rrg_quad") or "") == "衰减期" and x.get("crowd_pct") is not None and float(x["crowd_pct"]) > 75.0)
@@ -1335,7 +1339,7 @@ def build_winrate_radar(is_intraday: bool, flow_future=None, flow_by_name: dict 
             c_approved_safe.append(x)
 
     off_exchange_c_plan = {
-        "version": "4.2-dual-engine-feeder-c",
+        "version": "4.4-sharpe-vol-feeder-c",
         "gear": c_gear,
         "gear_label": c_gear_label,
         "max_slots": c_max_slots,

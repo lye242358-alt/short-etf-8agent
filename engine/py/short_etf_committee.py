@@ -94,12 +94,15 @@ def _slim_candidate(row: dict) -> dict:
         "ma5": raw.get("ma5"),
         "ma20": raw.get("ma20"),
         "ma60": raw.get("ma60"),
+        "atr14": raw.get("atr14"),
+        "atr_pct": raw.get("atr_pct"),
+        "chandelier_3": raw.get("chandelier_3"),
         "ma20_slope5_pct": raw.get("ma20_slope5_pct"),
         "clenow25_pct": raw.get("clenow25"),
-        "clenow_r2": raw.get("clenow_r2"),
+        "clenow_r2": raw.get("clenow_r2") if raw.get("clenow_r2") is not None else raw.get("r2_25"),
         "rrg_quad": row.get("rrg_quad"),
-        "rrg_rs": raw.get("rrg_rs"),
-        "rrg_mom": raw.get("rrg_mom"),
+        "rrg_rs": raw.get("rrg_rs") if raw.get("rrg_rs") is not None else raw.get("rs_ratio"),
+        "rrg_mom": raw.get("rrg_mom") if raw.get("rrg_mom") is not None else raw.get("rs_mom"),
         "vol_health": raw.get("vol_health"),
         "crowd_pct": raw.get("crowd_pct"),
         "pos250_pct": row.get("pos250_pct"),
@@ -108,6 +111,7 @@ def _slim_candidate(row: dict) -> dict:
         "buy_grade": row.get("buy_grade"),
         "score_breakdown": row.get("score_breakdown"),
         "score_flags": row.get("score_flags") or [],
+        "sharpe_sizing": row.get("sharpe_sizing"),
         "pure_signal_passed": bool(row.get("pure_signal_passed", not bool(row.get("cap_blocked")))),
         "pure_block_reason": row.get("pure_block_reason"),
         "quant_passed": not bool(row.get("cap_blocked")),
@@ -189,8 +193,8 @@ def build_short_committee_snapshot(
             val_m = mx.get("valuation") or {}
             sf_m = mx.get("share_flow") or {}
             gsf_m = mx.get("group_share_flow") or {}
-            if cr is not None and float(cr) > 85.0:
-                reason_m = f"拥挤度过热拦截({cr}%>85%)"
+            if cr is not None and float(cr) > 78.0:
+                reason_m = f"拥挤度过热防追顶({cr}%>78%)"
             else:
                 reason_m = f"四维右侧动量未达70分初筛线({t4 if t4 is not None else '—'})"
             quant_candidates.append({
@@ -203,9 +207,11 @@ def build_short_committee_snapshot(
                 "ma5": mx.get("ma5"),
                 "ma20": mx.get("ma20"),
                 "ma60": mx.get("ma60"),
+                "atr14": mx.get("atr14"),
+                "atr_pct": mx.get("atr_pct"),
                 "ma20_slope5_pct": mx.get("ma20_slope5_pct"),
                 "clenow25_pct": mx.get("clenow25"),
-                "clenow_r2": mx.get("clenow_r2"),
+                "clenow_r2": mx.get("clenow_r2") if mx.get("clenow_r2") is not None else mx.get("r2_25"),
                 "rrg_quad": mx.get("rrg_quad"),
                 "vol_health": mx.get("vol_health"),
                 "crowd_pct": cr,
@@ -291,14 +297,14 @@ def build_short_committee_snapshot(
         for p in quant_picks:
             if p["code"] not in target_codes and len(target_codes) < max_etfs:
                 target_codes.append(p["code"])
-                selection_reason_map[p["code"]] = f"今日短线 v4.3 正式过线候选（{p['buy_score']}分/{p['buy_grade']}级）"
+                selection_reason_map[p["code"]] = f"今日短线 v4.4 正式过线候选（{p['buy_score']}分/{p['buy_grade']}级）"
         for c_item in quant_candidates:
             if len(target_codes) >= max_etfs:
                 break
             if c_item.get("pure_signal_passed") and c_item["code"] not in target_codes:
                 target_codes.append(c_item["code"])
                 selection_reason_map[c_item["code"]] = (
-                    f"今日短线 v4.3 单标的量化过线（{c_item.get('buy_score')}分/{c_item.get('buy_grade')}级 · 组合同源提醒：{c_item.get('block_reason')}）"
+                    f"今日短线 v4.4 单标的量化过线（{c_item.get('buy_score')}分/{c_item.get('buy_grade')}级 · 组合同源提醒：{c_item.get('block_reason')}）"
                 )
         if not target_codes and quant_candidates:
             top1 = quant_candidates[0]
@@ -387,6 +393,7 @@ def build_short_committee_snapshot(
             "etf_name": q_info.get("name"),
             "industry_group": q_info.get("group"),
             "selection_reason": selection_reason_map.get(c6, ""),
+            "market_regime": (portfolio_guard or {}).get("layer1_market") or {},
             "part1_quant_verdict": q_info,
             "off_exchange_feeder_c": feeder_map.get(c6) or q_info.get("feeder_c"),
             "bridge_lookthrough": {
@@ -447,7 +454,7 @@ def build_short_committee_snapshot(
         "ok": True,
         "as_of": now_sh.isoformat(timespec="seconds"),
         "trading_day": today,
-        "architecture": "Short-Term 20d ETF Dual-Complementary Engine (Part 1: v4.3 Technical Quant Funnel + Part 2: 8-Role Constituent Penetration Committee)",
+        "architecture": "Short-Term 20d ETF Dual-Complementary Engine (Part 1: v4.4 Sharpe-Vol Quant Funnel + Part 2: 8-Role Constituent Penetration Committee)",
         "governance_iron_rule": {
             "quant_rejected_policy": "当 part1_quant_verdict.quant_passed=false 或持仓触发 L1/L2/L3 止损线时，严格执行确定性代码纪律（0%禁买 / 按律止损），严禁八人智能体凭基本面叙事强行翻案买入或扛单。",
             "quant_passed_tiers": {

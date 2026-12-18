@@ -111,12 +111,18 @@ class MultiAgentOrchestrator:
         # ------------------------------------------------------------------
         # PHASE 2: Observable Tool Execution Trace
         # ------------------------------------------------------------------
+        sz = q.get("sharpe_sizing") or {}
+        vol_budget_r = float(sz.get("vol_budget_ratio") if sz.get("vol_budget_ratio") is not None else (verdict.get("vol_budget_ratio") or 1.0))
+        atr_pct_val = q.get("atr_pct") if q.get("atr_pct") is not None else sz.get("atr_pct")
+        mkt_vol_est = sz.get("market_vol_est_pct")
+        sweep_target = verdict.get("cash_sweep_target") or sz.get("cash_sweep_target") or "511360 短融ETF / 同大厂货币基金C"
+
         tool_calls: list[dict] = [
             {
                 "seq": 1,
                 "caller": "leader",
-                "tool": "quant_funnel_v43",
-                "args": {"etf_code": code, "min_buy_score": 65.0, "max_pe_pct": 80.0, "max_crowd_pct": 85.0},
+                "tool": "quant_funnel_v44",
+                "args": {"etf_code": code, "min_buy_score": 65.0, "max_pe_pct": 80.0, "max_crowd_pct": 78.0},
                 "status": "ok",
                 "evidence_sha256": None,
                 "observation": (
@@ -126,6 +132,19 @@ class MultiAgentOrchestrator:
             },
             {
                 "seq": 2,
+                "caller": "market",
+                "tool": "compute_sharpe_volatility_budget",
+                "args": {"etf_code": code, "target_market_vol_pct": 16.0, "single_atr_cap_pct": 2.6},
+                "status": "ok",
+                "evidence_sha256": None,
+                "observation": (
+                    f"日均振幅 ATR14%={atr_pct_val if atr_pct_val is not None else '—'}%, "
+                    f"市场估算年化波动={mkt_vol_est if mkt_vol_est is not None else '16.0'}%, "
+                    f"波动率风险预算系数={round(vol_budget_r * 100, 1)}%, 空余挂靠={sweep_target}"
+                ),
+            },
+            {
+                "seq": 3,
                 "caller": "fundamentals",
                 "tool": "etf_lookthrough_top10",
                 "args": {"etf_code": code, "top_core": len(leaders)},
@@ -138,7 +157,7 @@ class MultiAgentOrchestrator:
             },
         ]
 
-        seq_idx = 3
+        seq_idx = 4
         for ld in leaders:
             sym = ld.get("symbol")
             nm = ld.get("name")
@@ -230,15 +249,28 @@ class MultiAgentOrchestrator:
 
         fund_parts = []
         loss_cnt = 0
+        deducted_loss_leaders: list[tuple[dict, float]] = []
         for ld in leaders:
             fs = ld.get("latest_finance_summary") or {}
             period = fs.get("latest_period") or "最新披露期"
             metrics = fs.get("metrics") or {}
             m_preview = "、".join(f"{k}={v}" for k, v in list(metrics.items())[:3]) if metrics else "详见绑定财务证据"
             pe_note = f"PE(TTM)={ld.get('pe_ttm')}"
+            ded_val = None
+            for mk, mv in metrics.items():
+                if "扣非" in str(mk) and mv is not None:
+                    try:
+                        ded_val = float(mv)
+                    except (TypeError, ValueError):
+                        ded_val = None
+                    break
             if ld.get("pe_ttm") is not None and float(ld["pe_ttm"]) < 0:
                 pe_note += "(阶段性亏损)"
                 loss_cnt += 1
+            elif ded_val is not None and ded_val < 0:
+                pe_note += f"(归母微盈但扣非亏损{ded_val/1e8:.2f}亿)"
+                loss_cnt += 1
+                deducted_loss_leaders.append((ld, ded_val))
             fund_parts.append(f"**{ld['name']}**（权重 `{ld.get('weight_pct')}%`，{pe_note}，报告期 `{period}`：{m_preview}）")
         fund_stance = "cautious" if loss_cnt > 0 else "bullish"
         fund_memo = "穿透核查前三大权重龙头财务事实：" + ("；".join(fund_parts) if fund_parts else "暂无 A 股重仓财务记录。")
@@ -255,12 +287,22 @@ class MultiAgentOrchestrator:
 
         below_leaders = [ld for ld in leaders if (ld.get("technical_alignment") or {}).get("below_ma20") is True]
         below_list = [f"{ld['name']}({ld['symbol']})" for ld in below_leaders]
-        mkt_stance = "cautious" if below_list or not pure_passed else "bullish"
+        tot_top_w = sum(float(ld.get("weight_pct") or 0.0) for ld in leaders)
+        below_w = sum(float(ld.get("weight_pct") or 0.0) for ld in below_leaders)
+        broken_share_pct = round(below_w / tot_top_w * 100.0, 1) if tot_top_w > 0 else 0.0
+        r2_disp = q.get("clenow_r2") if q.get("clenow_r2") is not None else "—"
+        atr_disp = f"{atr_pct_val}%" if atr_pct_val is not None else "—"
+        mkt_stance = "cautious" if (below_list or not pure_passed or vol_budget_r < 0.95) else "bullish"
         mkt_memo = (
             f"母 ETF 现价 `{q.get('price')}` vs `MA20({q.get('ma20')})` / `MA60({q.get('ma60')})`，"
-            f"Clenow 趋势质量 `{q.get('clenow25_pct')}%` (R²=`{q.get('clenow_r2')}`)，量价健康度 `{q.get('vol_health')}`，拥挤度 `{q.get('crowd_pct')}%`；"
+            f"Clenow 趋势质量 `{q.get('clenow25_pct')}%` (R²=`{r2_disp}`)，日均振幅 `ATR14%={atr_disp}`（夏普波动率预算 `{round(vol_budget_r * 100, 1)}%`），"
+            f"量价健康度 `{q.get('vol_health')}`，拥挤度 `{q.get('crowd_pct')}%`；"
             f"今日前十大内部 `{lt_sum.get('advancers', 0)}` 涨 `{lt_sum.get('decliners', 0)}` 跌（加权 `{lt_sum.get('weighted_change_pct')}%`）。"
-            + (f" 结构背离提示：核心重仓 {', '.join(below_list)} 当前处于各自日线 MA20 下方！" if below_list else " 前三大核心重仓龙头均守住各自日线 MA20，母子趋势同步。")
+            + (
+                f" 结构背离提示：核心重仓 {', '.join(below_list)}（占前三大权重 `{broken_share_pct}%`）当前处于各自日线 MA20 下方！"
+                if below_list
+                else " 前三大核心重仓龙头均守住各自日线 MA20，母子趋势同步。"
+            )
         )
 
         specialist_claims = [
@@ -296,37 +338,64 @@ class MultiAgentOrchestrator:
                     "action_request": "核查公告实质冲击，触发重大合规/业绩暴雷时执行一票否决",
                 })
 
-        if (q.get("crowd_pct") or 0) >= 75:
+        for ld, ded_v in deducted_loss_leaders:
+            w = float(ld.get("weight_pct") or 0)
+            if w >= 5.0:
+                challenges.append({
+                    "challenger": "risk",
+                    "target_agent": "fundamentals,valuation",
+                    "severity": "medium",
+                    "issue": f"重仓龙头 {ld['name']}({ld['symbol']}, 权重 {w}%) 归母微盈但扣非净利润亏损 {ded_v/1e8:.2f} 亿元",
+                    "action_request": "主业盈利安全垫薄弱，拒绝纯情绪满配，建议收缩风险预算至半仓试错",
+                })
+
+        if atr_pct_val is not None and float(atr_pct_val) > 2.6:
+            challenges.append({
+                "challenger": "risk",
+                "target_agent": "market,leader",
+                "severity": "medium",
+                "issue": f"母 ETF 日均振幅 ATR14% 达 {atr_pct_val}%（超过 2.6% 夏普分母阻尼阈值）",
+                "action_request": f"按目标波动率预算自动缩仓至 {round(vol_budget_r * 100, 1)}%，空余槽位留存短融/货基保护组合夏普",
+            })
+
+        if (q.get("crowd_pct") or 0) >= 68:
             challenges.append({
                 "challenger": "risk",
                 "target_agent": "market",
                 "severity": "medium",
-                "issue": f"当前成交拥挤度已达 {q.get('crowd_pct')}%（逼近 85% 过热红线）",
+                "issue": f"当前成交拥挤度已达 {q.get('crowd_pct')}%（逼近 v4.4 的 78% 过热硬红线）",
                 "action_request": "禁止盘中大幅追高，严格以尾盘 14:45 守住 MA20 为准",
             })
 
         risk_items = list(lt_node.get("pre_divergence_flags") or []) + list(verdict.get("cautions") or []) + list(verdict.get("severe_risks") or [])
         dedup_risks = list(dict.fromkeys(risk_items))
-        if (q.get("crowd_pct") or 0) >= 75:
-            dedup_risks.append(f"当前成交拥挤度已达 `{q.get('crowd_pct')}%`（逼近 85% 过热警戒区），追高易遇短线获利回吐")
+        if (q.get("crowd_pct") or 0) >= 68:
+            dedup_risks.append(f"当前成交拥挤度已达 `{q.get('crowd_pct')}%`（逼近 78% 防追顶警戒区），追高易遇短线获利回吐")
         risk_memo = (
             "独立交叉质询检出反证点：" + "；".join(dedup_risks)
             if dedup_risks
-            else "已对五位专员主张完成交叉复核：近 45 日前三大重仓龙头未检出立案、违规、大额预亏等负面公告暗雷；主要失效边界为大盘跌破广度阈值或连续 2 日收盘跌破 MA20。"
+            else "已对五位专员主张完成交叉复核：近 45 日前三大重仓龙头未检出立案、违规、扣非亏损等暗雷，日 ATR14% 处于温和健康区间；主要失效边界为连续 2 日收盘跌破 MA20。"
         )
 
         # ------------------------------------------------------------------
         # PHASE 5: Round 3 - Leader Reflection, Resolution & Advisor Card
         # ------------------------------------------------------------------
+        final_pos_pct = int(round(float(verdict.get("recommended_position_ratio") or 0.0) * 100))
+        sweep_pos_pct = max(0, 100 - final_pos_pct)
+        sweep_note = (
+            f"空余 `{sweep_pos_pct}%` 防守槽位请直接留存/转换至 **`{sweep_target}`** 吃无波动票息以抬升组合夏普。"
+            if sweep_pos_pct > 0
+            else "满槽运行期间若持仓满 20 日仍居全市场 Top5 强且守稳 MA20，可原仓免换续持省下双边 20bp 摩擦。"
+        )
         fc_txt = (
             f"场外投资者可关注同指数稳健联接 C：`{fc_code} {fc_name}`（规模 `{fc_scale}` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `{q.get('ma20')}` 上方再操作）。"
             if fc_code
             else "该品种暂未匹配到 ≥1 亿稳健场外联接 C，仅建议场内按 MA20 纪律观察。"
         )
         teacher_memo = (
-            f"执行顾问总结：`{code} {name}` 在第一关技术打分拿了 `{q.get('buy_score')}` 分（`{'单标的通过' if pure_passed else '未过门禁'}`），"
-            f"第二关多智能体团队穿透核查了占比最高的三家重仓龙头并经风控官交叉质询，最终裁定 **{verdict.get('verdict_label')}**。"
-            f"波段防守生命线为 **MA20（`{q.get('ma20')}` 元）**，连破两天无条件退出。{fc_txt}"
+            f"执行顾问总结：`{code} {name}` 在第一关 v4.4 技术打分拿了 `{q.get('buy_score')}` 分（`{'单标的通过' if pure_passed else '未过门禁'}`），"
+            f"第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`{round(vol_budget_r * 100, 1)}%`），最终裁定 **{verdict.get('verdict_label')}**（执行槽位 `{final_pos_pct}%`）。"
+            f"波段防守生命线为 **MA20（`{q.get('ma20')}` 元）**，连破两天且斜率向下无条件退出。{sweep_note}{fc_txt}"
         )
 
         llm_synthesis = _call_llm_if_configured(
@@ -352,10 +421,16 @@ class MultiAgentOrchestrator:
             resolution_note = "采纳风控反证官重大暗雷质询：执行一票否决（0% 放弃开仓）。"
         elif verdict.get("verdict_code") == "DIVERGENCE_HALF":
             resolution_action = "CRITIC_DOWNGRADE_ACCEPTED"
-            resolution_note = f"采纳风控反证官关于底层龙头背离/分歧的 {len(challenges) or 1} 项质询：将建议仓位从 100% 下调至 50% 半仓试错。"
+            resolution_note = (
+                f"采纳风控反证官关于底层龙头结构分歧/盈利质量的 {len(challenges) or 1} 项质询："
+                f"八智能体档位降至 50% × 波动率风险预算 {round(vol_budget_r * 100, 1)}% = 最终建议槽位 {final_pos_pct}%（余 {sweep_pos_pct}% 挂靠短融/货基）。"
+            )
         else:
             resolution_action = "CONSENSUS_APPROVED"
-            resolution_note = "技术面与重仓基本面达成多智能体共振，风控质询未见阻塞性暗雷，批准 100% 标准短线槽位。"
+            resolution_note = (
+                f"技术面与重仓基本面达成多智能体共振，结合 ATR 波动率风险预算（{round(vol_budget_r * 100, 1)}%），"
+                f"批准 {final_pos_pct}% 夏普最优短线槽位" + (f"（余 {sweep_pos_pct}% 留存短融/货基抑波）。" if sweep_pos_pct > 0 else "。")
+            )
 
         # Build backward-compatible 8-role memos list while attaching full agent_session
         role_memos = [
