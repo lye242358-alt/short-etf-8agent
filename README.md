@@ -75,6 +75,11 @@ python3 eval/run_eval.py        # 有 API Key 时跑 rule / single / debate（�
 | 全周期（**样本内**：参数在全样本上迭代过） | 2020-01 ~ 2026-11 | 1.00 | 1.52 | +102.23% | −22.90% | +8.23% |
 | Walk-forward 训练期（网格选参） | 2020-01 ~ 2023-12 | 0.78 | 1.13 | +33.98% | −16.23% | −12.00% |
 | **Walk-forward 测试期（样本外，一次性验证）** | 2024-01 ~ 2026-11 | **1.44** | 2.40 | +55.35% | −11.22% | +24.77% |
+| **向前样本外：冻结参数 × 申万行业指数**（含 2015 股灾、2018 熊市） | 2010-01 ~ 2019-12 | **0.43** | 0.60 | +34.72% | −18.13% | +15.88% |
+| （校准）同一套申万指数池跑 2020–2026 | 2020-01 ~ 2026-11 | 0.50 | 0.70 | +32.46% | −18.74% | −6.06% |
+
+> [!NOTE]
+> **2010–2019 冻结参数检验按事先标准（夏普 ≥ 0.5）未通过**，但：① 同一套 28 个一级行业指数在 2020–2026 也只有 0.50（ETF 版是 1.00），说明主要是指数池太粗、而不是策略在早期失效；② 2015 股灾年 +33.8%（年内回撤 −5.1%）、2018 熊市比大盘少亏 15 个百分点，防守能力得到验证；③ 弱点是牛市（2014、2017、2019）跑输 24–30 个百分点。定位应是**回撤控制型**行业轮动。详见 [research/REPORT_presample_2010_2019.md](./research/REPORT_presample_2010_2019.md)。
 
 **怎么读这些数字**：
 
@@ -95,6 +100,7 @@ python3 -m unittest discover -s tests -v            # 离线单元测试（含�
 python3 reproduce_backtest_7yr.py [--repair-bars]   # 全周期回测 + 前缀截断检验 + 数据缺口审计
 python3 walk_forward.py                             # 样本外检验 → data/walk_forward.json
 python3 research/committee_rule_backtest.py         # 委员会降仓规则回测（历史持仓 + 个股日线）
+python3 research/presample_sw_backtest.py           # 冻结参数 × 申万行业指数 2010–2019 向前样本外
 python3 short_etf_agent.py [--codes 159516] [--risk-engine rule|single|debate]
 python3 -m http.server 8080 --directory docs        # 本地预览工作台
 ```
