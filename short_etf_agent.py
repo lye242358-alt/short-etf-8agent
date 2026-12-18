@@ -2,7 +2,7 @@
 """Standalone Short-Term (20d) ETF Quant x 8-Agent Penetration Orchestrator & Web Data Builder.
 
 Architecture:
-1. Part 1: Deterministic v4.3 40-sector short-term technical quant funnel & L1/L2/L3 active stop checks.
+1. Part 1: Deterministic 40-sector short-term technical quant funnel, Sharpe volatility budget & L1/L2/L3 active stop checks.
 2. Bridge: Automatic Top-3 heavyweight constituent stock look-through & Feeder-C solid fund matching.
 3. Part 2: Stateful 5-Phase Multi-Agent Orchestrator (`agents/orchestrator.py`):
    - Phase 1 (Plan) -> Phase 2 (Tool Execution & SHA256 Evidence) -> Phase 3 (Specialist Claims)
@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 REPORTS_DIR = HERE / "reports"
 DOCS_DATA_DIR = HERE / "docs" / "data"
 SNAPSHOTS_DIR = DOCS_DATA_DIR / "snapshots"
-BACKTEST_SRC = HERE / "data" / "v43_backtest_7yr.json"
+BACKTEST_SRC = HERE / "data" / "backtest_7yr.json"
 
 
 def fetch_committee_pack_via_node(codes: list[str], max_etfs: int = 2, top_holdings: int = 3) -> dict:

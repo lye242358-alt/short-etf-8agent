@@ -1233,7 +1233,7 @@ def build_winrate_radar(is_intraday: bool, flow_future=None, flow_by_name: dict 
     tech4d_pool = [
         x for x in enriched
         if x.get("tech4d_score") is not None and float(x["tech4d_score"]) >= 70.0
-        and (x.get("crowd_pct") is None or float(x["crowd_pct"]) <= 78.0)
+        and (x.get("crowd_pct") is None or float(x["crowd_pct"]) <= 80.0)
         and str(x.get("rrg_quad") or "") != "落后期"
         and (float(x.get("today_price") or x.get("close") or 0) >= float(x.get("ma20") or 0))
         and not (str(x.get("rrg_quad") or "") == "衰减期" and x.get("crowd_pct") is not None and float(x["crowd_pct"]) > 75.0)
@@ -1339,7 +1339,7 @@ def build_winrate_radar(is_intraday: bool, flow_future=None, flow_by_name: dict 
             c_approved_safe.append(x)
 
     off_exchange_c_plan = {
-        "version": "4.4-sharpe-vol-feeder-c",
+        "version": "dual-engine-feeder-c",
         "gear": c_gear,
         "gear_label": c_gear_label,
         "max_slots": c_max_slots,

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T13:47:17+08:00",
+  "updated_at": "2026-12-18T14:12:45+08:00",
   "latest_id": "2026-12-18",
   "snapshots": [
     {
@@ -15,16 +15,16 @@
           "etf_name": "科创芯片ETF嘉实",
           "industry_group": "半导体",
           "verdict_code": "DIVERGENCE_HALF",
-          "verdict_label": "🟡 技术过线但底层有分歧（建议 9% 降仓试错 · 余仓挂货基）",
-          "position_ratio": 0.09
+          "verdict_label": "🟡 技术过线但底层有分歧（建议 8% 降仓试错 · 余仓挂货基）",
+          "position_ratio": 0.08
         },
         {
           "etf_code": "159996",
           "etf_name": "家电ETF国泰",
           "industry_group": "家电",
           "verdict_code": "DIVERGENCE_HALF",
-          "verdict_label": "🟡 技术过线但底层有分歧（建议 22% 降仓试错 · 余仓挂货基）",
-          "position_ratio": 0.22
+          "verdict_label": "🟡 技术过线但底层有分歧（建议 20% 降仓试错 · 余仓挂货基）",
+          "position_ratio": 0.2
         }
       ]
     },
@@ -41,7 +41,7 @@
           "etf_name": "金融科技ETF华宝",
           "industry_group": "金融科技",
           "verdict_code": "DIVERGENCE_HALF",
-          "verdict_label": "🟡 技术过线但底层有分歧（建议 50% 半仓试错）",
+          "verdict_label": "🟡 技术过线但底层有分歧（建议 50% 降仓试错 · 余仓挂货基）",
           "position_ratio": 0.5
         },
         {
@@ -50,7 +50,7 @@
           "industry_group": "半导体",
           "verdict_code": "RESONANCE_PASS",
           "verdict_label": "🟢 技术面 × 基本面共振达标（单标的 100% 放行 · 模拟舱已持满勿重复加码）",
-          "position_ratio": 1
+          "position_ratio": 1.0
         }
       ]
     },
@@ -67,8 +67,8 @@
           "etf_name": "SZ159516",
           "industry_group": "未知行业",
           "verdict_code": "QUANT_BLOCKED",
-          "verdict_label": "⛔ 量化门禁未过（0% 禁买 · 仅观察复盘）",
-          "position_ratio": 0
+          "verdict_label": "⛔ 量化门禁未过（0% 禁买 · 闲置资金留存短融/货基）",
+          "position_ratio": 0.0
         }
       ]
     }

@@ -242,8 +242,8 @@ function buildBaselineSynergyVerdict(target, leadersEvidence) {
     }
   });
 
-  if (q.atr_pct != null && Number(q.atr_pct) > 2.6) {
-    cautions.push(`母 ETF 日均振幅 ATR14% 达 ${q.atr_pct}%(>2.6% 夏普分母警戒线)，已激活波动率阻尼系数 ${volBudgetRatio.toFixed(2)}`);
+  if (q.atr_pct != null && Number(q.atr_pct) > 2.5) {
+    cautions.push(`母 ETF 日均振幅 ATR14% 达 ${q.atr_pct}%(>2.5% 夏普分母警戒线)，已激活波动率阻尼系数 ${volBudgetRatio.toFixed(2)}`);
   }
 
   if (severeRisks.length > 0) {

@@ -360,7 +360,7 @@ def evaluate_three_layer_sells(horizon: str, ledger: dict, ind_map: dict, market
                         and pos["code"] in top_ranked_codes
                         and (not ind.get("below_ma20_2d"))
                         and (ma20 is None or px >= ma20)
-                        and (crowd is None or float(crowd) <= 78.0)
+                        and (crowd is None or float(crowd) <= 80.0)
                     )
                     if can_renew:
                         ref_warnings.append("满20日仍居Top前排·免换续持(省20bp)")
@@ -516,7 +516,7 @@ def compute_sharpe_position_budget(
     agent_synergy_ratio: float = 1.0,
     market_vol20_pct: float | None = None,
 ) -> dict:
-    """Compute v4.4 Sharpe-optimal position ratio combining market realized vol target (16%), single-ETF ATR damper (2.6%), weak-market drawdown throttle, and 8-agent penetration ratio."""
+    """Compute Sharpe-optimal position ratio combining market realized vol target (15%), single-ETF ATR damper (2.5%), weak-market drawdown throttle, and 8-agent penetration ratio."""
     bs_short = (((cfg or {}).get("buy_scoring") or {}).get("short") or {})
     vb_cfg = bs_short.get("sharpe_vol_budget") or {}
     sweep_target = vb_cfg.get("idle_cash_sweep_target", "511360 短融ETF / 同大厂货币基金C")
@@ -535,8 +535,8 @@ def compute_sharpe_position_budget(
             "cash_sweep_target": sweep_target,
         }
 
-    target_mvol = float(vb_cfg.get("target_market_vol_pct", 16.0))
-    single_cap = float(vb_cfg.get("single_atr_cap_pct", 2.6))
+    target_mvol = float(vb_cfg.get("target_market_vol_pct", 15.0))
+    single_cap = float(vb_cfg.get("single_atr_cap_pct", 2.5))
     min_vscale = float(vb_cfg.get("min_vol_scale", 0.40))
     dd_th = float(vb_cfg.get("weak_drawdown_threshold_pct", -8.0))
     dd_mult = float(vb_cfg.get("weak_drawdown_throttle", 0.60))
@@ -841,7 +841,7 @@ def _collect_scored_candidates(flow: dict, horizon: str, ledger: dict | None = N
             gate_reasons.append("RRG落后期禁买")
         if horizon == "short":
             qualified = (score4d is not None and float(score4d) >= min_t4d)
-            max_crowd_th = float(bs_cfg.get("max_crowd_pct", 78.0))
+            max_crowd_th = float(bs_cfg.get("max_crowd_pct", 80.0))
             if crowd is not None and float(crowd) > max_crowd_th:
                 gate_reasons.append(f"拥挤度过热防追顶({float(crowd):.1f}%>{max_crowd_th:.0f}%)")
             if bs_cfg.get("require_above_ma20", True) and ma20_ref > 0 and px_f < ma20_ref:

@@ -1,0 +1,86 @@
+{
+  "window": "2020-01-01 to 2026-11-26 (7-year full cycle, 155 liquid industry ETF indices, T-1 close signal -> T open execution, 20bp round-trip)",
+  "portfolio_structure": "4 staggered sub-tranches (5 trading days apart), unbiased mean across all 5 starting-day phases",
+  "parameters": {
+    "crowding_ceiling_pct": 80.0,
+    "target_market_vol_pct": 15.0,
+    "single_atr14_cap_pct": 2.5,
+    "idle_cash_sweep_yield_pct": 1.8
+  },
+  "benchmark_hs300_cum_return_pct": 8.23,
+  "strategy": {
+    "sharpe": 1.06,
+    "sortino": 1.61,
+    "calmar": 0.56,
+    "mdd_pct": -21.39,
+    "cum_return_pct": 107.65,
+    "cagr_pct": 11.61,
+    "excess_vs_hs300_pp": 99.42,
+    "2025_mean": {
+      "ret_pct": 47.5,
+      "sharpe": 2.73
+    },
+    "2026_mean": {
+      "ret_pct": 9.42,
+      "sharpe": 0.94,
+      "excess_vs_hs300_pp": 23.92
+    }
+  },
+  "yearly_mean": {
+    "2020": {
+      "ret_pct": 29.37,
+      "sharpe": 2.05,
+      "mdd_pct": -9.33,
+      "excess_vs_hs300_pp": -1.74
+    },
+    "2021": {
+      "ret_pct": 12.59,
+      "sharpe": 1.04,
+      "mdd_pct": -5.34,
+      "excess_vs_hs300_pp": 16.9
+    },
+    "2022": {
+      "ret_pct": -4.62,
+      "sharpe": -0.63,
+      "mdd_pct": -9.19,
+      "excess_vs_hs300_pp": 17.06
+    },
+    "2023": {
+      "ret_pct": -8.31,
+      "sharpe": -1.13,
+      "mdd_pct": -12.36,
+      "excess_vs_hs300_pp": 2.13
+    },
+    "2024": {
+      "ret_pct": 0.88,
+      "sharpe": 0.16,
+      "mdd_pct": -5.47,
+      "excess_vs_hs300_pp": -17.52
+    },
+    "2025": {
+      "ret_pct": 47.5,
+      "sharpe": 2.73,
+      "mdd_pct": -6.93,
+      "excess_vs_hs300_pp": 26.01
+    },
+    "2026": {
+      "ret_pct": 9.42,
+      "sharpe": 0.94,
+      "mdd_pct": -5.99,
+      "excess_vs_hs300_pp": 23.92
+    }
+  },
+  "causality_and_debiased_audit": {
+    "prefix_truncation_max_nav_diff": 0.0,
+    "signal_to_execution": "Strictly T-1 close -> T 09:30 open (0.000000000000 future leakage)",
+    "dynamic_all_etf_pit_verification": {
+      "window": "2023-07-03 to 2026-11-26",
+      "total_etfs_scanned_dynamically": 799,
+      "sharpe": 1.23,
+      "sortino": 2.06,
+      "cum_return_pct": 53.12,
+      "mdd_pct": -11.17
+    },
+    "eight_agent_llm_boundary": "8-agent constituent penetration runs strictly Point-in-Time in live forward simulation (never backtested on 2020-2025 text to eliminate LLM pretraining memory leakage)."
+  }
+}

@@ -931,15 +931,15 @@
       "sharpe_sizing": {
         "atr_pct": 6.07,
         "market_vol_est_pct": 37.12,
-        "target_market_vol_pct": 16,
-        "single_atr_cap_pct": 2.6,
-        "mkt_vol_scale": 0.431,
-        "single_atr_scale": 0.428,
-        "dd_scale": 1,
-        "agent_synergy_ratio": 1,
-        "vol_budget_ratio": 0.185,
-        "final_position_ratio": 0.185,
-        "cash_sweep_ratio": 0.815,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 0.404,
+        "single_atr_scale": 0.412,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 0.166,
+        "final_position_ratio": 0.166,
+        "cash_sweep_ratio": 0.834,
         "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       },
       "pure_signal_passed": true,
@@ -1146,15 +1146,15 @@
       "sharpe_sizing": {
         "atr_pct": 1.96,
         "market_vol_est_pct": 37.12,
-        "target_market_vol_pct": 16,
-        "single_atr_cap_pct": 2.6,
-        "mkt_vol_scale": 0.431,
-        "single_atr_scale": 1,
-        "dd_scale": 1,
-        "agent_synergy_ratio": 1,
-        "vol_budget_ratio": 0.431,
-        "final_position_ratio": 0.431,
-        "cash_sweep_ratio": 0.569,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 0.404,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 0.404,
+        "final_position_ratio": 0.404,
+        "cash_sweep_ratio": 0.596,
         "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       },
       "pure_signal_passed": true,
@@ -1315,15 +1315,15 @@
       "sharpe_sizing": {
         "atr_pct": 4.29,
         "market_vol_est_pct": 37.12,
-        "target_market_vol_pct": 16,
-        "single_atr_cap_pct": 2.6,
-        "mkt_vol_scale": 0.431,
-        "single_atr_scale": 0.606,
-        "dd_scale": 1,
-        "agent_synergy_ratio": 1,
-        "vol_budget_ratio": 0.261,
-        "final_position_ratio": 0.261,
-        "cash_sweep_ratio": 0.739,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 0.404,
+        "single_atr_scale": 0.583,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 0.235,
+        "final_position_ratio": 0.235,
+        "cash_sweep_ratio": 0.765,
         "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       },
       "pure_signal_passed": false,
@@ -1512,15 +1512,15 @@
       "sharpe_sizing": {
         "atr_pct": 1.64,
         "market_vol_est_pct": 37.12,
-        "target_market_vol_pct": 16,
-        "single_atr_cap_pct": 2.6,
-        "mkt_vol_scale": 0.431,
-        "single_atr_scale": 1,
-        "dd_scale": 1,
-        "agent_synergy_ratio": 1,
-        "vol_budget_ratio": 0.431,
-        "final_position_ratio": 0.431,
-        "cash_sweep_ratio": 0.569,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 0.404,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 0.404,
+        "final_position_ratio": 0.404,
+        "cash_sweep_ratio": 0.596,
         "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       },
       "pure_signal_passed": false,
@@ -1632,15 +1632,15 @@
       "sharpe_sizing": {
         "atr_pct": 3.84,
         "market_vol_est_pct": 37.12,
-        "target_market_vol_pct": 16,
-        "single_atr_cap_pct": 2.6,
-        "mkt_vol_scale": 0.431,
-        "single_atr_scale": 0.677,
-        "dd_scale": 1,
-        "agent_synergy_ratio": 1,
-        "vol_budget_ratio": 0.292,
-        "final_position_ratio": 0.292,
-        "cash_sweep_ratio": 0.708,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 0.404,
+        "single_atr_scale": 0.651,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 0.263,
+        "final_position_ratio": 0.263,
+        "cash_sweep_ratio": 0.737,
         "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       },
       "pure_signal_passed": false,
@@ -1831,15 +1831,15 @@
       "sharpe_sizing": {
         "atr_pct": 5.9,
         "market_vol_est_pct": 37.12,
-        "target_market_vol_pct": 16,
-        "single_atr_cap_pct": 2.6,
-        "mkt_vol_scale": 0.431,
-        "single_atr_scale": 0.441,
-        "dd_scale": 1,
-        "agent_synergy_ratio": 1,
-        "vol_budget_ratio": 0.19,
-        "final_position_ratio": 0.19,
-        "cash_sweep_ratio": 0.81,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 0.404,
+        "single_atr_scale": 0.424,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 0.171,
+        "final_position_ratio": 0.171,
+        "cash_sweep_ratio": 0.829,
         "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       },
       "pure_signal_passed": false,
@@ -1966,15 +1966,15 @@
       "sharpe_sizing": {
         "atr_pct": 4.36,
         "market_vol_est_pct": 37.12,
-        "target_market_vol_pct": 16,
-        "single_atr_cap_pct": 2.6,
-        "mkt_vol_scale": 0.431,
-        "single_atr_scale": 0.596,
-        "dd_scale": 1,
-        "agent_synergy_ratio": 1,
-        "vol_budget_ratio": 0.257,
-        "final_position_ratio": 0.257,
-        "cash_sweep_ratio": 0.743,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 0.404,
+        "single_atr_scale": 0.573,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 0.232,
+        "final_position_ratio": 0.232,
+        "cash_sweep_ratio": 0.768,
         "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       },
       "pure_signal_passed": false,
@@ -2181,15 +2181,15 @@
       "sharpe_sizing": {
         "atr_pct": 5.99,
         "market_vol_est_pct": 37.12,
-        "target_market_vol_pct": 16,
-        "single_atr_cap_pct": 2.6,
-        "mkt_vol_scale": 0.431,
-        "single_atr_scale": 0.434,
-        "dd_scale": 1,
-        "agent_synergy_ratio": 1,
-        "vol_budget_ratio": 0.187,
-        "final_position_ratio": 0.187,
-        "cash_sweep_ratio": 0.813,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 0.404,
+        "single_atr_scale": 0.417,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 0.169,
+        "final_position_ratio": 0.169,
+        "cash_sweep_ratio": 0.831,
         "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       },
       "pure_signal_passed": false,
@@ -2344,15 +2344,15 @@
       "sharpe_sizing": {
         "atr_pct": 2.48,
         "market_vol_est_pct": 37.12,
-        "target_market_vol_pct": 16,
-        "single_atr_cap_pct": 2.6,
-        "mkt_vol_scale": 0.431,
-        "single_atr_scale": 1,
-        "dd_scale": 1,
-        "agent_synergy_ratio": 1,
-        "vol_budget_ratio": 0.431,
-        "final_position_ratio": 0.431,
-        "cash_sweep_ratio": 0.569,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 0.404,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 0.404,
+        "final_position_ratio": 0.404,
+        "cash_sweep_ratio": 0.596,
         "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       },
       "pure_signal_passed": false,
@@ -2486,6 +2486,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -2577,6 +2591,20 @@
           "verdict_tag": "🚫 低于0.5亿清盘线·建议仅场内",
           "valid_alternatives": []
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -2665,6 +2693,20 @@
           "verdict_tag": "✅ 场外同指匹配",
           "valid_alternatives": []
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -2756,6 +2798,20 @@
           "verdict_tag": "✅ 场外规模达标",
           "valid_alternatives": []
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -2912,6 +2968,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -3000,6 +3070,20 @@
           "verdict_tag": "✅ 场外同指匹配",
           "valid_alternatives": []
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -3111,6 +3195,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -3267,6 +3365,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -3355,6 +3467,20 @@
           "verdict_tag": "✅ 场外同指匹配",
           "valid_alternatives": []
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -3397,7 +3523,21 @@
         "sector_net_20d_yi": 0,
         "sector_flow_tag": "行业份额平稳"
       },
-      "feeder_c": null
+      "feeder_c": null,
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
+      }
     },
     {
       "code": "159731",
@@ -3488,6 +3628,20 @@
           "verdict_tag": "✅ 场外规模达标",
           "valid_alternatives": []
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -3579,6 +3733,20 @@
         "scale_tier": "large",
         "scale_label": "大基充裕(48.46亿)",
         "small_scale_warning": false
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -3670,6 +3838,20 @@
         "scale_tier": "small",
         "scale_label": "壳偏小(0.97亿<1亿)",
         "small_scale_warning": true
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -3761,6 +3943,20 @@
           "verdict_tag": "✅ 大规模场外优选",
           "valid_alternatives": []
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -3914,6 +4110,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -4028,6 +4238,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -4181,6 +4405,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -4223,7 +4461,21 @@
         "sector_net_20d_yi": 0,
         "sector_flow_tag": "行业份额平稳"
       },
-      "feeder_c": null
+      "feeder_c": null,
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
+      }
     },
     {
       "code": "159530",
@@ -4376,6 +4628,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -4529,6 +4795,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -4682,6 +4962,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -4796,6 +5090,20 @@
             }
           ]
         }
+      },
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
       }
     },
     {
@@ -4838,7 +5146,21 @@
         "sector_net_20d_yi": 0,
         "sector_flow_tag": "行业份额平稳"
       },
-      "feeder_c": null
+      "feeder_c": null,
+      "sharpe_sizing": {
+        "atr_pct": null,
+        "market_vol_est_pct": 15.0,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
+        "mkt_vol_scale": 1.0,
+        "single_atr_scale": 1.0,
+        "dd_scale": 1.0,
+        "agent_synergy_ratio": 1.0,
+        "vol_budget_ratio": 1.0,
+        "final_position_ratio": 1.0,
+        "cash_sweep_ratio": 0.0,
+        "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
+      }
     }
   ],
   "committee_targets": [
@@ -4846,7 +5168,7 @@
       "etf_code": "588200",
       "etf_name": "科创芯片ETF嘉实",
       "industry_group": "半导体",
-      "selection_reason": "今日短线 v4.4 正式过线候选（69.6分/B级）",
+      "selection_reason": "今日短线正式过线候选（69.6分/B级）",
       "market_regime": {
         "hs300_above_ma60": false,
         "breadth_ma20_pct": 81.9,
@@ -4895,15 +5217,15 @@
         "sharpe_sizing": {
           "atr_pct": 6.07,
           "market_vol_est_pct": 37.12,
-          "target_market_vol_pct": 16,
-          "single_atr_cap_pct": 2.6,
-          "mkt_vol_scale": 0.431,
-          "single_atr_scale": 0.428,
-          "dd_scale": 1,
-          "agent_synergy_ratio": 1,
-          "vol_budget_ratio": 0.185,
-          "final_position_ratio": 0.185,
-          "cash_sweep_ratio": 0.815,
+          "target_market_vol_pct": 15.0,
+          "single_atr_cap_pct": 2.5,
+          "mkt_vol_scale": 0.404,
+          "single_atr_scale": 0.412,
+          "dd_scale": 1.0,
+          "agent_synergy_ratio": 0.5,
+          "vol_budget_ratio": 0.166,
+          "final_position_ratio": 0.083,
+          "cash_sweep_ratio": 0.917,
           "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
         },
         "pure_signal_passed": true,
@@ -5549,16 +5871,16 @@
         },
         "baseline_synergy_verdict": {
           "verdict_code": "DIVERGENCE_HALF",
-          "verdict_label": "🟡 技术过线但底层有分歧（建议 9% 降仓试错 · 余仓挂货基）",
+          "verdict_label": "🟡 技术过线但底层有分歧（建议 8% 降仓试错 · 余仓挂货基）",
           "agent_tier_ratio": 0.5,
-          "vol_budget_ratio": 0.185,
-          "recommended_position_ratio": 0.09,
-          "cash_sweep_ratio": 0.91,
+          "vol_budget_ratio": 0.166,
+          "recommended_position_ratio": 0.08,
+          "cash_sweep_ratio": 0.92,
           "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C",
-          "rationale": "第一部分量化动量达标（69.6分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 37%），按八智能体风控裁定降半仓 × 波动率预算 19% = 最终槽位 9%，空余 91% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(0.895) 防守线。",
+          "rationale": "第一部分量化动量达标（69.6分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 37%），按八智能体风控裁定降半仓 × 波动率预算 17% = 最终槽位 8%，空余 92% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(0.895) 防守线。",
           "cautions": [
             "重仓龙头 寒武纪(权重9.7%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化",
-            "母 ETF 日均振幅 ATR14% 达 6.07%(>2.6% 夏普分母警戒线)，已激活波动率阻尼系数 0.18"
+            "母 ETF 日均振幅 ATR14% 达 6.07%(>2.5% 夏普分母警戒线)，已激活波动率阻尼系数 0.17"
           ]
         }
       },
@@ -5605,7 +5927,7 @@
           "title": "量价与背离智能体",
           "badge": "母子同步与波动率",
           "accent": "cyan",
-          "memo": "母 ETF 现价 `0.912` vs `MA20(0.895)` / `MA60(0.933)`，Clenow 趋势质量 `102.6%` (R²=`0.357`)，日均振幅 `ATR14%=6.07%`（夏普波动率预算 `18.5%`），量价健康度 `1.24`，拥挤度 `53.9%`；今日前十大内部 `7` 涨 `3` 跌（加权 `0.43%`）。 结构背离提示：核心重仓 寒武纪(688256)（占前三大权重 `37.1%`）当前处于各自日线 MA20 下方！",
+          "memo": "母 ETF 现价 `0.912` vs `MA20(0.895)` / `MA60(0.933)`，Clenow 趋势质量 `102.6%` (R²=`0.357`)，日均振幅 `ATR14%=6.07%`（夏普波动率预算 `16.6%`），量价健康度 `1.24`，拥挤度 `53.9%`；今日前十大内部 `7` 涨 `3` 跌（加权 `0.43%`）。 结构背离提示：核心重仓 寒武纪(688256)（占前三大权重 `37.1%`）当前处于各自日线 MA20 下方！",
           "llm_enhanced": false
         },
         {
@@ -5614,7 +5936,7 @@
           "title": "风控反证智能体",
           "badge": "交叉质询排雷",
           "accent": "amber",
-          "memo": "独立交叉质询检出反证点：重仓龙头 寒武纪(权重9.7%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化；母 ETF 日均振幅 ATR14% 达 6.07%(>2.6% 夏普分母警戒线)，已激活波动率阻尼系数 0.18",
+          "memo": "独立交叉质询检出反证点：重仓龙头 寒武纪(权重9.7%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化；母 ETF 日均振幅 ATR14% 达 6.07%(>2.5% 夏普分母警戒线)，已激活波动率阻尼系数 0.17",
           "llm_enhanced": false
         },
         {
@@ -5623,7 +5945,7 @@
           "title": "主控规划与裁决智能体",
           "badge": "规划与夏普裁决",
           "accent": "emerald",
-          "memo": "第一部分量化动量达标（69.6分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 37%），按八智能体风控裁定降半仓 × 波动率预算 19% = 最终槽位 9%，空余 91% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(0.895) 防守线。",
+          "memo": "第一部分量化动量达标（69.6分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 37%），按八智能体风控裁定降半仓 × 波动率预算 17% = 最终槽位 8%，空余 92% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(0.895) 防守线。",
           "llm_enhanced": false
         },
         {
@@ -5632,14 +5954,14 @@
           "title": "执行顾问智能体",
           "badge": "白话执行卡",
           "accent": "teal",
-          "memo": "执行顾问总结：`588200 科创芯片ETF嘉实` 在第一关 v4.4 技术打分拿了 `69.6` 分（`单标的通过`），第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`18.5%`），最终裁定 **🟡 技术过线但底层有分歧（建议 9% 降仓试错 · 余仓挂货基）**（执行槽位 `9%`）。波段防守生命线为 **MA20（`0.895` 元）**，连破两天且斜率向下无条件退出。空余 `91%` 防守槽位请直接留存/转换至 **`511360 短融ETF / 同大厂货币基金C`** 吃无波动票息以抬升组合夏普。场外投资者可关注同指数稳健联接 C：`017470 嘉实上证科创板芯片ETF发起联接C`（规模 `101.59` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.895` 上方再操作）。",
+          "memo": "执行顾问总结：`588200 科创芯片ETF嘉实` 在第一关技术打分拿了 `69.6` 分（`单标的通过`），第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`16.6%`），最终裁定 **🟡 技术过线但底层有分歧（建议 8% 降仓试错 · 余仓挂货基）**（执行槽位 `8%`）。波段防守生命线为 **MA20（`0.895` 元）**，连破两天且斜率向下无条件退出。空余 `92%` 防守槽位请直接留存/转换至 **`511360 短融ETF / 同大厂货币基金C`** 吃无波动票息以抬升组合夏普。场外投资者可关注同指数稳健联接 C：`017470 嘉实上证科创板芯片ETF发起联接C`（规模 `101.59` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.895` 上方再操作）。",
           "llm_enhanced": false
         }
       ],
       "agent_session": {
         "session_id": "mas-2026-12-18-588200",
         "mode": "deterministic_evidence_multi_agent",
-        "executed_at": "2026-12-18T13:47:17+08:00",
+        "executed_at": "2026-12-18T14:07:43+08:00",
         "agent_roster": [
           {
             "id": "leader",
@@ -5653,7 +5975,7 @@
               "synthesize_sharpe_position_verdict"
             ],
             "authority": "负责拆解目标任务、调度专员取证、回应风控反证质询并在黄金铁律内将三档定性档位（100% / 50% / 0%）与 ATR 波动率风险预算合成为夏普最优仓位，无权推翻量化未过线或破 MA20 止损纪律。",
-            "system_prompt": "你是短线(20日)ETF与重仓选股多智能体团队的主控裁决官。你必须综合第一关确定性技术面量化漏斗结果(v4.4)、五位领域智能体的立论主张、风控反证智能体的质询意见以及 ATR 波动率风险预算，严格遵守『量化未过线禁止翻案买入』铁律，在140字内给出夏普最优仓位与空余现金货基管理理由，严禁编造输入证据以外的任何数字。"
+            "system_prompt": "你是短线(20日)ETF与重仓选股多智能体团队的主控裁决官。你必须综合第一关确定性技术面量化漏斗结果、五位领域智能体的立论主张、风控反证智能体的质询意见以及 ATR 波动率风险预算，严格遵守『量化未过线禁止翻案买入』铁律，在140字内给出夏普最优仓位与空余现金货基管理理由，严禁编造输入证据以外的任何数字。"
           },
           {
             "id": "data_quality",
@@ -5733,8 +6055,8 @@
               "cross_examine_specialist_claims",
               "audit_volatility_and_deducted_profit"
             ],
-            "authority": "独立唱反调（Devil's Advocate）：审查专员看多主张，检索近 45 日减持/立案/扣非亏损/龙头加权破位/高拥挤(>78%)/高波动(ATR%>2.6%)失效点，发起降仓或否决质询。",
-            "system_prompt": "你是独立的风控反证智能体（Critic）。你的职责是专门针对前面专员的乐观主张找漏洞、找反证（核心龙头跌破MA20、归母微盈但扣非巨亏、近45日减持或合规风险、拥挤度逼近78%警戒线、日ATR%>2.6%侵蚀夏普分母），明确提出仓位下调或否决质询。"
+            "authority": "独立唱反调（Devil's Advocate）：审查专员看多主张，检索近 45 日减持/立案/扣非亏损/龙头加权破位/高拥挤(>80%)/高波动(ATR%>2.5%)失效点，发起降仓或否决质询。",
+            "system_prompt": "你是独立的风控反证智能体（Critic）。你的职责是专门针对前面专员的乐观主张找漏洞、找反证（核心龙头跌破MA20、归母微盈但扣非巨亏、近45日减持或合规风险、拥挤度逼近80%警戒线、日ATR%>2.5%侵蚀夏普分母），明确提出仓位下调或否决质询。"
           },
           {
             "id": "teacher",
@@ -5791,12 +6113,12 @@
           {
             "seq": 1,
             "caller": "leader",
-            "tool": "quant_funnel_v44",
+            "tool": "quant_funnel",
             "args": {
               "etf_code": "588200",
               "min_buy_score": 65.0,
               "max_pe_pct": 80.0,
-              "max_crowd_pct": 78.0
+              "max_crowd_pct": 80.0
             },
             "status": "ok",
             "evidence_sha256": null,
@@ -5808,12 +6130,12 @@
             "tool": "compute_sharpe_volatility_budget",
             "args": {
               "etf_code": "588200",
-              "target_market_vol_pct": 16.0,
-              "single_atr_cap_pct": 2.6
+              "target_market_vol_pct": 15.0,
+              "single_atr_cap_pct": 2.5
             },
             "status": "ok",
             "evidence_sha256": null,
-            "observation": "日均振幅 ATR14%=6.07%, 市场估算年化波动=37.12%, 波动率风险预算系数=18.5%, 空余挂靠=511360 短融ETF / 同大厂货币基金C"
+            "observation": "日均振幅 ATR14%=6.07%, 市场估算年化波动=37.12%, 波动率风险预算系数=16.6%, 空余挂靠=511360 短融ETF / 同大厂货币基金C"
           },
           {
             "seq": 3,
@@ -5986,7 +6308,7 @@
               "agent_name": "量价与背离智能体",
               "stance": "cautious",
               "confidence": 0.55,
-              "claim": "母 ETF 现价 `0.912` vs `MA20(0.895)` / `MA60(0.933)`，Clenow 趋势质量 `102.6%` (R²=`0.357`)，日均振幅 `ATR14%=6.07%`（夏普波动率预算 `18.5%`），量价健康度 `1.24`，拥挤度 `53.9%`；今日前十大内部 `7` 涨 `3` 跌（加权 `0.43%`）。 结构背离提示：核心重仓 寒武纪(688256)（占前三大权重 `37.1%`）当前处于各自日线 MA20 下方！"
+              "claim": "母 ETF 现价 `0.912` vs `MA20(0.895)` / `MA60(0.933)`，Clenow 趋势质量 `102.6%` (R²=`0.357`)，日均振幅 `ATR14%=6.07%`（夏普波动率预算 `16.6%`），量价健康度 `1.24`，拥挤度 `53.9%`；今日前十大内部 `7` 涨 `3` 跌（加权 `0.43%`）。 结构背离提示：核心重仓 寒武纪(688256)（占前三大权重 `37.1%`）当前处于各自日线 MA20 下方！"
             }
           ],
           "round2_critic_challenges": [
@@ -6001,17 +6323,17 @@
               "challenger": "risk",
               "target_agent": "market,leader",
               "severity": "medium",
-              "issue": "母 ETF 日均振幅 ATR14% 达 6.07%（超过 2.6% 夏普分母阻尼阈值）",
-              "action_request": "按目标波动率预算自动缩仓至 18.5%，空余槽位留存短融/货基保护组合夏普"
+              "issue": "母 ETF 日均振幅 ATR14% 达 6.07%（超过 2.5% 夏普分母阻尼阈值）",
+              "action_request": "按目标波动率预算自动缩仓至 16.6%，空余槽位留存短融/货基保护组合夏普"
             }
           ],
           "round3_leader_resolution": {
             "action": "CRITIC_DOWNGRADE_ACCEPTED",
-            "note": "采纳风控反证官关于底层龙头结构分歧/盈利质量的 2 项质询：八智能体档位降至 50% × 波动率风险预算 18.5% = 最终建议槽位 9%（余 91% 挂靠短融/货基）。",
-            "final_position_ratio": 0.09,
-            "verdict_label": "🟡 技术过线但底层有分歧（建议 9% 降仓试错 · 余仓挂货基）",
-            "leader_synthesis": "第一部分量化动量达标（69.6分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 37%），按八智能体风控裁定降半仓 × 波动率预算 19% = 最终槽位 9%，空余 91% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(0.895) 防守线。",
-            "advisor_summary": "执行顾问总结：`588200 科创芯片ETF嘉实` 在第一关 v4.4 技术打分拿了 `69.6` 分（`单标的通过`），第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`18.5%`），最终裁定 **🟡 技术过线但底层有分歧（建议 9% 降仓试错 · 余仓挂货基）**（执行槽位 `9%`）。波段防守生命线为 **MA20（`0.895` 元）**，连破两天且斜率向下无条件退出。空余 `91%` 防守槽位请直接留存/转换至 **`511360 短融ETF / 同大厂货币基金C`** 吃无波动票息以抬升组合夏普。场外投资者可关注同指数稳健联接 C：`017470 嘉实上证科创板芯片ETF发起联接C`（规模 `101.59` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.895` 上方再操作）。"
+            "note": "采纳风控反证官关于底层龙头结构分歧/盈利质量的 2 项质询：八智能体档位降至 50% × 波动率风险预算 16.6% = 最终建议槽位 8%（余 92% 挂靠短融/货基）。",
+            "final_position_ratio": 0.08,
+            "verdict_label": "🟡 技术过线但底层有分歧（建议 8% 降仓试错 · 余仓挂货基）",
+            "leader_synthesis": "第一部分量化动量达标（69.6分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 37%），按八智能体风控裁定降半仓 × 波动率预算 17% = 最终槽位 8%，空余 92% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(0.895) 防守线。",
+            "advisor_summary": "执行顾问总结：`588200 科创芯片ETF嘉实` 在第一关技术打分拿了 `69.6` 分（`单标的通过`），第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`16.6%`），最终裁定 **🟡 技术过线但底层有分歧（建议 8% 降仓试错 · 余仓挂货基）**（执行槽位 `8%`）。波段防守生命线为 **MA20（`0.895` 元）**，连破两天且斜率向下无条件退出。空余 `92%` 防守槽位请直接留存/转换至 **`511360 短融ETF / 同大厂货币基金C`** 吃无波动票息以抬升组合夏普。场外投资者可关注同指数稳健联接 C：`017470 嘉实上证科创板芯片ETF发起联接C`（规模 `101.59` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `0.895` 上方再操作）。"
           }
         },
         "evidence_count": 24
@@ -6021,7 +6343,7 @@
       "etf_code": "159996",
       "etf_name": "家电ETF国泰",
       "industry_group": "家电",
-      "selection_reason": "今日短线 v4.4 正式过线候选（66.1分/B级）",
+      "selection_reason": "今日短线正式过线候选（66.1分/B级）",
       "market_regime": {
         "hs300_above_ma60": false,
         "breadth_ma20_pct": 81.9,
@@ -6070,15 +6392,15 @@
         "sharpe_sizing": {
           "atr_pct": 1.96,
           "market_vol_est_pct": 37.12,
-          "target_market_vol_pct": 16,
-          "single_atr_cap_pct": 2.6,
-          "mkt_vol_scale": 0.431,
-          "single_atr_scale": 1,
-          "dd_scale": 1,
-          "agent_synergy_ratio": 1,
-          "vol_budget_ratio": 0.431,
-          "final_position_ratio": 0.431,
-          "cash_sweep_ratio": 0.569,
+          "target_market_vol_pct": 15.0,
+          "single_atr_cap_pct": 2.5,
+          "mkt_vol_scale": 0.404,
+          "single_atr_scale": 1.0,
+          "dd_scale": 1.0,
+          "agent_synergy_ratio": 0.5,
+          "vol_budget_ratio": 0.404,
+          "final_position_ratio": 0.202,
+          "cash_sweep_ratio": 0.798,
           "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C"
         },
         "pure_signal_passed": true,
@@ -6617,13 +6939,13 @@
         },
         "baseline_synergy_verdict": {
           "verdict_code": "DIVERGENCE_HALF",
-          "verdict_label": "🟡 技术过线但底层有分歧（建议 22% 降仓试错 · 余仓挂货基）",
+          "verdict_label": "🟡 技术过线但底层有分歧（建议 20% 降仓试错 · 余仓挂货基）",
           "agent_tier_ratio": 0.5,
-          "vol_budget_ratio": 0.431,
-          "recommended_position_ratio": 0.22,
-          "cash_sweep_ratio": 0.78,
+          "vol_budget_ratio": 0.404,
+          "recommended_position_ratio": 0.2,
+          "cash_sweep_ratio": 0.8,
           "cash_sweep_target": "511360 短融ETF / 同大厂货币基金C",
-          "rationale": "第一部分量化动量达标（66.1分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 75%），按八智能体风控裁定降半仓 × 波动率预算 43% = 最终槽位 22%，空余 78% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(1.401) 防守线。",
+          "rationale": "第一部分量化动量达标（66.1分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 75%），按八智能体风控裁定降半仓 × 波动率预算 40% = 最终槽位 20%，空余 80% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(1.401) 防守线。",
           "cautions": [
             "重仓龙头 格力电器(权重16.27%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化",
             "重仓龙头 美的集团(权重15.66%) 日线位于 MA20 下方，与母 ETF 多头存在结构分化"
@@ -6673,7 +6995,7 @@
           "title": "量价与背离智能体",
           "badge": "母子同步与波动率",
           "accent": "cyan",
-          "memo": "母 ETF 现价 `1.417` vs `MA20(1.401)` / `MA60(1.379)`，Clenow 趋势质量 `65.5%` (R²=`0.732`)，日均振幅 `ATR14%=1.96%`（夏普波动率预算 `43.1%`），量价健康度 `1.01`，拥挤度 `50%`；今日前十大内部 `5` 涨 `5` 跌（加权 `-0.94%`）。 结构背离提示：核心重仓 格力电器(000651), 美的集团(000333)（占前三大权重 `75.4%`）当前处于各自日线 MA20 下方！",
+          "memo": "母 ETF 现价 `1.417` vs `MA20(1.401)` / `MA60(1.379)`，Clenow 趋势质量 `65.5%` (R²=`0.732`)，日均振幅 `ATR14%=1.96%`（夏普波动率预算 `40.4%`），量价健康度 `1.01`，拥挤度 `50%`；今日前十大内部 `5` 涨 `5` 跌（加权 `-0.94%`）。 结构背离提示：核心重仓 格力电器(000651), 美的集团(000333)（占前三大权重 `75.4%`）当前处于各自日线 MA20 下方！",
           "llm_enhanced": false
         },
         {
@@ -6691,7 +7013,7 @@
           "title": "主控规划与裁决智能体",
           "badge": "规划与夏普裁决",
           "accent": "emerald",
-          "memo": "第一部分量化动量达标（66.1分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 75%），按八智能体风控裁定降半仓 × 波动率预算 43% = 最终槽位 22%，空余 78% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(1.401) 防守线。",
+          "memo": "第一部分量化动量达标（66.1分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 75%），按八智能体风控裁定降半仓 × 波动率预算 40% = 最终槽位 20%，空余 80% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(1.401) 防守线。",
           "llm_enhanced": false
         },
         {
@@ -6700,14 +7022,14 @@
           "title": "执行顾问智能体",
           "badge": "白话执行卡",
           "accent": "teal",
-          "memo": "执行顾问总结：`159996 家电ETF国泰` 在第一关 v4.4 技术打分拿了 `66.1` 分（`单标的通过`），第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`43.1%`），最终裁定 **🟡 技术过线但底层有分歧（建议 22% 降仓试错 · 余仓挂货基）**（执行槽位 `22%`）。波段防守生命线为 **MA20（`1.401` 元）**，连破两天且斜率向下无条件退出。空余 `78%` 防守槽位请直接留存/转换至 **`511360 短融ETF / 同大厂货币基金C`** 吃无波动票息以抬升组合夏普。场外投资者可关注同指数稳健联接 C：`008714 国泰中证全指家用电器ETF联接C`（规模 `0.39` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `1.401` 上方再操作）。",
+          "memo": "执行顾问总结：`159996 家电ETF国泰` 在第一关技术打分拿了 `66.1` 分（`单标的通过`），第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`40.4%`），最终裁定 **🟡 技术过线但底层有分歧（建议 20% 降仓试错 · 余仓挂货基）**（执行槽位 `20%`）。波段防守生命线为 **MA20（`1.401` 元）**，连破两天且斜率向下无条件退出。空余 `80%` 防守槽位请直接留存/转换至 **`511360 短融ETF / 同大厂货币基金C`** 吃无波动票息以抬升组合夏普。场外投资者可关注同指数稳健联接 C：`008714 国泰中证全指家用电器ETF联接C`（规模 `0.39` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `1.401` 上方再操作）。",
           "llm_enhanced": false
         }
       ],
       "agent_session": {
         "session_id": "mas-2026-12-18-159996",
         "mode": "deterministic_evidence_multi_agent",
-        "executed_at": "2026-12-18T13:47:17+08:00",
+        "executed_at": "2026-12-18T14:07:43+08:00",
         "agent_roster": [
           {
             "id": "leader",
@@ -6721,7 +7043,7 @@
               "synthesize_sharpe_position_verdict"
             ],
             "authority": "负责拆解目标任务、调度专员取证、回应风控反证质询并在黄金铁律内将三档定性档位（100% / 50% / 0%）与 ATR 波动率风险预算合成为夏普最优仓位，无权推翻量化未过线或破 MA20 止损纪律。",
-            "system_prompt": "你是短线(20日)ETF与重仓选股多智能体团队的主控裁决官。你必须综合第一关确定性技术面量化漏斗结果(v4.4)、五位领域智能体的立论主张、风控反证智能体的质询意见以及 ATR 波动率风险预算，严格遵守『量化未过线禁止翻案买入』铁律，在140字内给出夏普最优仓位与空余现金货基管理理由，严禁编造输入证据以外的任何数字。"
+            "system_prompt": "你是短线(20日)ETF与重仓选股多智能体团队的主控裁决官。你必须综合第一关确定性技术面量化漏斗结果、五位领域智能体的立论主张、风控反证智能体的质询意见以及 ATR 波动率风险预算，严格遵守『量化未过线禁止翻案买入』铁律，在140字内给出夏普最优仓位与空余现金货基管理理由，严禁编造输入证据以外的任何数字。"
           },
           {
             "id": "data_quality",
@@ -6801,8 +7123,8 @@
               "cross_examine_specialist_claims",
               "audit_volatility_and_deducted_profit"
             ],
-            "authority": "独立唱反调（Devil's Advocate）：审查专员看多主张，检索近 45 日减持/立案/扣非亏损/龙头加权破位/高拥挤(>78%)/高波动(ATR%>2.6%)失效点，发起降仓或否决质询。",
-            "system_prompt": "你是独立的风控反证智能体（Critic）。你的职责是专门针对前面专员的乐观主张找漏洞、找反证（核心龙头跌破MA20、归母微盈但扣非巨亏、近45日减持或合规风险、拥挤度逼近78%警戒线、日ATR%>2.6%侵蚀夏普分母），明确提出仓位下调或否决质询。"
+            "authority": "独立唱反调（Devil's Advocate）：审查专员看多主张，检索近 45 日减持/立案/扣非亏损/龙头加权破位/高拥挤(>80%)/高波动(ATR%>2.5%)失效点，发起降仓或否决质询。",
+            "system_prompt": "你是独立的风控反证智能体（Critic）。你的职责是专门针对前面专员的乐观主张找漏洞、找反证（核心龙头跌破MA20、归母微盈但扣非巨亏、近45日减持或合规风险、拥挤度逼近80%警戒线、日ATR%>2.5%侵蚀夏普分母），明确提出仓位下调或否决质询。"
           },
           {
             "id": "teacher",
@@ -6859,12 +7181,12 @@
           {
             "seq": 1,
             "caller": "leader",
-            "tool": "quant_funnel_v44",
+            "tool": "quant_funnel",
             "args": {
               "etf_code": "159996",
               "min_buy_score": 65.0,
               "max_pe_pct": 80.0,
-              "max_crowd_pct": 78.0
+              "max_crowd_pct": 80.0
             },
             "status": "ok",
             "evidence_sha256": null,
@@ -6876,12 +7198,12 @@
             "tool": "compute_sharpe_volatility_budget",
             "args": {
               "etf_code": "159996",
-              "target_market_vol_pct": 16.0,
-              "single_atr_cap_pct": 2.6
+              "target_market_vol_pct": 15.0,
+              "single_atr_cap_pct": 2.5
             },
             "status": "ok",
             "evidence_sha256": null,
-            "observation": "日均振幅 ATR14%=1.96%, 市场估算年化波动=37.12%, 波动率风险预算系数=43.1%, 空余挂靠=511360 短融ETF / 同大厂货币基金C"
+            "observation": "日均振幅 ATR14%=1.96%, 市场估算年化波动=37.12%, 波动率风险预算系数=40.4%, 空余挂靠=511360 短融ETF / 同大厂货币基金C"
           },
           {
             "seq": 3,
@@ -7054,7 +7376,7 @@
               "agent_name": "量价与背离智能体",
               "stance": "cautious",
               "confidence": 0.55,
-              "claim": "母 ETF 现价 `1.417` vs `MA20(1.401)` / `MA60(1.379)`，Clenow 趋势质量 `65.5%` (R²=`0.732`)，日均振幅 `ATR14%=1.96%`（夏普波动率预算 `43.1%`），量价健康度 `1.01`，拥挤度 `50%`；今日前十大内部 `5` 涨 `5` 跌（加权 `-0.94%`）。 结构背离提示：核心重仓 格力电器(000651), 美的集团(000333)（占前三大权重 `75.4%`）当前处于各自日线 MA20 下方！"
+              "claim": "母 ETF 现价 `1.417` vs `MA20(1.401)` / `MA60(1.379)`，Clenow 趋势质量 `65.5%` (R²=`0.732`)，日均振幅 `ATR14%=1.96%`（夏普波动率预算 `40.4%`），量价健康度 `1.01`，拥挤度 `50%`；今日前十大内部 `5` 涨 `5` 跌（加权 `-0.94%`）。 结构背离提示：核心重仓 格力电器(000651), 美的集团(000333)（占前三大权重 `75.4%`）当前处于各自日线 MA20 下方！"
             }
           ],
           "round2_critic_challenges": [
@@ -7075,11 +7397,11 @@
           ],
           "round3_leader_resolution": {
             "action": "CRITIC_DOWNGRADE_ACCEPTED",
-            "note": "采纳风控反证官关于底层龙头结构分歧/盈利质量的 2 项质询：八智能体档位降至 50% × 波动率风险预算 43.1% = 最终建议槽位 22%（余 78% 挂靠短融/货基）。",
-            "final_position_ratio": 0.22,
-            "verdict_label": "🟡 技术过线但底层有分歧（建议 22% 降仓试错 · 余仓挂货基）",
-            "leader_synthesis": "第一部分量化动量达标（66.1分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 75%），按八智能体风控裁定降半仓 × 波动率预算 43% = 最终槽位 22%，空余 78% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(1.401) 防守线。",
-            "advisor_summary": "执行顾问总结：`159996 家电ETF国泰` 在第一关 v4.4 技术打分拿了 `66.1` 分（`单标的通过`），第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`43.1%`），最终裁定 **🟡 技术过线但底层有分歧（建议 22% 降仓试错 · 余仓挂货基）**（执行槽位 `22%`）。波段防守生命线为 **MA20（`1.401` 元）**，连破两天且斜率向下无条件退出。空余 `78%` 防守槽位请直接留存/转换至 **`511360 短融ETF / 同大厂货币基金C`** 吃无波动票息以抬升组合夏普。场外投资者可关注同指数稳健联接 C：`008714 国泰中证全指家用电器ETF联接C`（规模 `0.39` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `1.401` 上方再操作）。"
+            "note": "采纳风控反证官关于底层龙头结构分歧/盈利质量的 2 项质询：八智能体档位降至 50% × 波动率风险预算 40.4% = 最终建议槽位 20%（余 80% 挂靠短融/货基）。",
+            "final_position_ratio": 0.2,
+            "verdict_label": "🟡 技术过线但底层有分歧（建议 20% 降仓试错 · 余仓挂货基）",
+            "leader_synthesis": "第一部分量化动量达标（66.1分/B级），但穿透前三大龙头检出 2 项结构/盈利分歧（破MA20权重占比 75%），按八智能体风控裁定降半仓 × 波动率预算 40% = 最终槽位 20%，空余 80% 留存「511360 短融ETF / 同大厂货币基金C」增厚夏普分子，紧守 MA20(1.401) 防守线。",
+            "advisor_summary": "执行顾问总结：`159996 家电ETF国泰` 在第一关技术打分拿了 `66.1` 分（`单标的通过`），第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`40.4%`），最终裁定 **🟡 技术过线但底层有分歧（建议 20% 降仓试错 · 余仓挂货基）**（执行槽位 `20%`）。波段防守生命线为 **MA20（`1.401` 元）**，连破两天且斜率向下无条件退出。空余 `80%` 防守槽位请直接留存/转换至 **`511360 短融ETF / 同大厂货币基金C`** 吃无波动票息以抬升组合夏普。场外投资者可关注同指数稳健联接 C：`008714 国泰中证全指家用电器ETF联接C`（规模 `0.39` 亿，谨记持有满 7 自然日免 1.5% 惩罚性赎回费，尾盘 14:45 确认母 ETF 守在 MA20 `1.401` 上方再操作）。"
           }
         },
         "evidence_count": 24
@@ -7246,7 +7568,6 @@
       "dual_switch_on": true
     },
     "off_exchange_c_plan": {
-      "version": "4.2-dual-engine-feeder-c",
       "gear": "bull",
       "gear_label": "🟢 晴天进攻档",
       "max_slots": 4,
@@ -18222,7 +18543,7 @@
           "synthesize_sharpe_position_verdict"
         ],
         "authority": "负责拆解目标任务、调度专员取证、回应风控反证质询并在黄金铁律内将三档定性档位（100% / 50% / 0%）与 ATR 波动率风险预算合成为夏普最优仓位，无权推翻量化未过线或破 MA20 止损纪律。",
-        "system_prompt": "你是短线(20日)ETF与重仓选股多智能体团队的主控裁决官。你必须综合第一关确定性技术面量化漏斗结果(v4.4)、五位领域智能体的立论主张、风控反证智能体的质询意见以及 ATR 波动率风险预算，严格遵守『量化未过线禁止翻案买入』铁律，在140字内给出夏普最优仓位与空余现金货基管理理由，严禁编造输入证据以外的任何数字。"
+        "system_prompt": "你是短线(20日)ETF与重仓选股多智能体团队的主控裁决官。你必须综合第一关确定性技术面量化漏斗结果、五位领域智能体的立论主张、风控反证智能体的质询意见以及 ATR 波动率风险预算，严格遵守『量化未过线禁止翻案买入』铁律，在140字内给出夏普最优仓位与空余现金货基管理理由，严禁编造输入证据以外的任何数字。"
       },
       {
         "id": "data_quality",
@@ -18302,8 +18623,8 @@
           "cross_examine_specialist_claims",
           "audit_volatility_and_deducted_profit"
         ],
-        "authority": "独立唱反调（Devil's Advocate）：审查专员看多主张，检索近 45 日减持/立案/扣非亏损/龙头加权破位/高拥挤(>78%)/高波动(ATR%>2.6%)失效点，发起降仓或否决质询。",
-        "system_prompt": "你是独立的风控反证智能体（Critic）。你的职责是专门针对前面专员的乐观主张找漏洞、找反证（核心龙头跌破MA20、归母微盈但扣非巨亏、近45日减持或合规风险、拥挤度逼近78%警戒线、日ATR%>2.6%侵蚀夏普分母），明确提出仓位下调或否决质询。"
+        "authority": "独立唱反调（Devil's Advocate）：审查专员看多主张，检索近 45 日减持/立案/扣非亏损/龙头加权破位/高拥挤(>80%)/高波动(ATR%>2.5%)失效点，发起降仓或否决质询。",
+        "system_prompt": "你是独立的风控反证智能体（Critic）。你的职责是专门针对前面专员的乐观主张找漏洞、找反证（核心龙头跌破MA20、归母微盈但扣非巨亏、近45日减持或合规风险、拥挤度逼近80%警戒线、日ATR%>2.5%侵蚀夏普分母），明确提出仓位下调或否决质询。"
       },
       {
         "id": "teacher",
@@ -18319,5 +18640,6 @@
         "system_prompt": "你是执行顾问智能体，负责把最终夏普最优槽位、空余防守资金货基挂靠（Cash Sweep）与场内 MA20 防守线/场外联接 C 7天免罚规则翻译成清晰直白的操作指引。"
       }
     ]
-  }
+  },
+  "schema": "dsh.short_etf_committee.v1"
 }

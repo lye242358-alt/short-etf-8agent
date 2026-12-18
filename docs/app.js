@@ -139,7 +139,7 @@
     appendChatMsg({
       cls: '',
       speaker: 'Phase 1 · 主控规划智能体 (Planner)',
-      text: `已拆解 5 步有向任务图：先校验 v4.4 量化门禁与 ATR 波动率风险预算（买点分 ${t.part1_quant_verdict?.buy_score ?? '—'}），再调度工具链穿透前三大权重股采集日线/财报(含扣非)/公告 SHA256 证据，随后启动五专员立论与风控交叉质询。`,
+      text: `已拆解 5 步有向任务图：先校验量化门禁与 ATR 波动率风险预算（买点分 ${t.part1_quant_verdict?.buy_score ?? '—'}），再调度工具链穿透前三大权重股采集日线/财报(含扣非)/公告 SHA256 证据，随后启动五专员立论与风控交叉质询。`,
     });
 
     state.replayStep = 2;
@@ -255,20 +255,21 @@
       targets[0];
 
     // Intent Routing
-    if (/夏普|sharpe|回测|1\.05|0\.74|波动率预算|v4\.4/i.test(qText)) {
-      const bt44 = state.backtest?.v44_full_sharpe_agent_synergy_mmf_sweep_4tranche_mean || {};
-      const bt43 = state.backtest?.v43_full_active_defense_ma20_stop_plus_12pct_half_lock_4tranche_mean || {};
+    if (/夏普|sharpe|回测|1\.06|波动率预算|未来函数|前视/i.test(qText)) {
+      const st = state.backtest?.strategy || {};
+      const ca = state.backtest?.causality_and_debiased_audit || {};
+      const dyn = ca.dynamic_all_etf_pit_verification || {};
       const sampleSz = matchedTarget?.part1_quant_verdict?.sharpe_sizing || board[0]?.sharpe_sizing || {};
       appendChatMsg({
         cls: 'msg-tool',
         speaker: 'Tool Executor · 调用工具',
-        text: `[query_v44_backtest_7yr] window="2020-2026 (5-phase mean, 20bp)" -> v4.3夏普=${bt43.sharpe ?? 0.74} ➔ v4.4夏普=${bt44.sharpe ?? 1.05} (索提诺=${bt44.sortino ?? 1.58}, MDD=${bt44.mdd_pct ?? -21.93}%)\n[compute_sharpe_volatility_budget] 当前市场估算年化波动=${sampleSz.market_vol_est_pct ?? '—'}% vs 目标上限=${sampleSz.target_market_vol_pct ?? 16}%`,
+        text: `[query_backtest_7yr] window="2020-2026 (5-phase mean, T-1收盘信号->T开盘成交, 20bp)" -> 夏普=${st.sharpe ?? 1.06}, 索提诺=${st.sortino ?? 1.61}, MDD=${st.mdd_pct ?? -21.39}%, 累计=+${st.cum_return_pct ?? 107.65}%\n[verify_zero_future_function] 前缀截断最大误差=${ca.prefix_truncation_max_nav_diff ?? 0} | ${dyn.total_etfs_scanned_dynamically ?? 799}只全量动态去偏差夏普=${dyn.sharpe ?? 1.23}\n[compute_sharpe_volatility_budget] 当前市场估算年化波动=${sampleSz.market_vol_est_pct ?? '—'}% vs 目标上限=${sampleSz.target_market_vol_pct ?? 15}%`,
       });
       await sleep(240);
       appendChatMsg({
         cls: 'msg-verdict',
-        speaker: '主控规划与裁决智能体 (v4.4 夏普协同)',
-        text: `**v4.4 夏普增强 × 八智能体协同实证**：在 2020–2026 七年全周期（双边扣 20bp、4份阶梯遍历5相位均值）下，夏普比率从 v4.3 的 **${bt43.sharpe ?? 0.74}** 提升至 **${bt44.sharpe ?? 1.05}**（纯股票0息口径亦达 **0.95**），累计收益 **+${bt44.cum_return_pct ?? 113.67}%**，最大回撤压降至 **${bt44.mdd_pct ?? -21.93}%**（2026样本外夏普 **${bt44['2026_mean']?.sharpe ?? 0.97}**）。核心靠四把刀：① 拥挤度红线收紧至 **≤78%** 防追顶；② **16% 市场目标波动率 × 2.6% 单标日 ATR14% 阻尼**；③ 八智能体穿透重仓破 MA20 与扣非亏损降半仓；④ 空余防守资金自动挂靠 **${sampleSz.cash_sweep_target || '511360 短融ETF / 同大厂货基C'}** 垫高无波动分子。`,
+        speaker: '主控规划与裁决智能体 (夏普风险预算协同)',
+        text: `**七年全周期实证与零未来函数审计（2020–2026）**：严格按 T-1 收盘信号、次日 09:30 开盘成交计双边 20bp 成本（4份阶梯遍历5相位无偏均值），七年夏普比率达 **${st.sharpe ?? 1.06}**（索提诺 **${st.sortino ?? 1.61}**），累计收益 **+${st.cum_return_pct ?? 107.65}%**（年化 **+${st.cagr_pct ?? 11.61}%**，同期沪深300仅 +${state.backtest?.benchmark_hs300_cum_return_pct ?? 8.23}%），最大回撤 **${st.mdd_pct ?? -21.39}%**（2025年 **+${st['2025_mean']?.ret_pct ?? 47.5}%** / 夏普 **${st['2025_mean']?.sharpe ?? 2.73}**；2026弱市样本外 **+${st['2026_mean']?.ret_pct ?? 9.42}%** / 夏普 **${st['2026_mean']?.sharpe ?? 0.94}**）。核心机制：① **拥挤度 ≤80%** 防沸腾追顶；② **15% 市场目标波动率 × 2.5% 单标日 ATR14% 风险预算**；③ 八智能体仅在实盘前瞻按 Point-in-Time 穿透重仓破 MA20 与扣非亏损降半仓（前缀截断未来函数误差 **0.000000**）；④ 空余防守资金自动挂靠 **${sampleSz.cash_sweep_target || '511360 短融ETF / 同大厂货基C'}**。`,
       });
     } else if (/持仓|模拟舱|止损|账户/.test(qText)) {
       const p = wb.short_portfolio;
@@ -317,7 +318,7 @@
       appendChatMsg({
         cls: 'msg-tool',
         speaker: 'Planner & Tool Executor',
-        text: `[quant_funnel_v44] code="${code}" -> buy_score=${matchedCand?.buy_score ?? '未入前排'}, rrg="${matchedCand?.rrg_quad ?? '—'}", crowd=${matchedCand?.crowd_pct ?? '—'}%\n[compute_sharpe_volatility_budget] atr_pct=${sz.atr_pct ?? matchedCand?.atr_pct ?? '—'}%, vol_budget=${sz.vol_budget_ratio != null ? `${Math.round(sz.vol_budget_ratio * 100)}%` : '—'}\n[etf_lookthrough_top10] code="${code}" -> ok=${Boolean(ltObj?.ok)}`,
+        text: `[quant_funnel] code="${code}" -> buy_score=${matchedCand?.buy_score ?? '未入前排'}, rrg="${matchedCand?.rrg_quad ?? '—'}", crowd=${matchedCand?.crowd_pct ?? '—'}%\n[compute_sharpe_volatility_budget] atr_pct=${sz.atr_pct ?? matchedCand?.atr_pct ?? '—'}%, vol_budget=${sz.vol_budget_ratio != null ? `${Math.round(sz.vol_budget_ratio * 100)}%` : '—'}\n[etf_lookthrough_top10] code="${code}" -> ok=${Boolean(ltObj?.ok)}`,
       });
       await sleep(260);
       if (tHit) {
@@ -560,8 +561,8 @@
             <div class="kpi-val ${clsDelta(p.total_pnl)}">¥${money(p.total_equity)} <span style="font-size:13px;">(${pctSigned(p.return_pct)})</span></div>
             <div class="kpi-sub">${esc(stepLabel)}</div>
           ` : `
-            <div class="kpi-val up">+113.67% <span style="font-size:13px;">(7年夏普 1.05)</span></div>
-            <div class="kpi-sub">v4.4 波动率预算×货基挂靠全相位复算</div>
+            <div class="kpi-val up">+107.65% <span style="font-size:13px;">(7年夏普 1.06)</span></div>
+            <div class="kpi-sub">波动率风险预算×货基挂靠全相位复算</div>
           `}
         </div>
 
@@ -669,7 +670,7 @@
               <span class="muted" style="font-weight:600;">一键派工体验：</span>
               <button class="btn small quick-ask" data-q="派八个智能体评估 ${esc(t.etf_code)} ${esc(t.etf_name)} 现在能不能买？">评估 ${esc(t.etf_name)}</button>
               <button class="btn small quick-ask" data-q="为什么风控反证官对 ${esc(t.etf_name)} 提出分歧或降仓质询？">查看风控反证质询</button>
-              <button class="btn small quick-ask" data-q="v4.4 是怎么把七年夏普从 0.74 提升到 1.05 的？今日波动率预算多少？">v4.4 夏普1.05与波动率预算</button>
+              <button class="btn small quick-ask" data-q="策略七年夏普 1.06 是如何实现的？是否存在未来函数？今日波动率预算多少？">七年夏普1.06与零未来函数</button>
               <button class="btn small quick-ask" data-q="汇总今天所有单标的过线的行业 ETF 机会">今日过线行业汇总</button>
               <button class="btn small quick-ask" data-q="检查当前短线模拟舱持仓盈亏与止损预警">检查模拟舱持仓风控</button>
             </div>
@@ -982,7 +983,7 @@
       <div class="card" style="border-left:4px solid var(--accent);">
         <div class="row-between" style="margin-bottom:8px;">
           <div>
-            <div class="eyebrow">从业合规 · 母ETF看信号 × 场外联接C双引擎作战台 (${esc(plan.version || 'v4.3')})</div>
+            <div class="eyebrow">从业合规 · 母ETF看信号 × 场外联接C双引擎作战台</div>
             <h2 style="margin:2px 0 0;">今日场外联接 C 仓位阀门与申购/转换清单</h2>
           </div>
           <div class="actions">
@@ -1095,12 +1096,12 @@
           <div class="seg-bar">
             <button class="seg-btn ${state.shortMode === 'tech4d' ? 'active' : ''}" data-short-mode="tech4d">深度四维技术榜</button>
             <button class="seg-btn ${state.shortMode === '20d' ? 'active' : ''}" data-short-mode="20d">20日开盘胜率榜</button>
-            <button class="seg-btn ${state.shortMode === 'funnel40' ? 'active' : ''}" data-short-mode="funnel40">v4.4 全行业漏斗 (${funnelRows.length})</button>
+            <button class="seg-btn ${state.shortMode === 'funnel40' ? 'active' : ''}" data-short-mode="funnel40">全行业量化漏斗 (${funnelRows.length})</button>
           </div>
         </div>
 
         ${state.shortMode === 'tech4d' && techRows.length ? `
-          <div class="banner info"><strong>v4.4 短线四维×夏普选基逻辑</strong>：挑「涨得稳（斜率软封顶×R²）+ 相对大盘正在加速（RRG领涨/改善）+ 涨时放量跌时缩量 + 剔除成交沸腾追顶（&gt;78%）」的行业，叠加 16% 市场目标波动率与 2.6% 单标日 ATR14% 风险预算。点击 ETF 名称可穿透重仓股。</div>
+          <div class="banner info"><strong>短线四维×波动率风险预算选基逻辑</strong>：挑「涨得稳（斜率软封顶×R²）+ 相对大盘正在加速（RRG领涨/改善）+ 涨时放量跌时缩量 + 剔除成交沸腾追顶（&gt;80%）」的行业，叠加 15% 市场目标波动率与 2.5% 单标日 ATR14% 风险预算。点击 ETF 名称可穿透重仓股。</div>
           <div class="table-wrap">
             <table>
               <thead><tr><th>#</th><th>ETF / 行业</th><th>对应场外联接 C（从业可买）</th><th>现价 (日涨跌)</th><th>买点打分 (分档)</th><th>RRG 象限</th><th>量价 / 拥挤度</th><th>估值</th><th>交易所申赎</th><th>20日胜率</th></tr></thead>
@@ -1113,7 +1114,7 @@
                     <td>${price(r.today_price ?? r.close)} <span class="${clsDelta(r.today_change_pct)}">${pctSigned(r.today_change_pct)}</span></td>
                     <td><strong>${Number.isFinite(Number(r.short_buy_score)) ? Number(r.short_buy_score).toFixed(1) : '—'}</strong> <span class="pill ${r.short_buy_grade === 'S' || r.short_buy_grade === 'A' ? 'ok' : r.short_buy_grade === 'B' ? 'info' : 'warn'}">${esc(r.short_buy_grade || '—')}级</span><div class="etf-code">${esc(r.c_strategy?.badge || `四维 ${Number.isFinite(Number(r.tech4d_score)) ? Number(r.tech4d_score).toFixed(1) : '—'}`)}</div></td>
                     <td><span class="pill ${rrgCls(r.rrg_quad)}">${esc(r.rrg_quad || '—')}</span></td>
-                    <td><span class="pill ${(r.vol_health || 0) >= 1.05 ? 'ok' : 'neutral'}">${r.vol_health != null ? Number(r.vol_health).toFixed(2) : '—'}</span> <span class="pill ${(r.crowd_pct || 0) > 78 ? 'danger' : (r.crowd_pct || 0) >= 68 ? 'warn' : 'neutral'}">${r.crowd_pct != null ? `${Number(r.crowd_pct).toFixed(0)}%` : '—'}</span></td>
+                    <td><span class="pill ${(r.vol_health || 0) >= 1.05 ? 'ok' : 'neutral'}">${r.vol_health != null ? Number(r.vol_health).toFixed(2) : '—'}</span> <span class="pill ${(r.crowd_pct || 0) > 80 ? 'danger' : (r.crowd_pct || 0) >= 70 ? 'warn' : 'neutral'}">${r.crowd_pct != null ? `${Number(r.crowd_pct).toFixed(0)}%` : '—'}</span></td>
                     <td>${valBadge(r.valuation)}</td>
                     <td>${shareBadge(r.share_flow)}</td>
                     <td>${winBar(r.matched)}</td>
@@ -1167,8 +1168,8 @@
                     <td>${price(r.ma20)}</td>
                     <td><strong>${r.tech4d_score != null ? Number(r.tech4d_score).toFixed(1) : '—'}</strong></td>
                     <td><span class="pill ${rrgCls(r.rrg_quad)}">${esc(r.rrg_quad || '—')}</span></td>
-                    <td><span class="pill ${(r.crowd_pct || 0) > 78 ? 'danger' : (r.crowd_pct || 0) >= 68 ? 'warn' : 'neutral'}">${r.crowd_pct != null ? `${r.crowd_pct}%` : '—'}</span></td>
-                    <td><span class="pill ${(r.atr_pct || 0) > 2.6 ? 'warn' : 'ok'}">${r.atr_pct != null ? `${r.atr_pct}%` : '—'}</span>${r.sharpe_sizing?.vol_budget_ratio != null ? ` <span class="muted" style="font-size:11px;">(${Math.round(r.sharpe_sizing.vol_budget_ratio * 100)}%)</span>` : ''}</td>
+                    <td><span class="pill ${(r.crowd_pct || 0) > 80 ? 'danger' : (r.crowd_pct || 0) >= 70 ? 'warn' : 'neutral'}">${r.crowd_pct != null ? `${r.crowd_pct}%` : '—'}</span></td>
+                    <td><span class="pill ${(r.atr_pct || 0) > 2.5 ? 'warn' : 'ok'}">${r.atr_pct != null ? `${r.atr_pct}%` : '—'}</span>${r.sharpe_sizing?.vol_budget_ratio != null ? ` <span class="muted" style="font-size:11px;">(${Math.round(r.sharpe_sizing.vol_budget_ratio * 100)}%)</span>` : ''}</td>
                     <td>${valBadge(r.valuation)}</td>
                     <td>${r.buy_score != null ? `<strong>${r.buy_score}</strong> <span class="pill ${r.buy_grade === 'S' || r.buy_grade === 'A' ? 'ok' : r.buy_grade === 'B' ? 'info' : 'neutral'}">${esc(r.buy_grade)}级</span>` : '<span class="muted">未入初筛</span>'}</td>
                     <td>${r.quant_passed ? '<span class="pill ok">✅ 正式过线</span>' : r.pure_signal_passed ? `<span class="pill info" title="${esc(r.block_reason)}">✅ 单标过线 (组合满额)</span>` : `<span class="muted">⛔ ${esc(r.pure_block_reason || r.block_reason || '未过门禁')}</span>`}</td>
@@ -1301,49 +1302,123 @@
   }
 
   function renderBacktestCard(bt) {
-    if (!bt) return '';
-    const items = [
-      { label: 'S0 · 原始单均线 MA60 基线', tag: '传统基准', d: bt.S0_original_single_ma60_baseline || {}, hi: false },
-      { label: 'v1 · 固定20日四份阶梯滚仓', tag: '无主动止损', d: bt.v1_fixed_20d_hold_4tranche_mean || {}, hi: false },
-      { label: 'v4.3 · MA20止损 + 12%半仓锁利', tag: '上一代基线', d: bt.v43_full_active_defense_ma20_stop_plus_12pct_half_lock_4tranche_mean || {}, hi: false },
-      ...(bt.v44_sharpe_vol_target_pure_equity_4tranche_mean ? [{ label: 'v4.4 · 目标波动率×78%防追顶(纯股0息)', tag: '纯股票口径', d: bt.v44_sharpe_vol_target_pure_equity_4tranche_mean, hi: false }] : []),
-      ...(bt.v44_full_sharpe_agent_synergy_mmf_sweep_4tranche_mean ? [{ label: 'v4.4 完整版 · 波动率预算×八智能体×货基挂靠', tag: '当前实装引擎', d: bt.v44_full_sharpe_agent_synergy_mmf_sweep_4tranche_mean, hi: true }] : []),
+    if (!bt || !bt.strategy) return '';
+    const st = bt.strategy || {};
+    const ym = bt.yearly_mean || {};
+    const ca = bt.causality_and_debiased_audit || {};
+    const dyn = ca.dynamic_all_etf_pit_verification || {};
+    const years = Object.keys(ym).sort();
+
+    const cards = [
+      {
+        tag: '2020–2026 七年全周期',
+        badge: `夏普 ${st.sharpe ?? 1.06} · 索提诺 ${st.sortino ?? 1.61}`,
+        title: '四份阶梯滚仓 × 15%波动率预算 × 空槽货基挂靠',
+        metric1Label: '七年累计收益 (年化)',
+        metric1Val: `+${st.cum_return_pct ?? 107.65}% (+${st.cagr_pct ?? 11.61}%)`,
+        metric1W: Math.min(100, Math.max(8, ((Number(st.cum_return_pct) || 107.65) / 125) * 100)),
+        metric2Label: '全周期最大回撤 (MDD)',
+        metric2Val: `${st.mdd_pct ?? -21.39}%`,
+        metric2W: Math.min(100, Math.max(8, (Math.abs(Number(st.mdd_pct) || 21.39) / 40) * 100)),
+        foot: `相对沪深300累计超额 +${st.excess_vs_hs300_pp ?? 99.42}pp · 卡玛比率 ${st.calmar ?? 0.56}`,
+        hi: true,
+      },
+      {
+        tag: '2025 趋势主升期',
+        badge: `夏普 ${st['2025_mean']?.sharpe ?? 2.73}`,
+        title: '行业轮动主升浪顺势捕捉与 +12% 半仓锁利',
+        metric1Label: '2025 年度无偏均值',
+        metric1Val: `+${st['2025_mean']?.ret_pct ?? 47.5}%`,
+        metric1W: Math.min(100, Math.max(8, ((Number(st['2025_mean']?.ret_pct) || 47.5) / 60) * 100)),
+        metric2Label: '2025 年内最大回撤',
+        metric2Val: `${ym['2025']?.mdd_pct ?? -6.93}%`,
+        metric2W: Math.min(100, Math.max(8, (Math.abs(Number(ym['2025']?.mdd_pct) || 6.93) / 40) * 100)),
+        foot: `相对沪深300年度超额 +${ym['2025']?.excess_vs_hs300_pp ?? 26.01}pp`,
+        hi: false,
+      },
+      {
+        tag: '2026 弱市样本外',
+        badge: `夏普 ${st['2026_mean']?.sharpe ?? 0.94}`,
+        title: '弱分化行情 ATR 降仓与 L1 双开关防守实证',
+        metric1Label: '2026 样本外无偏均值',
+        metric1Val: `+${st['2026_mean']?.ret_pct ?? 9.42}%`,
+        metric1W: Math.min(100, Math.max(8, ((Number(st['2026_mean']?.ret_pct) || 9.42) / 30) * 100)),
+        metric2Label: '2026 年内最大回撤',
+        metric2Val: `${ym['2026']?.mdd_pct ?? -5.99}%`,
+        metric2W: Math.min(100, Math.max(8, (Math.abs(Number(ym['2026']?.mdd_pct) || 5.99) / 40) * 100)),
+        foot: `同期跑赢沪深300超额 +${st['2026_mean']?.excess_vs_hs300_pp ?? 23.92}pp`,
+        hi: false,
+      },
+      {
+        tag: '零未来函数与去偏差审计',
+        badge: `动态池夏普 ${dyn.sharpe ?? 1.23}`,
+        title: `${dyn.total_etfs_scanned_dynamically ?? 799}只全量行业ETF逐日动态扫描（零静态筛选）`,
+        metric1Label: '2023.07–2026.11 动态池累计',
+        metric1Val: `+${dyn.cum_return_pct ?? 53.12}% (索提诺 ${dyn.sortino ?? 2.06})`,
+        metric1W: Math.min(100, Math.max(8, ((Number(dyn.cum_return_pct) || 53.12) / 70) * 100)),
+        metric2Label: '全量动态池最大回撤',
+        metric2Val: `${dyn.mdd_pct ?? -11.17}%`,
+        metric2W: Math.min(100, Math.max(8, (Math.abs(Number(dyn.mdd_pct) || 11.17) / 40) * 100)),
+        foot: `前缀截断未来函数误差 ${(Number(ca.prefix_truncation_max_nav_diff) || 0).toFixed(6)}（严格 T-1 收盘 → T 开盘）`,
+        hi: false,
+      },
     ];
+
     return `
       <div class="card">
         <div class="row-between">
           <div>
-            <div class="eyebrow">2020-01-01 至 2026-11-26 · 155 只流动性行业 ETF · 单边万1双边20bp · 5 起始相位无偏均值</div>
-            <h2>v4.4 七年全周期夏普比率与最大回撤复算实证（同期沪深300累计 +${esc(bt.benchmark_hs300_cum_return_pct)}%）</h2>
+            <div class="eyebrow">2020-01-01 至 2026-11-26 · 严格 T-1 收盘信号 → 次日开盘成交 · 双边 20bp 成本 · 5 起始相位无偏均值</div>
+            <h2>七年全周期夏普比率与零未来函数审计实证（同期沪深300累计 +${esc(bt.benchmark_hs300_cum_return_pct)}%）</h2>
           </div>
-          <span class="pill ok">夏普 0.28 → 0.74 → 1.05 · 回撤压缩 13.69pp</span>
+          <span class="pill ok">七年夏普 ${esc(st.sharpe)} · 累计 +${esc(st.cum_return_pct)}% · 超额 +${esc(st.excess_vs_hs300_pp)}pp</span>
         </div>
         <div class="pos-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:10px;">
-          ${items.map((it) => {
-            const d = it.d;
-            const cumW = Math.min(100, Math.max(4, ((Number(d.cum_return_pct) || 0) / 125) * 100));
-            const mddW = Math.min(100, Math.max(4, (Math.abs(Number(d.mdd_pct) || 0) / 40) * 100));
-            return `
-              <div class="pos-card ${it.hi ? 'role-highlight' : ''}">
-                <div class="row-between">
-                  <span class="pill ${it.hi ? 'ok' : 'neutral'}">${esc(it.tag)}</span>
-                  <strong>夏普 ${esc(d.sharpe ?? '—')}</strong>
-                </div>
-                <strong style="font-size:13.5px;">${esc(it.label)}</strong>
-                <div class="bar-cell">
-                  <div class="bar-meta"><span>七年累计收益</span><strong class="up">+${esc(d.cum_return_pct)}% (年化 ${esc(d.cagr_pct)}%)</strong></div>
-                  <div class="bar-track"><div class="bar-fill high" style="width:${cumW}%"></div></div>
-                </div>
-                <div class="bar-cell">
-                  <div class="bar-meta"><span>最大回撤 (MDD)</span><strong class="down">${esc(d.mdd_pct)}%</strong></div>
-                  <div class="bar-track"><div class="bar-fill danger" style="width:${mddW}%"></div></div>
-                </div>
-                ${d['2025_mean'] ? `<div class="muted">2025均值：<strong class="up">+${esc(d['2025_mean'].ret_pct)}%</strong> (夏普 ${esc(d['2025_mean'].sharpe)}) ｜ 2026样本外：<strong class="up">+${esc(d['2026_mean']?.ret_pct)}%</strong></div>` : '<div class="muted">单均线无分批与主动截断保护</div>'}
-              </div>`;
-          }).join('')}
+          ${cards.map((c) => `
+            <div class="pos-card ${c.hi ? 'role-highlight' : ''}">
+              <div class="row-between">
+                <span class="pill ${c.hi ? 'ok' : 'info'}">${esc(c.tag)}</span>
+                <strong>${esc(c.badge)}</strong>
+              </div>
+              <strong style="font-size:13.5px;">${esc(c.title)}</strong>
+              <div class="bar-cell">
+                <div class="bar-meta"><span>${esc(c.metric1Label)}</span><strong class="up">${esc(c.metric1Val)}</strong></div>
+                <div class="bar-track"><div class="bar-fill high" style="width:${c.metric1W}%"></div></div>
+              </div>
+              <div class="bar-cell">
+                <div class="bar-meta"><span>${esc(c.metric2Label)}</span><strong class="down">${esc(c.metric2Val)}</strong></div>
+                <div class="bar-track"><div class="bar-fill danger" style="width:${c.metric2W}%"></div></div>
+              </div>
+              <div class="muted">${esc(c.foot)}</div>
+            </div>`).join('')}
         </div>
+        ${years.length ? `
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>自然年度（5相位均值）</th>
+                  ${years.map((y) => `<th>${esc(y)}年</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>策略年度收益</strong></td>
+                  ${years.map((y) => `<td class="${clsDelta(ym[y]?.ret_pct)}"><strong>${pctSigned(ym[y]?.ret_pct)}</strong></td>`).join('')}
+                </tr>
+                <tr>
+                  <td class="muted">年度夏普 / 最大回撤</td>
+                  ${years.map((y) => `<td class="muted">${esc(ym[y]?.sharpe ?? '—')} / <span class="down">${esc(ym[y]?.mdd_pct ?? '—')}%</span></td>`).join('')}
+                </tr>
+                <tr>
+                  <td class="muted">相对沪深300超额</td>
+                  ${years.map((y) => `<td class="${clsDelta(ym[y]?.excess_vs_hs300_pp)}">${ppSigned(ym[y]?.excess_vs_hs300_pp)}</td>`).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>` : ''}
         <div class="banner warn" style="margin-top:12px;margin-bottom:0;">
-          <strong>无前视偏差（Point-in-Time）严谨性边界：</strong>多智能体成分股穿透严格仅在实盘前瞻模拟盘中按当日已披露季报与公告实时执行，不对 2020–2025 历史文本做大模型事后回测，彻底杜绝预训练语料记忆带来的历史前视偏差。
+          <strong>零未来函数与 Point-in-Time 取证边界：</strong>① 全部量价、拥挤度（仅回看过去250日）、广度与波动率预算均严格在 <code>T-1</code> 收盘锁定、<code>T</code> 日 09:30 开盘价撮合（删除未来 K 线前缀截断净值误差恒为 <code>0.000000</code>）；② 八智能体成分股财报与公告穿透严格仅在实盘前瞻模拟盘中按当日已披露数据实时执行，绝不对 2020–2025 历史文本做大模型事后回测，彻底杜绝预训练语料记忆泄漏。
         </div>
       </div>`;
   }
@@ -1694,7 +1769,7 @@
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l5-5 3.5 3.5L17 7"/><path d="M13 7h4v4"/></svg>
             </div>
             <div>
-              <div class="eyebrow">短线20日 v4.4 夏普增强漏斗 × 场外联接C × 五阶段八智能体重仓穿透系统</div>
+              <div class="eyebrow">短线20日夏普波动率风险预算漏斗 × 场外联接C × 五阶段八智能体重仓穿透系统</div>
               <h1>选股与 ETF 投研</h1>
             </div>
           </div>

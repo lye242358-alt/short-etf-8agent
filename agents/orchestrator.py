@@ -121,8 +121,8 @@ class MultiAgentOrchestrator:
             {
                 "seq": 1,
                 "caller": "leader",
-                "tool": "quant_funnel_v44",
-                "args": {"etf_code": code, "min_buy_score": 65.0, "max_pe_pct": 80.0, "max_crowd_pct": 78.0},
+                "tool": "quant_funnel",
+                "args": {"etf_code": code, "min_buy_score": 65.0, "max_pe_pct": 80.0, "max_crowd_pct": 80.0},
                 "status": "ok",
                 "evidence_sha256": None,
                 "observation": (
@@ -134,12 +134,12 @@ class MultiAgentOrchestrator:
                 "seq": 2,
                 "caller": "market",
                 "tool": "compute_sharpe_volatility_budget",
-                "args": {"etf_code": code, "target_market_vol_pct": 16.0, "single_atr_cap_pct": 2.6},
+                "args": {"etf_code": code, "target_market_vol_pct": 15.0, "single_atr_cap_pct": 2.5},
                 "status": "ok",
                 "evidence_sha256": None,
                 "observation": (
                     f"日均振幅 ATR14%={atr_pct_val if atr_pct_val is not None else '—'}%, "
-                    f"市场估算年化波动={mkt_vol_est if mkt_vol_est is not None else '16.0'}%, "
+                    f"市场估算年化波动={mkt_vol_est if mkt_vol_est is not None else '15.0'}%, "
                     f"波动率风险预算系数={round(vol_budget_r * 100, 1)}%, 空余挂靠={sweep_target}"
                 ),
             },
@@ -349,28 +349,28 @@ class MultiAgentOrchestrator:
                     "action_request": "主业盈利安全垫薄弱，拒绝纯情绪满配，建议收缩风险预算至半仓试错",
                 })
 
-        if atr_pct_val is not None and float(atr_pct_val) > 2.6:
+        if atr_pct_val is not None and float(atr_pct_val) > 2.5:
             challenges.append({
                 "challenger": "risk",
                 "target_agent": "market,leader",
                 "severity": "medium",
-                "issue": f"母 ETF 日均振幅 ATR14% 达 {atr_pct_val}%（超过 2.6% 夏普分母阻尼阈值）",
+                "issue": f"母 ETF 日均振幅 ATR14% 达 {atr_pct_val}%（超过 2.5% 夏普分母阻尼阈值）",
                 "action_request": f"按目标波动率预算自动缩仓至 {round(vol_budget_r * 100, 1)}%，空余槽位留存短融/货基保护组合夏普",
             })
 
-        if (q.get("crowd_pct") or 0) >= 68:
+        if (q.get("crowd_pct") or 0) >= 70:
             challenges.append({
                 "challenger": "risk",
                 "target_agent": "market",
                 "severity": "medium",
-                "issue": f"当前成交拥挤度已达 {q.get('crowd_pct')}%（逼近 v4.4 的 78% 过热硬红线）",
+                "issue": f"当前成交拥挤度已达 {q.get('crowd_pct')}%（逼近 80% 过热硬红线）",
                 "action_request": "禁止盘中大幅追高，严格以尾盘 14:45 守住 MA20 为准",
             })
 
         risk_items = list(lt_node.get("pre_divergence_flags") or []) + list(verdict.get("cautions") or []) + list(verdict.get("severe_risks") or [])
         dedup_risks = list(dict.fromkeys(risk_items))
-        if (q.get("crowd_pct") or 0) >= 68:
-            dedup_risks.append(f"当前成交拥挤度已达 `{q.get('crowd_pct')}%`（逼近 78% 防追顶警戒区），追高易遇短线获利回吐")
+        if (q.get("crowd_pct") or 0) >= 70:
+            dedup_risks.append(f"当前成交拥挤度已达 `{q.get('crowd_pct')}%`（逼近 80% 防追顶警戒区），追高易遇短线获利回吐")
         risk_memo = (
             "独立交叉质询检出反证点：" + "；".join(dedup_risks)
             if dedup_risks
@@ -393,7 +393,7 @@ class MultiAgentOrchestrator:
             else "该品种暂未匹配到 ≥1 亿稳健场外联接 C，仅建议场内按 MA20 纪律观察。"
         )
         teacher_memo = (
-            f"执行顾问总结：`{code} {name}` 在第一关 v4.4 技术打分拿了 `{q.get('buy_score')}` 分（`{'单标的通过' if pure_passed else '未过门禁'}`），"
+            f"执行顾问总结：`{code} {name}` 在第一关技术打分拿了 `{q.get('buy_score')}` 分（`{'单标的通过' if pure_passed else '未过门禁'}`），"
             f"第二关八智能体穿透核查重仓龙头并叠加夏普波动率风险预算（`{round(vol_budget_r * 100, 1)}%`），最终裁定 **{verdict.get('verdict_label')}**（执行槽位 `{final_pos_pct}%`）。"
             f"波段防守生命线为 **MA20（`{q.get('ma20')}` 元）**，连破两天且斜率向下无条件退出。{sweep_note}{fc_txt}"
         )

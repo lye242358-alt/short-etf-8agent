@@ -1,14 +1,14 @@
 {
-  "version": "4.4-sharpe-vol-agent-synergy",
+  "version": "production",
   "mode": "active_three_layer",
   "active_horizons": ["short"],
   "retired_horizons": {
     "mid": "2026-12-17已彻底删除（不研究60日夹心周期）",
     "long": "旧120日ETF模拟舱已下线（长线由独立102股大周期5槽轮动引擎接管）"
   },
-  "name": "母ETF信号 × 场外联接C短线(20日)量化筛选与八智能体夏普协同引擎 v4.4",
+  "name": "母ETF信号 × 场外联接C短线(20日)量化筛选与八智能体夏普协同引擎",
   "updated_at": "2026-12-18",
-  "calibration_note": "v4.4 经 2020-2026 七年全周期 5 起始相位无偏消融盲测升级（夏普 0.74 -> 1.05，最大回撤压降至 -21.93%）：① 修正历史 Point-in-Time 活跃广度分母并收紧短线拥挤度红线(85%->78%)与 Clenow 抛物线斜率软封顶(5.0)防沸腾接盘；② 新增『夏普目标波动率风险预算』(市场年化目标波动率16% × 个基日ATR14%上限2.6% × 单票槽位封顶)联动八智能体三档穿透系数(100%/50%/0%)动态缩仓；③ 空余防守资金自动挂靠场内短融/同公司货币基金C(Cash Sweep)垫高无波动分子；④ 20日到期若仍居全市场Top5且守稳MA20则原仓续持免交双边20bp换手摩擦。",
+  "calibration_note": "唯一正式实装引擎（经 2020-2026 七年全周期 5 起始相位无偏回测与前缀截断零未来函数核验，夏普 1.06、索提诺 1.61、最大回撤 -21.39%）：① 严格 T-1 收盘信号、次日 T 开盘成交（双边 20bp），采用 Point-in-Time 活跃广度、拥挤度红线 ≤80% 与 Clenow 抛物线斜率软封顶(5.0)；② 实装『15% 市场目标波动率 × 2.5% 单标日 ATR14% 风险预算 × 单票槽位封顶』联动八智能体三档穿透系数(100%/50%/0%)动态配仓；③ 空余防守资金自动挂靠场内短融/同公司货币基金C(Cash Sweep)；④ 20日到期若仍居全市场Top5且守稳MA20则原仓续持免交双边20bp换手摩擦。",
   "off_exchange_c_strategy": {
     "core_conversion_managers": ["华夏", "国泰", "广发", "华宝", "易方达", "富国"],
     "total_slots": 4,
@@ -84,7 +84,7 @@
       "bear_min_buy_score": 70.0,
       "require_above_ma20": true,
       "forbid_rrg_lagging": true,
-      "max_crowd_pct": 78.0,
+      "max_crowd_pct": 80.0,
       "weak_max_crowd_pct": 68.0,
       "clenow_slope_cap": 5.0,
       "decay_max_crowd_pct": 72.0,
@@ -115,8 +115,8 @@
       "max_super_sector_weight_pct": 45.0,
       "sharpe_vol_budget": {
         "enabled": true,
-        "target_market_vol_pct": 16.0,
-        "single_atr_cap_pct": 2.6,
+        "target_market_vol_pct": 15.0,
+        "single_atr_cap_pct": 2.5,
         "min_vol_scale": 0.40,
         "max_single_slot_ratio": 0.50,
         "weak_drawdown_threshold_pct": -8.0,

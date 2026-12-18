@@ -43,7 +43,7 @@ if gh repo view "${LOGIN}/${REPO_NAME}" >/dev/null 2>&1; then
 else
   echo "==> 正在创建公开仓库 ${LOGIN}/${REPO_NAME} 并推送代码..."
   gh repo create "${REPO_NAME}" --public --source=. --remote=origin --push \
-    --description "A股短线(20日)行业ETF量化漏斗(v4.4 夏普1.05) × 前三大重仓穿透 × 八角色智能体SHA256取证决策终端"
+    --description "A股短线(20日)行业ETF量化漏斗(夏普1.06) × 前三大重仓穿透 × 八角色智能体SHA256取证决策终端"
 fi
 
 echo "==> 正在开启 GitHub Pages (GitHub Actions workflow 模式)..."
