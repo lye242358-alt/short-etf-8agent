@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-dependency (Python >=3.10 stdlib) 7-Year Full-Cycle Sharpe & Zero-Future-Function Backtest.
 
-Single Authoritative Strategy Specification:
+Single Authoritative Strategy Specification (parameters loaded from strategy_spec.json):
 - Universe: 40-sector domestic equity ETFs (trailing 20d avg turnover >= 1,000w RMB at signal day T-1)
 - Signal -> Execution Causality: Strictly T-1 close signals -> T 09:30 open execution, 10bp one-way (20bp round-trip) cost
 - Portfolio Structure: 4 staggered sub-tranches (5 trading days apart, 20d cycle), unbiased mean across all 5 starting-day phases
@@ -11,8 +11,8 @@ Single Authoritative Strategy Specification:
   weak-market (-8% portfolio drawdown & HS300 <= MA60) 0.60x throttle, 2-day MA20 break + negative slope stop, +12% half-profit lock,
   and idle defensive cash sweep into short-duration bond / money-market fund (1.8% p.a.).
 - Built-in Audits:
-  1) Prefix-Truncation Invariance Assertion (proves 0.000000000000 look-ahead / future-function leakage)
-  2) Dynamic All-799-ETF Point-in-Time Universe Verification (eliminates ex-post index-representative selection bias)
+  1) Prefix-Truncation Invariance Assertion (proves signals never read future bars; does NOT rule out overfitting / universe bias)
+  2) Dynamic All-799-ETF Point-in-Time Universe Check (2023-07+ only; reduces ex-post index-representative selection bias)
 """
 from __future__ import annotations
 
@@ -33,11 +33,29 @@ _PRIMARY_REV = Path.home() / ".gemini/antigravity/plugin_data/stock-etf-research
 DEFAULT_REVIEW_JSON = _PRIMARY_REV if _PRIMARY_REV.is_file() else (Path.home() / ".gemini/antigravity/plugin_data/dsh-stock-research/runs/sector-etf/2026-11-26/review.json")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 
-# Standard Institutional Thresholds (Zero Decimal Cherry-Picking)
-MAX_CROWD_PCT = 80.0
-TARGET_MARKET_VOL = 0.15
-SINGLE_ATR_CAP = 0.025
-IDLE_CASH_YIELD = 0.018
+# 参数唯一来源：strategy_spec.json（注意：这些参数是在 2020–2026 全样本上迭代确定的，属于样本内；样本外检验见 walk_forward.py）
+SPEC = json.loads((HERE / "strategy_spec.json").read_text(encoding="utf-8"))["backtest"]
+MAX_CROWD_PCT = float(SPEC["crowd_ceiling_pct"])
+TARGET_MARKET_VOL = float(SPEC["target_market_vol"])
+SINGLE_ATR_CAP = float(SPEC["single_atr_cap"])
+IDLE_CASH_YIELD = float(SPEC["idle_cash_yield"])
+DEFAULT_PARAMS = {
+    "crowd_ceiling_pct": MAX_CROWD_PCT,
+    "target_market_vol": TARGET_MARKET_VOL,
+    "single_atr_cap": SINGLE_ATR_CAP,
+    "top_k": int(SPEC["top_k"]),
+    "half_profit_lock_ret": float(SPEC["half_profit_lock_ret"]),
+    "fee_one_way": float(SPEC["fee_one_way"]),
+    "rebalance_days": int(SPEC["rebalance_days"]),
+    "breadth_gate": float(SPEC["breadth_gate"]),
+    "min_vol_scale": float(SPEC["min_vol_scale"]),
+    "drawdown_throttle_trigger": float(SPEC["drawdown_throttle_trigger"]),
+    "drawdown_throttle_scale": float(SPEC["drawdown_throttle_scale"]),
+    "w_clenow": float(SPEC["score_weights"]["clenow"]),
+    "w_rrg": float(SPEC["score_weights"]["rrg"]),
+    "w_vol": float(SPEC["score_weights"]["vol_health"]),
+    "min_turnover": float(SPEC["universe_min_turnover_20d_rmb"]),
+}
 
 
 def _fetch_long_bar_if_missing(code: str, dest_dir: Path, end_day: str = "2026-11-26") -> bool:
@@ -45,7 +63,11 @@ def _fetch_long_bar_if_missing(code: str, dest_dir: Path, end_day: str = "2026-1
     if dest.is_file() and dest.stat().st_size > 100:
         return True
     prefix = ("sh" if code.startswith("5") else "sz") + code
-    windows = [("2019-01-01", "2021-06-30"), ("2021-07-01", "2023-12-31"), ("2024-01-01", end_day)]
+    # BUGFIX(2026-12-18)：该接口实际返回「截至 end 的最近 640 根」，忽略 start。
+    # 旧窗口 2024-01-01~2026-11-26 超过 640 个交易日，导致 2024-01-02~2024-04-08 整段缺失（约 120 只 ETF 含 510300）。
+    # 现按结束日分段（每段跨度 < 640 交易日且相互重叠），再按日期去重。
+    windows = [("2019-01-01", "2020-12-31"), ("2020-07-01", "2022-06-30"), ("2022-01-01", "2023-12-31"),
+               ("2023-07-01", "2025-06-30"), ("2025-01-01", end_day)]
     seen, klines = set(), []
     for s, e in windows:
         payload = None
@@ -91,8 +113,39 @@ def _fetch_long_bar_if_missing(code: str, dest_dir: Path, end_day: str = "2026-1
     return True
 
 
+def audit_bar_gaps(bars_dir: Path, codes: list[str], max_calendar_gap: int = 20) -> dict:
+    """数据完整性审计：列出相邻两根 K 线间隔超过 max_calendar_gap 个自然日的缺口（春节长假约 9–12 天）。"""
+    from datetime import date
+    gaps: dict[str, int] = {}
+    for c in codes:
+        p = bars_dir / f"{c}.json"
+        if not p.is_file():
+            continue
+        ds = [ln.split(",")[0] for ln in json.loads(p.read_text(encoding="utf-8")).get("klines", [])]
+        for a, b in zip(ds, ds[1:]):
+            if (date.fromisoformat(b) - date.fromisoformat(a)).days > max_calendar_gap:
+                gaps[f"{a}~{b}"] = gaps.get(f"{a}~{b}", 0) + 1
+    return {"bars_dir": str(bars_dir), "codes_checked": len(codes),
+            "gaps": dict(sorted(gaps.items(), key=lambda kv: -kv[1])[:10]), "ok": not gaps}
+
+
+def repair_bars(src_dir: Path, dest_dir: Path) -> None:
+    """按修复后的分段逻辑重新下载 src_dir 中全部代码到 dest_dir（不改动原始目录）。"""
+    codes = sorted(p.stem for p in src_dir.glob("*.json"))
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        ok = list(pool.map(lambda c: _fetch_long_bar_if_missing(c, dest_dir), codes))
+    print(f"repair_bars: {sum(ok)}/{len(codes)} 只已写入 {dest_dir}")
+
+
 def _resolve_paths(bars_arg: str = "", review_arg: str = "") -> tuple[Path, Path]:
-    bars_dir = Path(bars_arg) if bars_arg else (DEFAULT_BARS_LONG if DEFAULT_BARS_LONG.is_dir() else (HERE / ".cache" / "bars_2019_2026"))
+    repaired = HERE / ".cache" / "bars_2019_2026"
+    if bars_arg:
+        bars_dir = Path(bars_arg)
+    elif (repaired / "510300.json").is_file():
+        bars_dir = repaired  # 优先使用修复缺口后的本地缓存
+    else:
+        bars_dir = DEFAULT_BARS_LONG if DEFAULT_BARS_LONG.is_dir() else repaired
     if review_arg:
         rev_path = Path(review_arg)
     elif DEFAULT_REVIEW_JSON.is_file():
@@ -375,8 +428,9 @@ def load_universe(bars_dir: Path, review_json: Path):
     return dates, reps, _precompute_arrays(N, T, O, C, H, L, V, A, bC)
 
 
-def sim_single_tranche(dates, reps, pre, start_i: int, end_i: int, offset: int) -> list[float]:
+def sim_single_tranche(dates, reps, pre, start_i: int, end_i: int, offset: int, params: dict | None = None) -> list[float]:
     """Strictly causal simulation: signals use only <= t-1; trades execute at t open O[t]; never peeks at C[t] before buying."""
+    P = {**DEFAULT_PARAMS, **(params or {})}
     O, C, H, bC = pre["O"], pre["C"], pre["H"], pre["bC"]
     MA20, ATR14 = pre["ma20"], pre["atr14"]
     b_ma60, br_act, mkt_vol20 = pre["b_ma60"], pre["breadth20_act"], pre["mkt_vol20"]
@@ -386,8 +440,8 @@ def sim_single_tranche(dates, reps, pre, start_i: int, end_i: int, offset: int) 
 
     N = len(reps)
     groups = [r["group"] for r in reps]
-    fee = 10.0 / 10000.0
-    top_k = 3
+    fee = P["fee_one_way"]
+    top_k = int(P["top_k"])
     daily_cash_r = (1.0 + IDLE_CASH_YIELD) ** (1.0 / 252.0) - 1.0
 
     cash, peak_nav = 1.0, 1.0
@@ -417,16 +471,16 @@ def sim_single_tranche(dates, reps, pre, start_i: int, end_i: int, offset: int) 
                     pos = holdings.pop(idx)
                     cash += pos["val"] * ((px_exec * (1.0 - fee)) / c1)
                     continue
-                if not pos["half_locked"] and ret_prev >= 0.12:
+                if not pos["half_locked"] and ret_prev >= P["half_profit_lock_ret"]:
                     sv = pos["val"] * 0.5
                     cash += sv * ((px_exec * (1.0 - fee)) / c1)
                     pos["val"] -= sv
                     pos["half_locked"] = True
 
         if is_rebal:
-            next_rebal = t + 20
+            next_rebal = t + int(P["rebalance_days"])
             up60 = (b_ma60[prev_t] is not None) and (bC[prev_t] > b_ma60[prev_t])
-            gate_open = up60 or (br_act[prev_t] >= 0.50)
+            gate_open = up60 or (br_act[prev_t] >= P["breadth_gate"])
 
             for idx in list(holdings.keys()):
                 pos = holdings.pop(idx)
@@ -441,10 +495,10 @@ def sim_single_tranche(dates, reps, pre, start_i: int, end_i: int, offset: int) 
                     r2v, rrv, rmv, amv = clenow_r2[i][prev_t], rs_ratio[i][prev_t], rs_mom[i][prev_t], amt20[i][prev_t]
                     if cv is None or m20v is None or r2v is None or rrv is None or rmv is None or amv is None:
                         continue
-                    if not (cv > m20v and rmv > 100.0 and amv >= 1e7):
+                    if not (cv > m20v and rmv > 100.0 and amv >= P["min_turnover"]):
                         continue
                     crv = crowd[i][prev_t]
-                    if crv is not None and crv > MAX_CROWD_PCT:
+                    if crv is not None and crv > P["crowd_ceiling_pct"]:
                         continue
                     valid_idxs.append(i)
 
@@ -454,7 +508,7 @@ def sim_single_tranche(dates, reps, pre, start_i: int, end_i: int, offset: int) 
                     s1 = rank_norm(c_vals)
                     s2 = rank_norm([(rs_ratio[i][prev_t] - 100.0) + (rs_mom[i][prev_t] - 100.0) for i in valid_idxs])
                     s3 = rank_norm([vol_h[i][prev_t] if vol_h[i][prev_t] is not None else 1.0 for i in valid_idxs])
-                    scores = [0.45 * s1[k] + 0.40 * s2[k] + 0.15 * s3[k] for k in range(len(valid_idxs))]
+                    scores = [P["w_clenow"] * s1[k] + P["w_rrg"] * s2[k] + P["w_vol"] * s3[k] for k in range(len(valid_idxs))]
                     candidates = [valid_idxs[k] for k in sorted(range(len(valid_idxs)), key=lambda k: -scores[k])]
 
                 picked, seen_g = [], set()
@@ -468,14 +522,17 @@ def sim_single_tranche(dates, reps, pre, start_i: int, end_i: int, offset: int) 
 
                 tot_eq = cash
                 if picked:
-                    v_scale = min(1.0, max(0.40, TARGET_MARKET_VOL / mkt_vol20[prev_t]))
-                    if (tot_eq / peak_nav - 1.0) <= -0.08 and not up60:
-                        v_scale *= 0.60
+                    v_scale = min(1.0, max(P["min_vol_scale"], P["target_market_vol"] / mkt_vol20[prev_t]))
+                    if (tot_eq / peak_nav - 1.0) <= P["drawdown_throttle_trigger"] and not up60:
+                        v_scale *= P["drawdown_throttle_scale"]
                     for idx in picked:
                         av, cv = ATR14[idx][prev_t], C[idx][prev_t]
                         ap = (av / cv) if (av is not None and cv and cv > 0) else 0.020
-                        s_scale = min(1.0, SINGLE_ATR_CAP / ap) if ap > SINGLE_ATR_CAP else 1.0
+                        s_scale = min(1.0, P["single_atr_cap"] / ap) if ap > P["single_atr_cap"] else 1.0
                         slot_w = (1.0 / top_k) * v_scale * s_scale
+                        overlay = P.get("overlay")  # 可选：委员会规则等外挂仓位乘数 f(idx, prev_t, t) -> [0,1]
+                        if overlay is not None:
+                            slot_w *= float(overlay(idx, prev_t, t))
                         ep = O[idx][t]
                         ct = C[idx][t] if C[idx][t] is not None else ep
                         spend = min(cash, tot_eq * slot_w)
@@ -607,10 +664,17 @@ def main():
     ap = argparse.ArgumentParser(description="Reproduce 7-Year (2020-2026) 5-Phase Staggered Sharpe & Zero-Future-Function Backtest")
     ap.add_argument("--bars-dir", default="", help="Optional path to cached 2019-2026 QFQ daily bars directory")
     ap.add_argument("--review-json", default="", help="Optional path to 40-sector review.json universe snapshot")
+    ap.add_argument("--repair-bars", action="store_true",
+                    help="重新下载日线到 .cache/bars_2019_2026（修复 2024Q1 缺口），原始目录不动")
     args = ap.parse_args()
+    if args.repair_bars:
+        repair_bars(DEFAULT_BARS_LONG, HERE / ".cache" / "bars_2019_2026")
 
     bars_dir, rev_path = _resolve_paths(args.bars_dir, args.review_json)
     dates, reps, pre = load_universe(bars_dir, rev_path)
+    gap_audit = audit_bar_gaps(bars_dir, ["510300"] + [r["code"] for r in reps])
+    if not gap_audit["ok"]:
+        print("⚠️ 日线存在长缺口（结果不可信），请运行 --repair-bars：", gap_audit["gaps"])
 
     start_i = next(i for i, d in enumerate(dates) if d >= "2020-01-01")
     cutoff_24 = max(i for i, d in enumerate(dates) if d <= "2024-12-31")
@@ -662,9 +726,12 @@ def main():
     }
 
     doc = {
-        "window": "2020-01-01 to 2026-11-26 (7-year full cycle, 155 liquid industry ETF indices, T-1 close signal -> T open execution, 20bp round-trip)",
+        "window": f"2020-01-01 to 2026-11-26 (7-year full cycle, {len(reps)} liquid industry ETF index representatives, T-1 close signal -> T open execution, 20bp round-trip)",
         "portfolio_structure": "4 staggered sub-tranches (5 trading days apart), unbiased mean across all 5 starting-day phases",
+        "in_sample_warning": "以下全周期指标使用的参数是在 2020–2026 全样本上多轮迭代得到的（属于样本内），且标的池来自 2026-11-26 快照（存在幸存者偏差）。样本外结果见 data/walk_forward.json。",
         "parameters": {
+            "spec_version": json.loads((HERE / "strategy_spec.json").read_text(encoding="utf-8"))["spec_version"],
+            "top_k": DEFAULT_PARAMS["top_k"],
             "crowding_ceiling_pct": MAX_CROWD_PCT,
             "target_market_vol_pct": round(TARGET_MARKET_VOL * 100.0, 1),
             "single_atr14_cap_pct": round(SINGLE_ATR_CAP * 100.0, 1),
@@ -681,9 +748,11 @@ def main():
             }
             for y in yrs if yr_buckets[y]
         },
+        "data_integrity": gap_audit,
         "causality_and_debiased_audit": {
             "prefix_truncation_max_nav_diff": prefix_diff,
-            "signal_to_execution": "Strictly T-1 close -> T 09:30 open (0.000000000000 future leakage)",
+            "prefix_truncation_scope": "只证明信号计算不读取未来 K 线；不能证明没有参数过拟合或标的池幸存者偏差。",
+            "signal_to_execution": "T-1 close signal -> T open execution",
             "dynamic_all_etf_pit_verification": pit_799,
             "eight_agent_llm_boundary": "8-agent constituent penetration runs strictly Point-in-Time in live forward simulation (never backtested on 2020-2025 text to eliminate LLM pretraining memory leakage).",
         },
@@ -697,7 +766,7 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8")
 
-    print("Verified 0.000000000000 prefix-truncation causality & updated single-version backtest_7yr.json:")
+    print("Prefix-truncation check passed (no future bars read) & updated backtest_7yr.json [IN-SAMPLE parameters]:")
     print("  7-Year Strategy:", json.dumps(strategy_summary, ensure_ascii=False))
     if pit_799:
         print("  Dynamic 799-ETF De-Biased Audit:", json.dumps(pit_799, ensure_ascii=False))

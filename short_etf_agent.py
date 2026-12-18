@@ -52,7 +52,8 @@ def enrich_pack_with_multi_agent_sessions(pack: dict) -> dict:
     orchestrator = MultiAgentOrchestrator()
     trading_day = str(pack.get("trading_day") or datetime.now(TZ_SH).strftime("%Y-%m-%d"))
     pack["agent_architecture"] = {
-        "paradigm": "5-Phase Stateful Multi-Agent System (Planner -> ToolExecutor -> Parallel Specialists -> Critic -> Orchestrator)",
+        "paradigm": "Hybrid: deterministic rule engine decides; LLM only classifies announcement risk under guardrails",
+        "announcement_risk_engine": orchestrator.risk_engine,
         "agent_count": 8,
         "agents": get_agent_specs_list(),
     }
@@ -60,6 +61,10 @@ def enrich_pack_with_multi_agent_sessions(pack: dict) -> dict:
         res = orchestrator.run_target_session(t, trading_day=trading_day)
         t["part2_eight_role_memos"] = res["memos"]
         t["agent_session"] = res["agent_session"]
+        ev = t.setdefault("part2_eight_role_evidence_pack", {})
+        # 最终裁决以 Python verdict 为准（公告已经公告风险智能体定性）；保留 JS 纯规则裁决用于对照
+        ev["rule_only_verdict"] = res["rule_only_verdict"]
+        ev["baseline_synergy_verdict"] = res["final_verdict"]
     return pack
 
 
@@ -68,7 +73,7 @@ def render_markdown_report(pack: dict) -> str:
         f"# 选股与短线（20日）ETF 量化 × 多智能体穿透决策报告（{pack.get('trading_day')}）",
         "",
         f"> **生成时间**：`{pack.get('as_of')}`  ",
-        "> **多智能体架构**：`Phase 1 任务规划` ➔ `Phase 2 工具取证(SHA256)` ➔ `Phase 3 专员并发立论` ➔ `Phase 4 风控交叉质询` ➔ `Phase 5 主控反思裁决`  ",
+        f"> **架构**：确定性规则引擎决策 + LLM 仅做公告风险定性（引擎：`{(pack.get('agent_architecture') or {}).get('announcement_risk_engine', 'rule')}`，含护栏）  ",
         f"> **黄金权限边界**：{pack.get('governance_iron_rule', {}).get('quant_rejected_policy', '')}",
         "",
         "---",
@@ -132,7 +137,9 @@ def render_markdown_report(pack: dict) -> str:
             "",
             f"- **【多智能体夏普协同裁决】**：**{verdict.get('verdict_label')}**（建议股票槽位：`{pos_pct}%` ｜ 波动率风险预算：`{vol_pct}%` ｜ 空余货基挂靠：`{sweep_pct}%` ➔ `{sweep_tgt}`）",
             f"- **【工具调用与证据轨迹】**：本次会话共执行 `{len(tool_calls)}` 次工具调用，固化 `{session.get('evidence_count', 0)}` 份不可变 `SHA256` 证据快照",
-            f"- **【波段硬止损与免换纪律】**：场内 `MA20 = {q.get('ma20')}`（连续 2 日跌破且斜率转负无条件退出；单笔 `+12%` 阶梯锁利半仓；满 20 日若仍居全市场 Top5 强则免换续持省 20bp）",
+            f"- **【波段硬止损纪律】**：场内 `MA20 = {q.get('ma20')}`（连续 2 日跌破且斜率转负退出；单笔 `+12%` 卖半锁利；满 20 日到期按当日排名重新选择，见 strategy_spec.md）",
+            *([f"- **【与纯规则裁决的差异】**：纯规则 `{session['decision_delta_vs_rule_only']['rule_only_verdict']}` → 最终 `{session['decision_delta_vs_rule_only']['final_verdict']}`（{session['decision_delta_vs_rule_only']['reason']}）"] if session.get('decision_delta_vs_rule_only') else []),
+            f"- **【执行步骤】**：" + " → ".join(f"{s['phase']}:{s['status']}" for s in session.get('plan_dag') or []),
             "",
             "#### 1. 穿透前三大核心权重龙头证据总表",
             "",
@@ -142,8 +149,13 @@ def render_markdown_report(pack: dict) -> str:
         for ld in leaders:
             ta = ld.get("technical_alignment") or {}
             ma_tag = "⚠️ 低于MA20" if ta.get("below_ma20") is True else ("✅ 站上MA20" if ta.get("below_ma20") is False else "—")
-            rf_n = len((ld.get("recent_45d_signals") or {}).get("risk_flags") or [])
-            cat_n = len((ld.get("recent_45d_signals") or {}).get("positive_catalysts") or [])
+            assessed = (session.get("announcement_assessments") or {}).get(str(ld.get("symbol")), [])
+            if assessed:
+                rf_n = sum(1 for a in assessed if a.get("label") in ("severe", "caution"))
+                cat_n = sum(1 for a in assessed if a.get("label") == "positive")
+            else:
+                rf_n = len((ld.get("recent_45d_signals") or {}).get("risk_flags") or [])
+                cat_n = len((ld.get("recent_45d_signals") or {}).get("positive_catalysts") or [])
             eids = ld.get("evidence_ids") or {}
             lines.append(
                 f"| `{ld.get('symbol')}` **{ld.get('name')}** | `{ld.get('weight_pct')}%` | `{ld.get('live_price')}` (`{ld.get('live_change_pct')}%`) | "
@@ -229,7 +241,12 @@ def main() -> None:
     ap.add_argument("--top-holdings", type=int, default=3)
     ap.add_argument("--out", default="", help="Optional output markdown file path")
     ap.add_argument("--no-site", action="store_true", help="Skip updating docs/data/*.json web dashboard files")
+    ap.add_argument("--risk-engine", default="", choices=["", "auto", "rule", "single", "debate"],
+                    help="公告风险定性引擎（默认 auto：有 API Key 走 debate，否则 rule）")
     args = ap.parse_args()
+    if args.risk_engine:
+        import os
+        os.environ["SHORT_AGENT_RISK_MODE"] = args.risk_engine
 
     codes = [c.strip() for c in args.codes.split(",") if c.strip()] if args.codes else []
     pack = fetch_committee_pack_via_node(codes, max_etfs=args.max_etfs, top_holdings=args.top_holdings)
@@ -238,6 +255,12 @@ def main() -> None:
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     suffix = f"_{'_'.join(codes)}" if codes else ""
+    from agents.exec_card import build_card, render_cards_md
+    for t in pack.get("committee_targets") or []:
+        t["execution_card"] = build_card(t)
+    card_path = REPORTS_DIR / f"{pack.get('trading_day')}_今日执行卡{suffix}.md"
+    card_path.write_text(render_cards_md(pack), encoding="utf-8")
+    print(f"[MultiAgent] 一分钟执行卡: {card_path}")
     out_path = Path(args.out) if args.out else (REPORTS_DIR / f"{pack.get('trading_day')}_短线ETF技术面x八智能体穿透会诊报告{suffix}.md")
     out_path.write_text(md, encoding="utf-8")
     print(f"[MultiAgent] 已生成多智能体会诊报告: {out_path}")

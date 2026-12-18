@@ -1,7 +1,10 @@
 {
-  "window": "2020-01-01 to 2026-11-26 (7-year full cycle, 155 liquid industry ETF indices, T-1 close signal -> T open execution, 20bp round-trip)",
+  "window": "2020-01-01 to 2026-11-26 (7-year full cycle, 155 liquid industry ETF index representatives, T-1 close signal -> T open execution, 20bp round-trip)",
   "portfolio_structure": "4 staggered sub-tranches (5 trading days apart), unbiased mean across all 5 starting-day phases",
+  "in_sample_warning": "以下全周期指标使用的参数是在 2020–2026 全样本上多轮迭代得到的（属于样本内），且标的池来自 2026-11-26 快照（存在幸存者偏差）。样本外结果见 data/walk_forward.json。",
   "parameters": {
+    "spec_version": "1.0.0",
+    "top_k": 3,
     "crowding_ceiling_pct": 80.0,
     "target_market_vol_pct": 15.0,
     "single_atr14_cap_pct": 2.5,
@@ -9,21 +12,21 @@
   },
   "benchmark_hs300_cum_return_pct": 8.23,
   "strategy": {
-    "sharpe": 1.06,
-    "sortino": 1.61,
-    "calmar": 0.56,
-    "mdd_pct": -21.39,
-    "cum_return_pct": 107.65,
-    "cagr_pct": 11.61,
-    "excess_vs_hs300_pp": 99.42,
+    "sharpe": 1.0,
+    "sortino": 1.52,
+    "calmar": 0.48,
+    "mdd_pct": -22.9,
+    "cum_return_pct": 102.23,
+    "cagr_pct": 10.74,
+    "excess_vs_hs300_pp": 94.0,
     "2025_mean": {
-      "ret_pct": 47.5,
-      "sharpe": 2.73
+      "ret_pct": 46.24,
+      "sharpe": 2.67
     },
     "2026_mean": {
-      "ret_pct": 9.42,
-      "sharpe": 0.94,
-      "excess_vs_hs300_pp": 23.92
+      "ret_pct": 9.1,
+      "sharpe": 0.92,
+      "excess_vs_hs300_pp": 23.59
     }
   },
   "yearly_mean": {
@@ -52,27 +55,34 @@
       "excess_vs_hs300_pp": 2.13
     },
     "2024": {
-      "ret_pct": 0.88,
-      "sharpe": 0.16,
-      "mdd_pct": -5.47,
-      "excess_vs_hs300_pp": -17.52
+      "ret_pct": -0.52,
+      "sharpe": -0.1,
+      "mdd_pct": -5.13,
+      "excess_vs_hs300_pp": -18.91
     },
     "2025": {
-      "ret_pct": 47.5,
-      "sharpe": 2.73,
-      "mdd_pct": -6.93,
-      "excess_vs_hs300_pp": 26.01
+      "ret_pct": 46.24,
+      "sharpe": 2.67,
+      "mdd_pct": -7.31,
+      "excess_vs_hs300_pp": 24.75
     },
     "2026": {
-      "ret_pct": 9.42,
-      "sharpe": 0.94,
+      "ret_pct": 9.1,
+      "sharpe": 0.92,
       "mdd_pct": -5.99,
-      "excess_vs_hs300_pp": 23.92
+      "excess_vs_hs300_pp": 23.59
     }
+  },
+  "data_integrity": {
+    "bars_dir": "/Users/spike7/Desktop/Antigravity_三主线工作区/03_ETF策略线/06_短线ETF量化与八智能体协同Agent独立版/.cache/bars_2019_2026",
+    "codes_checked": 156,
+    "gaps": {},
+    "ok": true
   },
   "causality_and_debiased_audit": {
     "prefix_truncation_max_nav_diff": 0.0,
-    "signal_to_execution": "Strictly T-1 close -> T 09:30 open (0.000000000000 future leakage)",
+    "prefix_truncation_scope": "只证明信号计算不读取未来 K 线；不能证明没有参数过拟合或标的池幸存者偏差。",
+    "signal_to_execution": "T-1 close signal -> T open execution",
     "dynamic_all_etf_pit_verification": {
       "window": "2023-07-03 to 2026-11-26",
       "total_etfs_scanned_dynamically": 799,

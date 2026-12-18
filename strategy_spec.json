@@ -1,0 +1,58 @@
+{
+  "spec_version": "1.0.0",
+  "description": "唯一权威规则源（Single Source of Truth）。回测 reproduce_backtest_7yr.py / walk_forward.py 与 Python 裁决模块 agents/verdict.py 均从此文件读取参数；文字说明见 strategy_spec.md。",
+  "backtest": {
+    "universe_min_turnover_20d_rmb": 10000000,
+    "rebalance_days": 20,
+    "tranches": 4,
+    "tranche_gap_days": 5,
+    "phases": 5,
+    "fee_one_way": 0.001,
+    "top_k": 3,
+    "one_per_industry_group": true,
+    "crowd_ceiling_pct": 80.0,
+    "market_gate": "HS300 > MA60 OR 行业 MA20 广度 >= 50%",
+    "breadth_gate": 0.5,
+    "score_weights": {"clenow": 0.45, "rrg": 0.40, "vol_health": 0.15},
+    "target_market_vol": 0.15,
+    "min_vol_scale": 0.40,
+    "single_atr_cap": 0.025,
+    "drawdown_throttle_trigger": -0.08,
+    "drawdown_throttle_scale": 0.60,
+    "half_profit_lock_ret": 0.12,
+    "stop_rule": "连续 2 日收盘 < MA20 且 MA20 较 5 日前下行 -> 次日开盘清仓",
+    "rebalance_rule": "每 20 交易日到期全部卖出后按当日排名重新买入（同一标的也重新计费，偏保守）",
+    "idle_cash_yield": 0.018
+  },
+  "committee": {
+    "severe_min_weight_pct": 5.0,
+    "caution_ma20_min_weight_pct": 8.0,
+    "deducted_loss_min_weight_pct": 5.0,
+    "heavy_leader_weight_pct": 10.0,
+    "atr_caution_pct": 2.5,
+    "half_trigger_min_cautions": 2,
+    "half_trigger_broken_share": 0.5,
+    "tiers": {"veto": 0.0, "half": 0.5, "full": 1.0},
+    "divergence_rule_mode": "decision",
+    "divergence_rule_mode_note": "decision=龙头破 MA20/ATR 提示参与降仓；info=只提示不改仓位。2026-12-18 回测（research/REPORT_committee_rules.md）训练/测试期夏普均提升，保留 decision。",
+    "rule_validation_status": {
+      "quant_gate": "已回测（walk-forward）",
+      "leader_ma20_divergence_half": "已回测：夏普 1.00→1.09，回撤 -22.9%→-19.5%，保留",
+      "atr_caution": "已回测（随上条一起），保留",
+      "announcement_severe_veto": "未回测：缺匿名化历史公告库；靠 eval/ 离线评测",
+      "deducted_loss_caution": "未回测：缺历史时点财报快照",
+      "divergence_veto_instead_of_half": "待验证假设：回测更好(1.18)但属事后选择，进入前瞻 A/B",
+      "weak_market_heavy_leader_subrule": "待验证假设：事件区分力弱"
+    }
+  },
+  "announcement_risk": {
+    "labels": ["severe", "caution", "neutral", "positive"],
+    "guardrails": {
+      "llm_can_escalate": true,
+      "rule_severe_floor": "caution",
+      "single_agent_can_deescalate": false,
+      "debate_can_deescalate_caution": true
+    }
+  },
+  "live_sim_legacy_note": "data/short_ledger.json 的「每日补 ¥1 万 · Top2 · 四维≥70 · 拥挤度≤85%」为 2026-11-27 开舱时的旧版规则 v0，保持冻结以免污染前瞻记录；差异见 strategy_spec.md §4。"
+}

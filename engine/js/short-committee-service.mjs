@@ -94,6 +94,7 @@ async function collectLeaderEvidence(holding, paths) {
   let cleaned_event_evidence_id = null;
   const risk_announcements = [];
   const catalyst_announcements = [];
+  const announcements_45d = [];
 
   try {
     const evCtx = await collectEventContext({ symbol, lookback_days: 45 }, { query: queryResearch, evidenceDir: paths.evidenceDir });
@@ -101,10 +102,13 @@ async function collectLeaderEvidence(holding, paths) {
     if (event_evidence_id) {
       const cleaned = cleanNewsEvidence({ symbol, company: holding?.name || '', evidence_id: event_evidence_id }, { evidenceDir: paths.evidenceDir });
       cleaned_event_evidence_id = cleaned?.evidence_id || null;
-      const items = cleaned?.sample || evCtx?.announcements?.sample || [];
-      for (const item of items.slice(0, 20)) {
+      // BUGFIX(2026-12-18): 旧代码读取不存在的 `cleaned.sample` / `evCtx.announcements.sample`，
+      // 导致 risk_flags 恒为空、公告风险一票否决从未生效。cleanNews 返回 `items`，collectEventContext 返回 `events`。
+      const items = cleaned?.items || evCtx?.events || [];
+      for (const item of items.slice(0, 30)) {
         const title = String(item?.title || '');
-        const date = String(item?.date || item?.publish_date || '').slice(0, 10);
+        const date = String(item?.published_at || item?.date || item?.publish_date || '').slice(0, 10);
+        announcements_45d.push({ date, title, kind: item?.kind || '', url: item?.canonical_url || item?.url || '' });
         if (NEGATIVE_EVENT_RE.test(title)) {
           risk_announcements.push({ date, title });
         } else if (POSITIVE_EVENT_RE.test(title)) {
@@ -172,6 +176,8 @@ async function collectLeaderEvidence(holding, paths) {
     recent_45d_signals: {
       risk_flags: risk_announcements.slice(0, 5),
       positive_catalysts: catalyst_announcements.slice(0, 5),
+      // 完整公告目录交给 Python 端公告风险智能体（rule / single / debate）定性
+      announcements: announcements_45d,
     },
   };
 }

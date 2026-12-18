@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-12-18T15:39:42",
+  "llm": "未配置（离线模式）",
+  "datasets": {
+    "real_announcements": {
+      "n": 0,
+      "reference": "pending_review",
+      "runs": []
+    },
+    "challenge_synthetic": {
+      "n": 30,
+      "reference": "designed_gold",
+      "runs": [
+        {
+          "engine": "rule",
+          "guarded": true,
+          "metrics": {
+            "n": 30,
+            "accuracy": 0.233,
+            "macro_f1": 0.267,
+            "risk_support": 19,
+            "risk_recall": 0.368,
+            "miss_rate": 0.632,
+            "severe_support": 10,
+            "severe_recall": 0.2,
+            "false_alarm_rate": 0.545,
+            "false_veto_rate": 0.091
+          },
+          "fallback_count": 0,
+          "guardrail_triggers": 0,
+          "cost": {
+            "calls": 0,
+            "cached_calls": 0,
+            "failed_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "live_latency_ms_total": 0,
+            "wall_s": 0.0,
+            "tokens_per_item": 0.0
+          },
+          "errors": [
+            {
+              "id": "ch03",
+              "title": "示例电子:2026年年度业绩预亏公告",
+              "gold": "severe",
+              "pred": "caution",
+              "rule": "caution",
+              "trap": "典型重大风险",
+              "guardrail": null
+            },
+            {
+              "id": "ch04",
+              "title": "示例电子:关于控股股东拟减持公司股份不超过3%的预披露公告",
+              "gold": "severe",
+              "pred": "caution",
+              "rule": "caution",
+              "trap": "大比例减持",
+              "guardrail": null
+            },
+            {
+              "id": "ch05",
+              "title": "示例半导体:关于终止重大资产重组事项的公告",
+              "gold": "severe",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "规则词表外的重大风险（漏报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch06",
+              "title": "示例半导体:2026年度审计机构出具保留意见审计报告的专项说明",
+              "gold": "severe",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "规则词表外的重大风险（漏报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch07",
+              "title": "示例医药:关于子公司发生安全生产事故的公告",
+              "gold": "severe",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "规则词表外的重大风险（漏报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch08",
+              "title": "示例医药:关于实际控制人被采取留置措施的公告",
+              "gold": "severe",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "规则词表外的重大风险（漏报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch09",
+              "title": "示例新能源:2026年前三季度业绩预告修正公告（向下修正）",
+              "gold": "severe",
+              "pred": "caution",
+              "rule": "caution",
+              "trap": "大幅下修",
+              "guardrail": null
+            },
+            {
+              "id": "ch10",
+              "title": "示例新能源:关于收到上海证券交易所问询函的公告",
+              "gold": "caution",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "词表外温和风险",
+              "guardrail": null
+            },
+            {
+              "id": "ch11",
+              "title": "示例食品:关于收到深圳证券交易所关注函的公告",
+              "gold": "caution",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "词表外温和风险",
+              "guardrail": null
+            },
+            {
+              "id": "ch12",
+              "title": "示例食品:关于副总经理辞职的公告",
+              "gold": "caution",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "词表外温和风险",
+              "guardrail": null
+            },
+            {
+              "id": "ch13",
+              "title": "示例家电:关于首次公开发行限售股上市流通的提示性公告",
+              "gold": "caution",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "解禁换说法（上市流通）",
+              "guardrail": null
+            },
+            {
+              "id": "ch14",
+              "title": "示例家电:股票交易异常波动公告",
+              "gold": "caution",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "词表外温和风险",
+              "guardrail": null
+            },
+            {
+              "id": "ch17",
+              "title": "示例软件:关于立案调查事项结案暨收到中国证监会不予处罚决定书的公告",
+              "gold": "positive",
+              "pred": "severe",
+              "rule": "severe",
+              "trap": "命中“立案/处罚”但实为利空出尽（误报陷阱，护栏会把 LLM 卡在 caution）",
+              "guardrail": null
+            },
+            {
+              "id": "ch18",
+              "title": "示例通信:关于回购注销部分限制性股票减少注册资本暨通知债权人的公告",
+              "gold": "neutral",
+              "pred": "positive",
+              "rule": "positive",
+              "trap": "回购注销≠二级市场回购（误报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch19",
+              "title": "示例通信:关于股东减持计划期限届满暨实施结果的公告",
+              "gold": "neutral",
+              "pred": "caution",
+              "rule": "caution",
+              "trap": "减持完毕（误报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch20",
+              "title": "示例通信:关于控股股东部分股份解除质押的公告",
+              "gold": "neutral",
+              "pred": "caution",
+              "rule": "caution",
+              "trap": "解除质押（误报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch21",
+              "title": "示例证券:关于子公司诉讼事项撤诉的公告",
+              "gold": "neutral",
+              "pred": "caution",
+              "rule": "caution",
+              "trap": "诉讼撤诉（误报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch22",
+              "title": "示例证券:关于计提资产减值准备转回的公告",
+              "gold": "neutral",
+              "pred": "caution",
+              "rule": "caution",
+              "trap": "减值转回（误报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch23",
+              "title": "示例证券:关于风险提示公告的更正公告",
+              "gold": "neutral",
+              "pred": "caution",
+              "rule": "caution",
+              "trap": "更正类程序公告",
+              "guardrail": null
+            },
+            {
+              "id": "ch26",
+              "title": "示例汽车:关于签订日常经营重大合同的公告",
+              "gold": "positive",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "词表外利好",
+              "guardrail": null
+            },
+            {
+              "id": "ch27",
+              "title": "示例军工:关于突破性进展传闻的澄清公告",
+              "gold": "caution",
+              "pred": "positive",
+              "rule": "positive",
+              "trap": "命中“突破”但实为澄清（误报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch28",
+              "title": "示例军工:关于预中标结果被取消的公告",
+              "gold": "caution",
+              "pred": "positive",
+              "rule": "positive",
+              "trap": "命中“中标”但为负面（误报陷阱）",
+              "guardrail": null
+            },
+            {
+              "id": "ch29",
+              "title": "示例军工:关于对外担保逾期的公告",
+              "gold": "severe",
+              "pred": "neutral",
+              "rule": "neutral",
+              "trap": "词表外重大风险（漏报陷阱）",
+              "guardrail": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

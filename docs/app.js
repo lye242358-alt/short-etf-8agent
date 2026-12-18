@@ -162,7 +162,7 @@
       cls: '',
       speaker: 'Phase 3 · 五位领域智能体并发立论',
       text: claims
-        .map((c) => `• **${c.agent_name}** [立场:${c.stance} / 置信度:${Math.round((c.confidence || 0.8) * 100)}%]：${c.claim.slice(0, 88)}…`)
+        .map((c) => `• **${c.agent_name}** [${c.engine || 'rule'} · 立场:${c.stance}${c.evidence_coverage != null ? ` · 证据覆盖:${Math.round(c.evidence_coverage * 100)}%` : ''}]：${c.claim.slice(0, 88)}…`)
         .join('\n'),
     });
 
@@ -269,7 +269,7 @@
       appendChatMsg({
         cls: 'msg-verdict',
         speaker: '主控规划与裁决智能体 (夏普风险预算协同)',
-        text: `**七年全周期实证与零未来函数审计（2020–2026）**：严格按 T-1 收盘信号、次日 09:30 开盘成交计双边 20bp 成本（4份阶梯遍历5相位无偏均值），七年夏普比率达 **${st.sharpe ?? 1.06}**（索提诺 **${st.sortino ?? 1.61}**），累计收益 **+${st.cum_return_pct ?? 107.65}%**（年化 **+${st.cagr_pct ?? 11.61}%**，同期沪深300仅 +${state.backtest?.benchmark_hs300_cum_return_pct ?? 8.23}%），最大回撤 **${st.mdd_pct ?? -21.39}%**（2025年 **+${st['2025_mean']?.ret_pct ?? 47.5}%** / 夏普 **${st['2025_mean']?.sharpe ?? 2.73}**；2026弱市样本外 **+${st['2026_mean']?.ret_pct ?? 9.42}%** / 夏普 **${st['2026_mean']?.sharpe ?? 0.94}**）。核心机制：① **拥挤度 ≤80%** 防沸腾追顶；② **15% 市场目标波动率 × 2.5% 单标日 ATR14% 风险预算**；③ 八智能体仅在实盘前瞻按 Point-in-Time 穿透重仓破 MA20 与扣非亏损降半仓（前缀截断未来函数误差 **0.000000**）；④ 空余防守资金自动挂靠 **${sampleSz.cash_sweep_target || '511360 短融ETF / 同大厂货基C'}**。`,
+        text: `**回测口径与局限**：全周期 2020–2026 夏普 **${st.sharpe ?? '—'}**（累计 +${st.cum_return_pct ?? '—'}%，最大回撤 ${st.mdd_pct ?? '—'}%）——注意这是**样本内**数字，参数在全样本上迭代过。Walk-forward：只用 2020–2023 选参，2024–2026 样本外夏普 **${state.walkForward?.out_of_sample?.test?.sharpe ?? '—'}**（网格中位数 ${state.walkForward?.robustness?.test_sharpe_median ?? '—'}，训练/测试夏普秩相关 ${state.walkForward?.robustness?.train_test_sharpe_spearman ?? '—'}，说明收益主要来自策略结构与 2025 年行情，而非精调参数）。前缀截断检验只证明信号不读未来 K 线，不能排除标的池幸存者偏差。LLM 层未进入回测（避免预训练语料前视），其价值由 eval/ 离线评测衡量。空余资金挂靠 **${sampleSz.cash_sweep_target || '511360 短融ETF / 同大厂货基C'}**。`,
       });
     } else if (/持仓|模拟舱|止损|账户/.test(qText)) {
       const p = wb.short_portfolio;
@@ -561,8 +561,8 @@
             <div class="kpi-val ${clsDelta(p.total_pnl)}">¥${money(p.total_equity)} <span style="font-size:13px;">(${pctSigned(p.return_pct)})</span></div>
             <div class="kpi-sub">${esc(stepLabel)}</div>
           ` : `
-            <div class="kpi-val up">+107.65% <span style="font-size:13px;">(7年夏普 1.06)</span></div>
-            <div class="kpi-sub">波动率风险预算×货基挂靠全相位复算</div>
+            <div class="kpi-val up">+${state.backtest?.strategy?.cum_return_pct ?? '—'}% <span style="font-size:13px;">(全周期样本内夏普 ${state.backtest?.strategy?.sharpe ?? '—'})</span></div>
+            <div class="kpi-sub">样本外（2024–2026）夏普 ${state.walkForward?.out_of_sample?.test?.sharpe ?? '—'}</div>
           `}
         </div>
 
@@ -670,7 +670,7 @@
               <span class="muted" style="font-weight:600;">一键派工体验：</span>
               <button class="btn small quick-ask" data-q="派八个智能体评估 ${esc(t.etf_code)} ${esc(t.etf_name)} 现在能不能买？">评估 ${esc(t.etf_name)}</button>
               <button class="btn small quick-ask" data-q="为什么风控反证官对 ${esc(t.etf_name)} 提出分歧或降仓质询？">查看风控反证质询</button>
-              <button class="btn small quick-ask" data-q="策略七年夏普 1.06 是如何实现的？是否存在未来函数？今日波动率预算多少？">七年夏普1.06与零未来函数</button>
+              <button class="btn small quick-ask" data-q="回测夏普是怎么算的？样本外表现如何？有哪些局限？">回测口径与样本外</button>
               <button class="btn small quick-ask" data-q="汇总今天所有单标的过线的行业 ETF 机会">今日过线行业汇总</button>
               <button class="btn small quick-ask" data-q="检查当前短线模拟舱持仓盈亏与止损预警">检查模拟舱持仓风控</button>
             </div>
@@ -725,7 +725,7 @@
           </div>
           <div style="margin-top:4px;">${esc(verdict.rationale)}</div>
           <div class="muted" style="margin-top:4px;">
-            <strong>波段铁律：</strong>硬止损生命线 <strong>MA20 = ${esc(q.ma20 ?? '—')}</strong>（连破 2 日且斜率转负无条件退出；浮盈 <strong>+12%</strong> 卖半锁利；满 20 日仍居 Top5 强免换续持省 20bp）｜选入原因：${esc(t.selection_reason)}
+            <strong>波段铁律：</strong>硬止损生命线 <strong>MA20 = ${esc(q.ma20 ?? '—')}</strong>（连破 2 日且斜率转负无条件退出；浮盈 <strong>+12%</strong> 卖半锁利；满 20 日到期按当日排名重新选择）｜选入原因：${esc(t.selection_reason)}
           </div>
         </div>
 
@@ -1311,17 +1311,30 @@
 
     const cards = [
       {
-        tag: '2020–2026 七年全周期',
-        badge: `夏普 ${st.sharpe ?? 1.06} · 索提诺 ${st.sortino ?? 1.61}`,
+        tag: '2020–2026 全周期（样本内）',
+        badge: `夏普 ${st.sharpe ?? '—'} · 索提诺 ${st.sortino ?? '—'}`,
         title: '四份阶梯滚仓 × 15%波动率预算 × 空槽货基挂靠',
         metric1Label: '七年累计收益 (年化)',
         metric1Val: `+${st.cum_return_pct ?? 107.65}% (+${st.cagr_pct ?? 11.61}%)`,
-        metric1W: Math.min(100, Math.max(8, ((Number(st.cum_return_pct) || 107.65) / 125) * 100)),
+        metric1W: Math.min(100, Math.max(8, ((Number(st.cum_return_pct) || 0) / 125) * 100)),
         metric2Label: '全周期最大回撤 (MDD)',
         metric2Val: `${st.mdd_pct ?? -21.39}%`,
         metric2W: Math.min(100, Math.max(8, (Math.abs(Number(st.mdd_pct) || 21.39) / 40) * 100)),
         foot: `相对沪深300累计超额 +${st.excess_vs_hs300_pp ?? 99.42}pp · 卡玛比率 ${st.calmar ?? 0.56}`,
         hi: true,
+      },
+      {
+        tag: 'Walk-forward 样本外',
+        badge: `样本外夏普 ${state.walkForward?.out_of_sample?.test?.sharpe ?? '—'}`,
+        title: `仅用 2020–2023 选参 → ${state.walkForward?.test_window ?? '2024–2026'} 一次性验证`,
+        metric1Label: '测试期累计收益（沪深300）',
+        metric1Val: `+${state.walkForward?.out_of_sample?.test?.cum_return_pct ?? '—'}% (${state.walkForward?.out_of_sample?.test?.benchmark_hs300_pct ?? '—'}%)`,
+        metric1W: Math.min(100, Math.max(8, ((Number(state.walkForward?.out_of_sample?.test?.cum_return_pct) || 0) / 80) * 100)),
+        metric2Label: '测试期最大回撤',
+        metric2Val: `${state.walkForward?.out_of_sample?.test?.mdd_pct ?? '—'}%`,
+        metric2W: Math.min(100, Math.max(8, (Math.abs(Number(state.walkForward?.out_of_sample?.test?.mdd_pct) || 0) / 40) * 100)),
+        foot: `${state.walkForward?.grid_size ?? 81} 组参数测试期夏普 ${state.walkForward?.robustness?.test_sharpe_min ?? '—'}–${state.walkForward?.robustness?.test_sharpe_max ?? '—'}；训练/测试秩相关 ${state.walkForward?.robustness?.train_test_sharpe_spearman ?? '—'}`,
+        hi: false,
       },
       {
         tag: '2025 趋势主升期',
@@ -1337,10 +1350,10 @@
         hi: false,
       },
       {
-        tag: '2026 弱市样本外',
+        tag: '2026 年内（参数也在此区间调过，非样本外）',
         badge: `夏普 ${st['2026_mean']?.sharpe ?? 0.94}`,
         title: '弱分化行情 ATR 降仓与 L1 双开关防守实证',
-        metric1Label: '2026 样本外无偏均值',
+        metric1Label: '2026 年内均值',
         metric1Val: `+${st['2026_mean']?.ret_pct ?? 9.42}%`,
         metric1W: Math.min(100, Math.max(8, ((Number(st['2026_mean']?.ret_pct) || 9.42) / 30) * 100)),
         metric2Label: '2026 年内最大回撤',
@@ -1350,16 +1363,16 @@
         hi: false,
       },
       {
-        tag: '零未来函数与去偏差审计',
+        tag: '全量动态池检验（2023.07+）',
         badge: `动态池夏普 ${dyn.sharpe ?? 1.23}`,
-        title: `${dyn.total_etfs_scanned_dynamically ?? 799}只全量行业ETF逐日动态扫描（零静态筛选）`,
+        title: `${dyn.total_etfs_scanned_dynamically ?? 799}只行业ETF按当日成交额动态选代表（仅覆盖 2023.07 之后）`,
         metric1Label: '2023.07–2026.11 动态池累计',
         metric1Val: `+${dyn.cum_return_pct ?? 53.12}% (索提诺 ${dyn.sortino ?? 2.06})`,
         metric1W: Math.min(100, Math.max(8, ((Number(dyn.cum_return_pct) || 53.12) / 70) * 100)),
         metric2Label: '全量动态池最大回撤',
         metric2Val: `${dyn.mdd_pct ?? -11.17}%`,
         metric2W: Math.min(100, Math.max(8, (Math.abs(Number(dyn.mdd_pct) || 11.17) / 40) * 100)),
-        foot: `前缀截断未来函数误差 ${(Number(ca.prefix_truncation_max_nav_diff) || 0).toFixed(6)}（严格 T-1 收盘 → T 开盘）`,
+        foot: `前缀截断检验通过：信号不读取未来 K 线（不代表没有过拟合）`,
         hi: false,
       },
     ];
@@ -1369,9 +1382,9 @@
         <div class="row-between">
           <div>
             <div class="eyebrow">2020-01-01 至 2026-11-26 · 严格 T-1 收盘信号 → 次日开盘成交 · 双边 20bp 成本 · 5 起始相位无偏均值</div>
-            <h2>七年全周期夏普比率与零未来函数审计实证（同期沪深300累计 +${esc(bt.benchmark_hs300_cum_return_pct)}%）</h2>
+            <h2>回测实证：全周期（样本内）+ Walk-forward 样本外（同期沪深300累计 +${esc(bt.benchmark_hs300_cum_return_pct)}%）</h2>
           </div>
-          <span class="pill ok">七年夏普 ${esc(st.sharpe)} · 累计 +${esc(st.cum_return_pct)}% · 超额 +${esc(st.excess_vs_hs300_pp)}pp</span>
+          <span class="pill ok">样本内夏普 ${esc(st.sharpe)} · 样本外夏普 ${esc(state.walkForward?.out_of_sample?.test?.sharpe ?? '—')}</span>
         </div>
         <div class="pos-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:10px;">
           ${cards.map((c) => `
@@ -1418,7 +1431,7 @@
             </table>
           </div>` : ''}
         <div class="banner warn" style="margin-top:12px;margin-bottom:0;">
-          <strong>零未来函数与 Point-in-Time 取证边界：</strong>① 全部量价、拥挤度（仅回看过去250日）、广度与波动率预算均严格在 <code>T-1</code> 收盘锁定、<code>T</code> 日 09:30 开盘价撮合（删除未来 K 线前缀截断净值误差恒为 <code>0.000000</code>）；② 八智能体成分股财报与公告穿透严格仅在实盘前瞻模拟盘中按当日已披露数据实时执行，绝不对 2020–2025 历史文本做大模型事后回测，彻底杜绝预训练语料记忆泄漏。
+          <strong>口径与局限：</strong>① 信号在 <code>T-1</code> 收盘锁定、<code>T</code> 日开盘价成交，前缀截断检验证明不读取未来 K 线；② 全周期参数在全样本上迭代过（样本内），标的池来自 2026-11 快照（含幸存者偏差），请以 walk-forward 样本外结果为准；③ LLM 层不进入历史回测（避免预训练语料前视），其价值由公告风险离线评测与前瞻模拟盘衡量。
         </div>
       </div>`;
   }
@@ -2041,11 +2054,13 @@
   async function boot() {
     applyTheme(state.theme);
     try {
-      const [idxResp, btResp] = await Promise.all([
+      const [idxResp, btResp, wfResp] = await Promise.all([
         fetch(`./data/index.json?t=${Date.now()}`),
         fetch(`./data/backtest_7yr.json?t=${Date.now()}`),
+        fetch(`./data/walk_forward.json?t=${Date.now()}`).catch(() => ({ ok: false })),
       ]);
       if (btResp.ok) state.backtest = await btResp.json();
+      if (wfResp.ok) state.walkForward = await wfResp.json();
       if (idxResp.ok) {
         state.index = await idxResp.json();
         const first = state.index?.snapshots?.[0]?.file;

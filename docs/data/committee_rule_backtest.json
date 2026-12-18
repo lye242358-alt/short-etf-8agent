@@ -1,0 +1,170 @@
+{
+  "question": "委员会『重仓龙头跌破 MA20 → 降半仓』规则是否提升风险调整后收益？",
+  "pre_registered_criterion": "训练期(2020–2023)与测试期(2024–2026)夏普都不低于基线才保留在决策层",
+  "decision": "KEEP_IN_DECISION_LAYER",
+  "holdings_availability_lag_days": 30,
+  "data": {
+    "etfs_with_holdings": 153,
+    "etfs_total": 155,
+    "constituent_stocks": 351
+  },
+  "variants": {
+    "baseline_quant_only": {
+      "full": {
+        "sharpe": 1.0,
+        "sortino": 1.52,
+        "cum_return_pct": 102.23,
+        "cagr_pct": 10.74,
+        "mdd_pct": -22.9,
+        "excess_vs_hs300_pp": 94.0,
+        "benchmark_hs300_pct": 8.23
+      },
+      "train": {
+        "sharpe": 0.64,
+        "sortino": 0.89,
+        "cum_return_pct": 27.51,
+        "cagr_pct": 6.23,
+        "mdd_pct": -17.73,
+        "excess_vs_hs300_pp": 39.52,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.49,
+        "sortino": 2.51,
+        "cum_return_pct": 60.66,
+        "cagr_pct": 17.77,
+        "mdd_pct": -9.85,
+        "excess_vs_hs300_pp": 35.89,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    "live_rule_half": {
+      "full": {
+        "sharpe": 1.09,
+        "sortino": 1.68,
+        "cum_return_pct": 103.42,
+        "cagr_pct": 10.84,
+        "mdd_pct": -19.54,
+        "excess_vs_hs300_pp": 95.19,
+        "benchmark_hs300_pct": 8.23
+      },
+      "train": {
+        "sharpe": 0.74,
+        "sortino": 1.06,
+        "cum_return_pct": 30.23,
+        "cagr_pct": 6.8,
+        "mdd_pct": -15.03,
+        "excess_vs_hs300_pp": 42.23,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.55,
+        "sortino": 2.68,
+        "cum_return_pct": 58.16,
+        "cagr_pct": 17.15,
+        "mdd_pct": -8.94,
+        "excess_vs_hs300_pp": 33.39,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    "divergence_only_half": {
+      "full": {
+        "sharpe": 1.04,
+        "sortino": 1.6,
+        "cum_return_pct": 103.01,
+        "cagr_pct": 10.8,
+        "mdd_pct": -20.5,
+        "excess_vs_hs300_pp": 94.78,
+        "benchmark_hs300_pct": 8.23
+      },
+      "train": {
+        "sharpe": 0.68,
+        "sortino": 0.96,
+        "cum_return_pct": 28.51,
+        "cagr_pct": 6.44,
+        "mdd_pct": -15.89,
+        "excess_vs_hs300_pp": 40.51,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.54,
+        "sortino": 2.64,
+        "cum_return_pct": 60.06,
+        "cagr_pct": 17.63,
+        "mdd_pct": -9.31,
+        "excess_vs_hs300_pp": 35.29,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    "live_rule_veto": {
+      "full": {
+        "sharpe": 1.18,
+        "sortino": 1.85,
+        "cum_return_pct": 103.24,
+        "cagr_pct": 10.84,
+        "mdd_pct": -16.26,
+        "excess_vs_hs300_pp": 95.01,
+        "benchmark_hs300_pct": 8.23
+      },
+      "train": {
+        "sharpe": 0.85,
+        "sortino": 1.24,
+        "cum_return_pct": 32.27,
+        "cagr_pct": 7.22,
+        "mdd_pct": -12.39,
+        "excess_vs_hs300_pp": 44.27,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.61,
+        "sortino": 2.82,
+        "cum_return_pct": 55.49,
+        "cagr_pct": 16.47,
+        "mdd_pct": -8.14,
+        "excess_vs_hs300_pp": 30.71,
+        "benchmark_hs300_pct": 24.77
+      }
+    }
+  },
+  "event_study_fwd20": {
+    "entries_total": 3026,
+    "coverage": 0.963,
+    "flagged_half": {
+      "n": 694,
+      "mean_fwd20_pct": 0.63,
+      "win_rate": 0.437
+    },
+    "not_flagged": {
+      "n": 2201,
+      "mean_fwd20_pct": 2.89,
+      "win_rate": 0.547
+    },
+    "not_covered": {
+      "n": 113,
+      "mean_fwd20_pct": 3.44,
+      "win_rate": 0.619
+    },
+    "by_reason": {
+      "提示≥2": {
+        "n": 505,
+        "mean_fwd20_pct": 0.54,
+        "win_rate": 0.436
+      },
+      "弱市+头号龙头破位": {
+        "n": 164,
+        "mean_fwd20_pct": 2.55,
+        "win_rate": 0.494
+      },
+      "破位权重≥50%": {
+        "n": 373,
+        "mean_fwd20_pct": -0.31,
+        "win_rate": 0.383
+      }
+    }
+  },
+  "not_tested": [
+    "扣非亏损降仓（缺少历史时点财报快照）",
+    "公告风险否决（需匿名化历史公告库，见路线图）"
+  ],
+  "runtime_s": 503.2
+}

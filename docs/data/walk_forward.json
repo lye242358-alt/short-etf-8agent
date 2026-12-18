@@ -1,0 +1,2204 @@
+{
+  "method": "walk-forward: 训练期网格选参 -> 测试期一次性验证（4 份阶梯 × 5 相位均值，T-1 信号 T 开盘成交，单边 10bp）",
+  "train_window": "2020-01-02 ~ 2023-12-29",
+  "test_window": "2024-01-02 ~ 2026-11-26",
+  "grid": {
+    "crowd_ceiling_pct": [
+      70.0,
+      80.0,
+      90.0
+    ],
+    "target_market_vol": [
+      0.12,
+      0.15,
+      0.18
+    ],
+    "single_atr_cap": [
+      0.02,
+      0.025,
+      0.03
+    ],
+    "top_k": [
+      2,
+      3,
+      4
+    ]
+  },
+  "grid_size": 81,
+  "selection_rule": "训练期 5 相位平均夏普最高（并列时回撤更小者）",
+  "out_of_sample": {
+    "selected_params": {
+      "crowd_ceiling_pct": 70.0,
+      "target_market_vol": 0.18,
+      "single_atr_cap": 0.02,
+      "top_k": 2
+    },
+    "train": {
+      "sharpe": 0.78,
+      "sortino": 1.13,
+      "cum_return_pct": 33.98,
+      "cagr_pct": 7.55,
+      "mdd_pct": -16.23,
+      "excess_vs_hs300_pp": 45.98,
+      "benchmark_hs300_pct": -12.0
+    },
+    "test": {
+      "sharpe": 1.44,
+      "sortino": 2.4,
+      "cum_return_pct": 55.35,
+      "cagr_pct": 16.43,
+      "mdd_pct": -11.22,
+      "excess_vs_hs300_pp": 30.58,
+      "benchmark_hs300_pct": 24.77
+    }
+  },
+  "reference_spec_params_in_sample_tuned": {
+    "params": {
+      "crowd_ceiling_pct": 80.0,
+      "target_market_vol": 0.15,
+      "single_atr_cap": 0.025,
+      "top_k": 3
+    },
+    "train": {
+      "sharpe": 0.64,
+      "sortino": 0.89,
+      "cum_return_pct": 27.51,
+      "cagr_pct": 6.23,
+      "mdd_pct": -17.73,
+      "excess_vs_hs300_pp": 39.52,
+      "benchmark_hs300_pct": -12.0
+    },
+    "test": {
+      "sharpe": 1.49,
+      "sortino": 2.51,
+      "cum_return_pct": 60.66,
+      "cagr_pct": 17.77,
+      "mdd_pct": -9.85,
+      "excess_vs_hs300_pp": 35.89,
+      "benchmark_hs300_pct": 24.77
+    }
+  },
+  "robustness": {
+    "test_sharpe_min": 1.21,
+    "test_sharpe_median": 1.46,
+    "test_sharpe_max": 1.74,
+    "share_of_grid_with_test_sharpe_gt_0": 1.0,
+    "train_test_sharpe_spearman": 0.041,
+    "selected_test_sharpe_rank_in_grid": 46
+  },
+  "limitations": [
+    "标的池来自 2026-11-26 的 review.json 快照，含幸存者/事后选样偏差；799 只动态池检验只覆盖 2023-07 之后。",
+    "只对 4 个参数做网格；打分权重、止盈阈值、调仓周期等结构性选择仍是在全样本上形成的，样本外结果偏乐观。",
+    "测试期约 2.9 年且包含 2025 年单边上涨行情，统计置信度有限。",
+    "八智能体/LLM 层未进入回测（避免 LLM 预训练语料造成的前视偏差），其价值由 eval/ 离线评测与前瞻模拟盘单独衡量。"
+  ],
+  "all_grid_results": [
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.02,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.73,
+        "sortino": 1.03,
+        "cum_return_pct": 24.64,
+        "cagr_pct": 5.65,
+        "mdd_pct": -13.47,
+        "excess_vs_hs300_pp": 36.64,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.7,
+        "sortino": 3.1,
+        "cum_return_pct": 54.5,
+        "cagr_pct": 16.23,
+        "mdd_pct": -7.88,
+        "excess_vs_hs300_pp": 29.73,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.02,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.69,
+        "sortino": 0.97,
+        "cum_return_pct": 22.13,
+        "cagr_pct": 5.11,
+        "mdd_pct": -13.11,
+        "excess_vs_hs300_pp": 34.13,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.74,
+        "sortino": 3.1,
+        "cum_return_pct": 52.19,
+        "cagr_pct": 15.62,
+        "mdd_pct": -6.46,
+        "excess_vs_hs300_pp": 27.42,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.02,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.56,
+        "sortino": 0.77,
+        "cum_return_pct": 16.91,
+        "cagr_pct": 3.98,
+        "mdd_pct": -12.98,
+        "excess_vs_hs300_pp": 28.91,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.68,
+        "sortino": 2.93,
+        "cum_return_pct": 47.93,
+        "cagr_pct": 14.49,
+        "mdd_pct": -6.54,
+        "excess_vs_hs300_pp": 23.16,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.025,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.69,
+        "sortino": 0.96,
+        "cum_return_pct": 27.07,
+        "cagr_pct": 6.14,
+        "mdd_pct": -16.0,
+        "excess_vs_hs300_pp": 39.08,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.7,
+        "sortino": 3.11,
+        "cum_return_pct": 66.88,
+        "cagr_pct": 19.36,
+        "mdd_pct": -9.06,
+        "excess_vs_hs300_pp": 42.1,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.025,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.63,
+        "sortino": 0.88,
+        "cum_return_pct": 23.16,
+        "cagr_pct": 5.32,
+        "mdd_pct": -15.39,
+        "excess_vs_hs300_pp": 35.16,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.71,
+        "sortino": 3.03,
+        "cum_return_pct": 61.67,
+        "cagr_pct": 18.06,
+        "mdd_pct": -7.5,
+        "excess_vs_hs300_pp": 36.9,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.025,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.52,
+        "sortino": 0.71,
+        "cum_return_pct": 17.73,
+        "cagr_pct": 4.15,
+        "mdd_pct": -15.11,
+        "excess_vs_hs300_pp": 29.73,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.65,
+        "sortino": 2.85,
+        "cum_return_pct": 55.96,
+        "cagr_pct": 16.59,
+        "mdd_pct": -7.4,
+        "excess_vs_hs300_pp": 31.19,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.03,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.66,
+        "sortino": 0.92,
+        "cum_return_pct": 28.45,
+        "cagr_pct": 6.41,
+        "mdd_pct": -17.23,
+        "excess_vs_hs300_pp": 40.45,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.66,
+        "sortino": 2.98,
+        "cum_return_pct": 71.73,
+        "cagr_pct": 20.54,
+        "mdd_pct": -9.83,
+        "excess_vs_hs300_pp": 46.96,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.03,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.61,
+        "sortino": 0.85,
+        "cum_return_pct": 24.05,
+        "cagr_pct": 5.49,
+        "mdd_pct": -16.78,
+        "excess_vs_hs300_pp": 36.05,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.66,
+        "sortino": 2.87,
+        "cum_return_pct": 65.17,
+        "cagr_pct": 18.92,
+        "mdd_pct": -8.13,
+        "excess_vs_hs300_pp": 40.4,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.03,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.49,
+        "sortino": 0.68,
+        "cum_return_pct": 17.85,
+        "cagr_pct": 4.16,
+        "mdd_pct": -16.37,
+        "excess_vs_hs300_pp": 29.85,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.59,
+        "sortino": 2.7,
+        "cum_return_pct": 58.7,
+        "cagr_pct": 17.29,
+        "mdd_pct": -8.0,
+        "excess_vs_hs300_pp": 33.93,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.02,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.75,
+        "sortino": 1.08,
+        "cum_return_pct": 30.03,
+        "cagr_pct": 6.76,
+        "mdd_pct": -15.5,
+        "excess_vs_hs300_pp": 42.03,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.54,
+        "sortino": 2.67,
+        "cum_return_pct": 55.41,
+        "cagr_pct": 16.45,
+        "mdd_pct": -9.82,
+        "excess_vs_hs300_pp": 30.64,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.02,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.71,
+        "sortino": 1.0,
+        "cum_return_pct": 26.58,
+        "cagr_pct": 6.04,
+        "mdd_pct": -14.98,
+        "excess_vs_hs300_pp": 38.58,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.57,
+        "sortino": 2.66,
+        "cum_return_pct": 53.24,
+        "cagr_pct": 15.88,
+        "mdd_pct": -8.06,
+        "excess_vs_hs300_pp": 28.47,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.02,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.58,
+        "sortino": 0.8,
+        "cum_return_pct": 20.25,
+        "cagr_pct": 4.7,
+        "mdd_pct": -14.77,
+        "excess_vs_hs300_pp": 32.25,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.51,
+        "sortino": 2.51,
+        "cum_return_pct": 48.89,
+        "cagr_pct": 14.73,
+        "mdd_pct": -8.14,
+        "excess_vs_hs300_pp": 24.12,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.025,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.71,
+        "sortino": 1.01,
+        "cum_return_pct": 33.45,
+        "cagr_pct": 7.43,
+        "mdd_pct": -18.3,
+        "excess_vs_hs300_pp": 45.45,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.55,
+        "sortino": 2.68,
+        "cum_return_pct": 68.43,
+        "cagr_pct": 19.73,
+        "mdd_pct": -11.2,
+        "excess_vs_hs300_pp": 43.66,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.025,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.66,
+        "sortino": 0.93,
+        "cum_return_pct": 28.6,
+        "cagr_pct": 6.44,
+        "mdd_pct": -17.57,
+        "excess_vs_hs300_pp": 40.6,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.55,
+        "sortino": 2.61,
+        "cum_return_pct": 63.33,
+        "cagr_pct": 18.45,
+        "mdd_pct": -9.35,
+        "excess_vs_hs300_pp": 38.56,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.025,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.54,
+        "sortino": 0.74,
+        "cum_return_pct": 21.28,
+        "cagr_pct": 4.91,
+        "mdd_pct": -17.31,
+        "excess_vs_hs300_pp": 33.29,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.48,
+        "sortino": 2.45,
+        "cum_return_pct": 57.34,
+        "cagr_pct": 16.93,
+        "mdd_pct": -9.17,
+        "excess_vs_hs300_pp": 32.57,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.03,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.69,
+        "sortino": 0.98,
+        "cum_return_pct": 35.81,
+        "cagr_pct": 7.87,
+        "mdd_pct": -19.65,
+        "excess_vs_hs300_pp": 47.81,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.51,
+        "sortino": 2.57,
+        "cum_return_pct": 73.73,
+        "cagr_pct": 21.01,
+        "mdd_pct": -12.09,
+        "excess_vs_hs300_pp": 48.96,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.03,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.64,
+        "sortino": 0.9,
+        "cum_return_pct": 30.06,
+        "cagr_pct": 6.72,
+        "mdd_pct": -19.16,
+        "excess_vs_hs300_pp": 42.06,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.49,
+        "sortino": 2.47,
+        "cum_return_pct": 67.16,
+        "cagr_pct": 19.4,
+        "mdd_pct": -10.13,
+        "excess_vs_hs300_pp": 42.39,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.03,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.52,
+        "sortino": 0.73,
+        "cum_return_pct": 22.24,
+        "cagr_pct": 5.11,
+        "mdd_pct": -18.63,
+        "excess_vs_hs300_pp": 34.24,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.42,
+        "sortino": 2.31,
+        "cum_return_pct": 60.19,
+        "cagr_pct": 17.65,
+        "mdd_pct": -9.82,
+        "excess_vs_hs300_pp": 35.41,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.02,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.78,
+        "sortino": 1.13,
+        "cum_return_pct": 33.98,
+        "cagr_pct": 7.55,
+        "mdd_pct": -16.23,
+        "excess_vs_hs300_pp": 45.98,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.44,
+        "sortino": 2.4,
+        "cum_return_pct": 55.35,
+        "cagr_pct": 16.43,
+        "mdd_pct": -11.22,
+        "excess_vs_hs300_pp": 30.58,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.02,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.74,
+        "sortino": 1.05,
+        "cum_return_pct": 30.17,
+        "cagr_pct": 6.77,
+        "mdd_pct": -15.7,
+        "excess_vs_hs300_pp": 42.17,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.46,
+        "sortino": 2.4,
+        "cum_return_pct": 53.37,
+        "cagr_pct": 15.91,
+        "mdd_pct": -9.19,
+        "excess_vs_hs300_pp": 28.59,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.02,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.61,
+        "sortino": 0.85,
+        "cum_return_pct": 23.04,
+        "cagr_pct": 5.3,
+        "mdd_pct": -15.51,
+        "excess_vs_hs300_pp": 35.04,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.4,
+        "sortino": 2.27,
+        "cum_return_pct": 49.0,
+        "cagr_pct": 14.75,
+        "mdd_pct": -9.26,
+        "excess_vs_hs300_pp": 24.23,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.025,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.75,
+        "sortino": 1.07,
+        "cum_return_pct": 38.14,
+        "cagr_pct": 8.35,
+        "mdd_pct": -19.06,
+        "excess_vs_hs300_pp": 50.14,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.45,
+        "sortino": 2.43,
+        "cum_return_pct": 68.74,
+        "cagr_pct": 19.79,
+        "mdd_pct": -12.81,
+        "excess_vs_hs300_pp": 43.97,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.025,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.69,
+        "sortino": 0.98,
+        "cum_return_pct": 32.56,
+        "cagr_pct": 7.24,
+        "mdd_pct": -18.55,
+        "excess_vs_hs300_pp": 44.56,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.45,
+        "sortino": 2.36,
+        "cum_return_pct": 63.86,
+        "cagr_pct": 18.57,
+        "mdd_pct": -10.66,
+        "excess_vs_hs300_pp": 39.09,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.025,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.57,
+        "sortino": 0.8,
+        "cum_return_pct": 24.54,
+        "cagr_pct": 5.6,
+        "mdd_pct": -18.19,
+        "excess_vs_hs300_pp": 36.54,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.38,
+        "sortino": 2.21,
+        "cum_return_pct": 57.64,
+        "cagr_pct": 17.0,
+        "mdd_pct": -10.46,
+        "excess_vs_hs300_pp": 32.87,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.03,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.72,
+        "sortino": 1.03,
+        "cum_return_pct": 40.5,
+        "cagr_pct": 8.78,
+        "mdd_pct": -20.49,
+        "excess_vs_hs300_pp": 52.5,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.42,
+        "sortino": 2.34,
+        "cum_return_pct": 74.71,
+        "cagr_pct": 21.23,
+        "mdd_pct": -13.72,
+        "excess_vs_hs300_pp": 49.94,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.03,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.68,
+        "sortino": 0.96,
+        "cum_return_pct": 34.55,
+        "cagr_pct": 7.61,
+        "mdd_pct": -20.01,
+        "excess_vs_hs300_pp": 46.55,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.39,
+        "sortino": 2.24,
+        "cum_return_pct": 68.0,
+        "cagr_pct": 19.59,
+        "mdd_pct": -11.52,
+        "excess_vs_hs300_pp": 43.23,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 70.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.03,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.56,
+        "sortino": 0.78,
+        "cum_return_pct": 25.74,
+        "cagr_pct": 5.84,
+        "mdd_pct": -19.66,
+        "excess_vs_hs300_pp": 37.74,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.32,
+        "sortino": 2.1,
+        "cum_return_pct": 60.8,
+        "cagr_pct": 17.8,
+        "mdd_pct": -11.23,
+        "excess_vs_hs300_pp": 36.02,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.02,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.71,
+        "sortino": 1.01,
+        "cum_return_pct": 24.09,
+        "cagr_pct": 5.53,
+        "mdd_pct": -13.57,
+        "excess_vs_hs300_pp": 36.09,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.64,
+        "sortino": 2.97,
+        "cum_return_pct": 51.71,
+        "cagr_pct": 15.49,
+        "mdd_pct": -8.03,
+        "excess_vs_hs300_pp": 26.94,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.02,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.66,
+        "sortino": 0.93,
+        "cum_return_pct": 21.16,
+        "cagr_pct": 4.91,
+        "mdd_pct": -13.19,
+        "excess_vs_hs300_pp": 33.16,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.67,
+        "sortino": 2.95,
+        "cum_return_pct": 49.3,
+        "cagr_pct": 14.85,
+        "mdd_pct": -6.84,
+        "excess_vs_hs300_pp": 24.52,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.02,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.56,
+        "sortino": 0.77,
+        "cum_return_pct": 16.94,
+        "cagr_pct": 3.99,
+        "mdd_pct": -13.3,
+        "excess_vs_hs300_pp": 28.94,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.65,
+        "sortino": 2.88,
+        "cum_return_pct": 47.04,
+        "cagr_pct": 14.24,
+        "mdd_pct": -6.77,
+        "excess_vs_hs300_pp": 22.27,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.025,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.66,
+        "sortino": 0.93,
+        "cum_return_pct": 26.11,
+        "cagr_pct": 5.94,
+        "mdd_pct": -16.24,
+        "excess_vs_hs300_pp": 38.11,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.64,
+        "sortino": 2.98,
+        "cum_return_pct": 63.79,
+        "cagr_pct": 18.58,
+        "mdd_pct": -9.33,
+        "excess_vs_hs300_pp": 39.01,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.025,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.6,
+        "sortino": 0.84,
+        "cum_return_pct": 22.1,
+        "cagr_pct": 5.1,
+        "mdd_pct": -15.71,
+        "excess_vs_hs300_pp": 34.1,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.65,
+        "sortino": 2.92,
+        "cum_return_pct": 59.21,
+        "cagr_pct": 17.42,
+        "mdd_pct": -8.03,
+        "excess_vs_hs300_pp": 34.44,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.025,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.51,
+        "sortino": 0.7,
+        "cum_return_pct": 17.54,
+        "cagr_pct": 4.12,
+        "mdd_pct": -15.46,
+        "excess_vs_hs300_pp": 29.55,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.62,
+        "sortino": 2.81,
+        "cum_return_pct": 55.25,
+        "cagr_pct": 16.4,
+        "mdd_pct": -7.8,
+        "excess_vs_hs300_pp": 30.48,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.03,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.63,
+        "sortino": 0.88,
+        "cum_return_pct": 27.21,
+        "cagr_pct": 6.16,
+        "mdd_pct": -17.67,
+        "excess_vs_hs300_pp": 39.21,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.61,
+        "sortino": 2.87,
+        "cum_return_pct": 68.73,
+        "cagr_pct": 19.81,
+        "mdd_pct": -10.1,
+        "excess_vs_hs300_pp": 43.96,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.03,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.58,
+        "sortino": 0.8,
+        "cum_return_pct": 22.83,
+        "cagr_pct": 5.25,
+        "mdd_pct": -16.98,
+        "excess_vs_hs300_pp": 34.84,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.6,
+        "sortino": 2.78,
+        "cum_return_pct": 63.12,
+        "cagr_pct": 18.41,
+        "mdd_pct": -8.6,
+        "excess_vs_hs300_pp": 38.34,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.03,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.49,
+        "sortino": 0.67,
+        "cum_return_pct": 17.9,
+        "cagr_pct": 4.19,
+        "mdd_pct": -16.64,
+        "excess_vs_hs300_pp": 29.91,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.56,
+        "sortino": 2.66,
+        "cum_return_pct": 58.22,
+        "cagr_pct": 17.16,
+        "mdd_pct": -8.36,
+        "excess_vs_hs300_pp": 33.45,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.02,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.73,
+        "sortino": 1.05,
+        "cum_return_pct": 29.31,
+        "cagr_pct": 6.61,
+        "mdd_pct": -15.66,
+        "excess_vs_hs300_pp": 41.31,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.48,
+        "sortino": 2.54,
+        "cum_return_pct": 52.19,
+        "cagr_pct": 15.6,
+        "mdd_pct": -10.09,
+        "excess_vs_hs300_pp": 27.42,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.02,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.68,
+        "sortino": 0.96,
+        "cum_return_pct": 25.34,
+        "cagr_pct": 5.79,
+        "mdd_pct": -15.39,
+        "excess_vs_hs300_pp": 37.34,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.5,
+        "sortino": 2.53,
+        "cum_return_pct": 50.07,
+        "cagr_pct": 15.04,
+        "mdd_pct": -8.48,
+        "excess_vs_hs300_pp": 25.29,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.02,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.58,
+        "sortino": 0.81,
+        "cum_return_pct": 20.71,
+        "cagr_pct": 4.81,
+        "mdd_pct": -15.06,
+        "excess_vs_hs300_pp": 32.71,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.47,
+        "sortino": 2.45,
+        "cum_return_pct": 47.54,
+        "cagr_pct": 14.36,
+        "mdd_pct": -8.44,
+        "excess_vs_hs300_pp": 22.77,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.025,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.68,
+        "sortino": 0.97,
+        "cum_return_pct": 32.02,
+        "cagr_pct": 7.14,
+        "mdd_pct": -18.51,
+        "excess_vs_hs300_pp": 44.02,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.49,
+        "sortino": 2.57,
+        "cum_return_pct": 64.96,
+        "cagr_pct": 18.86,
+        "mdd_pct": -11.68,
+        "excess_vs_hs300_pp": 40.18,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.025,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.64,
+        "sortino": 0.89,
+        "cum_return_pct": 27.51,
+        "cagr_pct": 6.23,
+        "mdd_pct": -17.73,
+        "excess_vs_hs300_pp": 39.52,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.49,
+        "sortino": 2.51,
+        "cum_return_pct": 60.66,
+        "cagr_pct": 17.77,
+        "mdd_pct": -9.85,
+        "excess_vs_hs300_pp": 35.89,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.025,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.54,
+        "sortino": 0.74,
+        "cum_return_pct": 21.57,
+        "cagr_pct": 4.99,
+        "mdd_pct": -17.6,
+        "excess_vs_hs300_pp": 33.57,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.45,
+        "sortino": 2.4,
+        "cum_return_pct": 56.2,
+        "cagr_pct": 16.63,
+        "mdd_pct": -9.64,
+        "excess_vs_hs300_pp": 31.43,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.03,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.67,
+        "sortino": 0.95,
+        "cum_return_pct": 34.55,
+        "cagr_pct": 7.62,
+        "mdd_pct": -19.87,
+        "excess_vs_hs300_pp": 46.55,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.46,
+        "sortino": 2.47,
+        "cum_return_pct": 70.61,
+        "cagr_pct": 20.25,
+        "mdd_pct": -12.44,
+        "excess_vs_hs300_pp": 45.84,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.03,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.62,
+        "sortino": 0.86,
+        "cum_return_pct": 28.9,
+        "cagr_pct": 6.5,
+        "mdd_pct": -19.2,
+        "excess_vs_hs300_pp": 40.9,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.44,
+        "sortino": 2.4,
+        "cum_return_pct": 64.88,
+        "cagr_pct": 18.83,
+        "mdd_pct": -10.62,
+        "excess_vs_hs300_pp": 40.1,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.03,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.52,
+        "sortino": 0.72,
+        "cum_return_pct": 22.37,
+        "cagr_pct": 5.15,
+        "mdd_pct": -18.95,
+        "excess_vs_hs300_pp": 34.37,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.39,
+        "sortino": 2.27,
+        "cum_return_pct": 59.5,
+        "cagr_pct": 17.47,
+        "mdd_pct": -10.31,
+        "excess_vs_hs300_pp": 34.73,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.02,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.76,
+        "sortino": 1.1,
+        "cum_return_pct": 32.76,
+        "cagr_pct": 7.3,
+        "mdd_pct": -16.41,
+        "excess_vs_hs300_pp": 44.76,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.37,
+        "sortino": 2.29,
+        "cum_return_pct": 52.06,
+        "cagr_pct": 15.56,
+        "mdd_pct": -11.52,
+        "excess_vs_hs300_pp": 27.29,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.02,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.71,
+        "sortino": 1.01,
+        "cum_return_pct": 28.95,
+        "cagr_pct": 6.54,
+        "mdd_pct": -15.92,
+        "excess_vs_hs300_pp": 40.95,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.39,
+        "sortino": 2.28,
+        "cum_return_pct": 50.09,
+        "cagr_pct": 15.04,
+        "mdd_pct": -9.69,
+        "excess_vs_hs300_pp": 25.32,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.02,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.61,
+        "sortino": 0.86,
+        "cum_return_pct": 23.5,
+        "cagr_pct": 5.41,
+        "mdd_pct": -15.8,
+        "excess_vs_hs300_pp": 35.51,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.35,
+        "sortino": 2.2,
+        "cum_return_pct": 47.27,
+        "cagr_pct": 14.28,
+        "mdd_pct": -9.62,
+        "excess_vs_hs300_pp": 22.5,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.025,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.72,
+        "sortino": 1.03,
+        "cum_return_pct": 36.55,
+        "cagr_pct": 8.04,
+        "mdd_pct": -19.3,
+        "excess_vs_hs300_pp": 48.55,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.39,
+        "sortino": 2.33,
+        "cum_return_pct": 65.19,
+        "cagr_pct": 18.9,
+        "mdd_pct": -13.28,
+        "excess_vs_hs300_pp": 40.42,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.025,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.67,
+        "sortino": 0.94,
+        "cum_return_pct": 31.32,
+        "cagr_pct": 7.0,
+        "mdd_pct": -18.58,
+        "excess_vs_hs300_pp": 43.32,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.38,
+        "sortino": 2.27,
+        "cum_return_pct": 60.91,
+        "cagr_pct": 17.82,
+        "mdd_pct": -11.16,
+        "excess_vs_hs300_pp": 36.14,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.025,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.57,
+        "sortino": 0.8,
+        "cum_return_pct": 24.92,
+        "cagr_pct": 5.69,
+        "mdd_pct": -18.4,
+        "excess_vs_hs300_pp": 36.92,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.34,
+        "sortino": 2.17,
+        "cum_return_pct": 56.45,
+        "cagr_pct": 16.68,
+        "mdd_pct": -10.85,
+        "excess_vs_hs300_pp": 31.68,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.03,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.7,
+        "sortino": 1.0,
+        "cum_return_pct": 39.59,
+        "cagr_pct": 8.6,
+        "mdd_pct": -20.8,
+        "excess_vs_hs300_pp": 51.59,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.36,
+        "sortino": 2.24,
+        "cum_return_pct": 71.12,
+        "cagr_pct": 20.36,
+        "mdd_pct": -14.22,
+        "excess_vs_hs300_pp": 46.35,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.03,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.65,
+        "sortino": 0.92,
+        "cum_return_pct": 33.36,
+        "cagr_pct": 7.4,
+        "mdd_pct": -19.9,
+        "excess_vs_hs300_pp": 45.36,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.34,
+        "sortino": 2.17,
+        "cum_return_pct": 65.28,
+        "cagr_pct": 18.91,
+        "mdd_pct": -12.04,
+        "excess_vs_hs300_pp": 40.51,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 80.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.03,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.56,
+        "sortino": 0.78,
+        "cum_return_pct": 26.24,
+        "cagr_pct": 5.96,
+        "mdd_pct": -19.73,
+        "excess_vs_hs300_pp": 38.25,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.29,
+        "sortino": 2.05,
+        "cum_return_pct": 59.95,
+        "cagr_pct": 17.57,
+        "mdd_pct": -11.63,
+        "excess_vs_hs300_pp": 35.18,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.02,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.62,
+        "sortino": 0.88,
+        "cum_return_pct": 20.96,
+        "cagr_pct": 4.83,
+        "mdd_pct": -12.32,
+        "excess_vs_hs300_pp": 32.96,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.48,
+        "sortino": 2.68,
+        "cum_return_pct": 44.75,
+        "cagr_pct": 13.62,
+        "mdd_pct": -8.26,
+        "excess_vs_hs300_pp": 19.98,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.02,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.58,
+        "sortino": 0.81,
+        "cum_return_pct": 18.49,
+        "cagr_pct": 4.33,
+        "mdd_pct": -11.37,
+        "excess_vs_hs300_pp": 30.49,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.55,
+        "sortino": 2.76,
+        "cum_return_pct": 44.93,
+        "cagr_pct": 13.68,
+        "mdd_pct": -7.32,
+        "excess_vs_hs300_pp": 20.16,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.02,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.53,
+        "sortino": 0.73,
+        "cum_return_pct": 16.0,
+        "cagr_pct": 3.77,
+        "mdd_pct": -11.97,
+        "excess_vs_hs300_pp": 28.0,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.6,
+        "sortino": 2.83,
+        "cum_return_pct": 44.79,
+        "cagr_pct": 13.64,
+        "mdd_pct": -6.9,
+        "excess_vs_hs300_pp": 20.01,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.025,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.56,
+        "sortino": 0.79,
+        "cum_return_pct": 22.17,
+        "cagr_pct": 5.08,
+        "mdd_pct": -14.91,
+        "excess_vs_hs300_pp": 34.17,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.49,
+        "sortino": 2.71,
+        "cum_return_pct": 55.94,
+        "cagr_pct": 16.57,
+        "mdd_pct": -9.63,
+        "excess_vs_hs300_pp": 31.17,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.025,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.52,
+        "sortino": 0.72,
+        "cum_return_pct": 19.07,
+        "cagr_pct": 4.44,
+        "mdd_pct": -13.73,
+        "excess_vs_hs300_pp": 31.07,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.54,
+        "sortino": 2.74,
+        "cum_return_pct": 54.8,
+        "cagr_pct": 16.29,
+        "mdd_pct": -8.62,
+        "excess_vs_hs300_pp": 30.03,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.025,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.47,
+        "sortino": 0.65,
+        "cum_return_pct": 16.42,
+        "cagr_pct": 3.86,
+        "mdd_pct": -14.1,
+        "excess_vs_hs300_pp": 28.42,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.57,
+        "sortino": 2.76,
+        "cum_return_pct": 53.07,
+        "cagr_pct": 15.83,
+        "mdd_pct": -8.1,
+        "excess_vs_hs300_pp": 28.29,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.03,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.51,
+        "sortino": 0.72,
+        "cum_return_pct": 22.19,
+        "cagr_pct": 5.07,
+        "mdd_pct": -16.89,
+        "excess_vs_hs300_pp": 34.19,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.47,
+        "sortino": 2.63,
+        "cum_return_pct": 61.48,
+        "cagr_pct": 17.98,
+        "mdd_pct": -10.33,
+        "excess_vs_hs300_pp": 36.71,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.03,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.5,
+        "sortino": 0.69,
+        "cum_return_pct": 19.89,
+        "cagr_pct": 4.62,
+        "mdd_pct": -14.82,
+        "excess_vs_hs300_pp": 31.89,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.5,
+        "sortino": 2.62,
+        "cum_return_pct": 59.25,
+        "cagr_pct": 17.44,
+        "mdd_pct": -9.37,
+        "excess_vs_hs300_pp": 34.48,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.12,
+        "single_atr_cap": 0.03,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.45,
+        "sortino": 0.62,
+        "cum_return_pct": 16.76,
+        "cagr_pct": 3.93,
+        "mdd_pct": -15.22,
+        "excess_vs_hs300_pp": 28.76,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.52,
+        "sortino": 2.61,
+        "cum_return_pct": 56.54,
+        "cagr_pct": 16.72,
+        "mdd_pct": -8.77,
+        "excess_vs_hs300_pp": 31.76,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.02,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.66,
+        "sortino": 0.94,
+        "cum_return_pct": 26.26,
+        "cagr_pct": 5.95,
+        "mdd_pct": -13.87,
+        "excess_vs_hs300_pp": 38.26,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.32,
+        "sortino": 2.26,
+        "cum_return_pct": 44.45,
+        "cagr_pct": 13.52,
+        "mdd_pct": -10.33,
+        "excess_vs_hs300_pp": 19.68,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.02,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.61,
+        "sortino": 0.86,
+        "cum_return_pct": 22.81,
+        "cagr_pct": 5.26,
+        "mdd_pct": -12.98,
+        "excess_vs_hs300_pp": 34.81,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.38,
+        "sortino": 2.35,
+        "cum_return_pct": 45.2,
+        "cagr_pct": 13.75,
+        "mdd_pct": -9.04,
+        "excess_vs_hs300_pp": 20.42,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.02,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.56,
+        "sortino": 0.78,
+        "cum_return_pct": 19.88,
+        "cagr_pct": 4.63,
+        "mdd_pct": -13.66,
+        "excess_vs_hs300_pp": 31.88,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.43,
+        "sortino": 2.4,
+        "cum_return_pct": 45.08,
+        "cagr_pct": 13.7,
+        "mdd_pct": -8.54,
+        "excess_vs_hs300_pp": 20.31,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.025,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.59,
+        "sortino": 0.84,
+        "cum_return_pct": 27.45,
+        "cagr_pct": 6.18,
+        "mdd_pct": -16.99,
+        "excess_vs_hs300_pp": 39.45,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.33,
+        "sortino": 2.3,
+        "cum_return_pct": 55.85,
+        "cagr_pct": 16.53,
+        "mdd_pct": -12.06,
+        "excess_vs_hs300_pp": 31.08,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.025,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.56,
+        "sortino": 0.78,
+        "cum_return_pct": 24.07,
+        "cagr_pct": 5.51,
+        "mdd_pct": -15.48,
+        "excess_vs_hs300_pp": 36.07,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.38,
+        "sortino": 2.35,
+        "cum_return_pct": 55.5,
+        "cagr_pct": 16.46,
+        "mdd_pct": -10.63,
+        "excess_vs_hs300_pp": 30.73,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.025,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.5,
+        "sortino": 0.7,
+        "cum_return_pct": 20.46,
+        "cagr_pct": 4.75,
+        "mdd_pct": -16.05,
+        "excess_vs_hs300_pp": 32.46,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.4,
+        "sortino": 2.35,
+        "cum_return_pct": 53.8,
+        "cagr_pct": 16.01,
+        "mdd_pct": -9.96,
+        "excess_vs_hs300_pp": 29.03,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.03,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.56,
+        "sortino": 0.79,
+        "cum_return_pct": 28.51,
+        "cagr_pct": 6.37,
+        "mdd_pct": -18.79,
+        "excess_vs_hs300_pp": 40.51,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.32,
+        "sortino": 2.23,
+        "cum_return_pct": 61.77,
+        "cagr_pct": 18.02,
+        "mdd_pct": -12.95,
+        "excess_vs_hs300_pp": 37.0,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.03,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.53,
+        "sortino": 0.74,
+        "cum_return_pct": 25.2,
+        "cagr_pct": 5.73,
+        "mdd_pct": -16.65,
+        "excess_vs_hs300_pp": 37.2,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.35,
+        "sortino": 2.26,
+        "cum_return_pct": 60.53,
+        "cagr_pct": 17.74,
+        "mdd_pct": -11.43,
+        "excess_vs_hs300_pp": 35.76,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.15,
+        "single_atr_cap": 0.03,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.48,
+        "sortino": 0.67,
+        "cum_return_pct": 21.07,
+        "cagr_pct": 4.86,
+        "mdd_pct": -17.28,
+        "excess_vs_hs300_pp": 33.07,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.35,
+        "sortino": 2.24,
+        "cum_return_pct": 57.67,
+        "cagr_pct": 17.0,
+        "mdd_pct": -10.79,
+        "excess_vs_hs300_pp": 32.9,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.02,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.69,
+        "sortino": 0.99,
+        "cum_return_pct": 29.69,
+        "cagr_pct": 6.66,
+        "mdd_pct": -14.3,
+        "excess_vs_hs300_pp": 41.69,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.21,
+        "sortino": 2.01,
+        "cum_return_pct": 43.71,
+        "cagr_pct": 13.31,
+        "mdd_pct": -11.81,
+        "excess_vs_hs300_pp": 18.94,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.02,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.64,
+        "sortino": 0.91,
+        "cum_return_pct": 25.99,
+        "cagr_pct": 5.93,
+        "mdd_pct": -13.71,
+        "excess_vs_hs300_pp": 37.99,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.27,
+        "sortino": 2.1,
+        "cum_return_pct": 44.71,
+        "cagr_pct": 13.6,
+        "mdd_pct": -10.34,
+        "excess_vs_hs300_pp": 19.94,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.02,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.59,
+        "sortino": 0.82,
+        "cum_return_pct": 22.44,
+        "cagr_pct": 5.18,
+        "mdd_pct": -14.42,
+        "excess_vs_hs300_pp": 34.44,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.31,
+        "sortino": 2.14,
+        "cum_return_pct": 44.62,
+        "cagr_pct": 13.57,
+        "mdd_pct": -9.75,
+        "excess_vs_hs300_pp": 19.85,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.025,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.62,
+        "sortino": 0.89,
+        "cum_return_pct": 31.11,
+        "cagr_pct": 6.93,
+        "mdd_pct": -17.55,
+        "excess_vs_hs300_pp": 43.11,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.23,
+        "sortino": 2.06,
+        "cum_return_pct": 55.34,
+        "cagr_pct": 16.37,
+        "mdd_pct": -13.68,
+        "excess_vs_hs300_pp": 30.57,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.025,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.59,
+        "sortino": 0.83,
+        "cum_return_pct": 27.68,
+        "cagr_pct": 6.26,
+        "mdd_pct": -16.15,
+        "excess_vs_hs300_pp": 39.68,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.27,
+        "sortino": 2.1,
+        "cum_return_pct": 55.08,
+        "cagr_pct": 16.34,
+        "mdd_pct": -12.05,
+        "excess_vs_hs300_pp": 30.31,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.025,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.54,
+        "sortino": 0.75,
+        "cum_return_pct": 23.66,
+        "cagr_pct": 5.43,
+        "mdd_pct": -16.74,
+        "excess_vs_hs300_pp": 35.66,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.29,
+        "sortino": 2.11,
+        "cum_return_pct": 53.53,
+        "cagr_pct": 15.92,
+        "mdd_pct": -11.29,
+        "excess_vs_hs300_pp": 28.75,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.03,
+        "top_k": 2
+      },
+      "train": {
+        "sharpe": 0.59,
+        "sortino": 0.84,
+        "cum_return_pct": 32.65,
+        "cagr_pct": 7.2,
+        "mdd_pct": -19.59,
+        "excess_vs_hs300_pp": 44.65,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.22,
+        "sortino": 2.01,
+        "cum_return_pct": 61.66,
+        "cagr_pct": 17.97,
+        "mdd_pct": -14.68,
+        "excess_vs_hs300_pp": 36.89,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.03,
+        "top_k": 3
+      },
+      "train": {
+        "sharpe": 0.56,
+        "sortino": 0.79,
+        "cum_return_pct": 28.71,
+        "cagr_pct": 6.45,
+        "mdd_pct": -17.59,
+        "excess_vs_hs300_pp": 40.71,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.24,
+        "sortino": 2.03,
+        "cum_return_pct": 60.17,
+        "cagr_pct": 17.64,
+        "mdd_pct": -13.02,
+        "excess_vs_hs300_pp": 35.4,
+        "benchmark_hs300_pct": 24.77
+      }
+    },
+    {
+      "params": {
+        "crowd_ceiling_pct": 90.0,
+        "target_market_vol": 0.18,
+        "single_atr_cap": 0.03,
+        "top_k": 4
+      },
+      "train": {
+        "sharpe": 0.51,
+        "sortino": 0.71,
+        "cum_return_pct": 24.27,
+        "cagr_pct": 5.54,
+        "mdd_pct": -18.05,
+        "excess_vs_hs300_pp": 36.27,
+        "benchmark_hs300_pct": -12.0
+      },
+      "test": {
+        "sharpe": 1.24,
+        "sortino": 2.0,
+        "cum_return_pct": 57.32,
+        "cagr_pct": 16.89,
+        "mdd_pct": -12.29,
+        "excess_vs_hs300_pp": 32.55,
+        "benchmark_hs300_pct": 24.77
+      }
+    }
+  ],
+  "runtime_s": 9.6
+}
