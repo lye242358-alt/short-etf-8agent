@@ -472,18 +472,20 @@
         </div>
         <div class="pos-grid" style="grid-template-columns:repeat(auto-fit,minmax(360px,1fr));">
           ${memos.map((m) => {
-            const isKey = m.id === 'leader' || m.id === 'dsh-teacher';
-            const pillCls = m.id === 'dsh-risk' ? 'warn' : m.id === 'leader' ? 'ok' : 'info';
+            const cleanId = String(m.id || '').replace(/^dsh[-_]/i, '');
+            const isKey = cleanId === 'leader' || cleanId === 'teacher';
+            const pillCls = cleanId === 'risk' ? 'warn' : cleanId === 'leader' ? 'ok' : 'info';
+            const cleanMemo = String(m.memo || '').replace(/\bdsh-risk\b/gi, '风险专员').replace(/\bdsh-[a-z-]+\b/gi, '').replace(/\bDSH\s*/g, '');
             return `
               <div class="pos-card ${isKey ? 'role-highlight' : ''}">
                 <div class="row-between">
                   <div>
-                    <strong>${esc(m.name)}</strong>
-                    <span class="etf-code mono" style="margin-left:6px;">${esc(m.id)}</span>
+                    <strong>${esc(String(m.name || '').replace(/\bDSH\s*/gi, ''))}</strong>
+                    <span class="etf-code mono" style="margin-left:6px;">${esc(cleanId)}</span>
                   </div>
                   <span class="pill ${pillCls}">${esc(m.badge)}</span>
                 </div>
-                <p class="role-memo-text">${formatInlineMd(m.memo)}</p>
+                <p class="role-memo-text">${formatInlineMd(cleanMemo)}</p>
               </div>`;
           }).join('')}
         </div>
@@ -1141,7 +1143,7 @@
     const snaps = state.index?.snapshots || [];
 
     if (!pack) {
-      root.innerHTML = `<div class="wrap"><div class="card"><h2>${state.error ? '看板数据加载失败' : '正在加载 DSH 短线 ETF 量化与八智能体投研…'}</h2><p class="muted">${esc(state.error || '请稍候…')}</p></div></div>`;
+      root.innerHTML = `<div class="wrap"><div class="card"><h2>${state.error ? '看板数据加载失败' : '正在加载选股与 ETF 投研看板…'}</h2><p class="muted">${esc(state.error || '请稍候…')}</p></div></div>`;
       return;
     }
 
@@ -1162,10 +1164,12 @@
       <div class="wrap">
         <header class="topbar">
           <div class="brand">
-            <div class="brand-mark">DSH</div>
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l5-5 3.5 3.5L17 7"/><path d="M13 7h4v4"/></svg>
+            </div>
             <div>
-              <div class="eyebrow">ANTIGRAVITY · 短线20日 v4.3 量化漏斗 × 场外联接C × 八智能体穿透取证</div>
-              <h1>DSH 短线 ETF 量化与八智能体投研</h1>
+              <div class="eyebrow">短线20日 v4.3 量化漏斗 × 场外联接C × 八智能体重仓选股穿透</div>
+              <h1>选股与 ETF 投研</h1>
             </div>
           </div>
           <div class="actions">

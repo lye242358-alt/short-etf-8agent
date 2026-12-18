@@ -4815,54 +4815,54 @@
       },
       "part2_eight_role_memos": [
         {
-          "id": "dsh-data-quality",
+          "id": "data_quality",
           "name": "数据清洗专员",
-          "title": "dsh-data-quality（数据清洗专员）",
+          "title": "data-quality（数据清洗专员）",
           "badge": "证据审计",
           "accent": "slate",
           "memo": "已完成母 ETF 季报持仓基准（`2026-09-30`）与前 3 大重仓龙头三源取证去重；行情 OHLC 异常隔离项共 `3` 处。证据短链：中微公司(688012): 日线`c5ddf287dd86`/财务`a857d18cda8f`/公告`c01f3eef8c7a`；北方华创(002371): 日线`5f9b17021d0e`/财务`61e1e608a43e`/公告`84b63b5ef2c8`；拓荆科技(688072): 日线`2d15279c381a`/财务`77b9bc6c836e`/公告`cd16b6d3ad5a`。",
           "llm_enhanced": false
         },
         {
-          "id": "dsh-industry",
+          "id": "industry",
           "name": "行业景气专员",
-          "title": "dsh-industry（行业景气专员）",
+          "title": "industry（行业景气专员）",
           "badge": "赛道轮动",
           "accent": "blue",
           "memo": "【未知行业】当前处于 RRG `观察` 象限，一级市场该 ETF 近 5 日份额净申赎 `—` 亿元（`平稳`），全行业近 20 日净申赎 `—` 亿元，前十大集中度 `67.99%`（前三大 `37.48%`），龙头驱动属性显著。",
           "llm_enhanced": false
         },
         {
-          "id": "dsh-fundamentals",
+          "id": "fundamentals",
           "name": "基本面专员",
-          "title": "dsh-fundamentals（基本面专员）",
+          "title": "fundamentals（基本面专员）",
           "badge": "财报穿透",
           "accent": "indigo",
           "memo": "穿透核查前三大权重龙头财务事实：**中微公司**（权重 `15.37%`，PE(TTM)=51.6，报告期 `最新披露期`：详见绑定财务证据）；**北方华创**（权重 `13.94%`，PE(TTM)=68.9，报告期 `2026-09-30`：营业总收入=31467092379.45、归母净利润=5391953807.41、扣非净利润=5320582376.42）；**拓荆科技**（权重 `8.17%`，PE(TTM)=62.7，报告期 `2026-09-30`：营业总收入=5220442197.15、归母净利润=2430786886.72、扣非净利润=928557105.97）",
           "llm_enhanced": false
         },
         {
-          "id": "dsh-valuation",
+          "id": "valuation",
           "name": "估值安全垫专员",
-          "title": "dsh-valuation（估值安全垫专员）",
+          "title": "valuation（估值安全垫专员）",
           "badge": "估值分位",
           "accent": "purple",
           "memo": "母 ETF 估值锚评级 `未知`（PE `None` / 历史分位 `None%`；PB `None` / 历史分位 `None%`；股息率 `None%`）；前十大重仓调和加权 PE(TTM) `63.6` 倍、PB `10.18` 倍。",
           "llm_enhanced": false
         },
         {
-          "id": "dsh-market",
+          "id": "market",
           "name": "母子行情背离专员",
-          "title": "dsh-market（母子行情背离专员）",
+          "title": "market（母子行情背离专员）",
           "badge": "量价同步",
           "accent": "cyan",
           "memo": "母 ETF 现价 `0.572` vs `MA20(0.552)` / `MA60(0.564)`，Clenow 趋势质量 `None%` (R²=`None`)，量价健康度 `None`，拥挤度 `None%`；今日前十大内部 `0` 涨 `10` 跌（加权 `-2.07%`）。 ✅ 前三大核心重仓龙头均守住各自日线 MA20，母子趋势同步。",
           "llm_enhanced": false
         },
         {
-          "id": "dsh-risk",
+          "id": "risk",
           "name": "独立风控反证专员",
-          "title": "dsh-risk（独立风控反证专员）",
+          "title": "risk（独立风控反证专员）",
           "badge": "唱反调排雷",
           "accent": "amber",
           "memo": "近 45 日前三大重仓龙头未检出立案、违规、大额预亏等重大负面公告暗雷；主要失效风险为大盘跌破广度阈值或单票连续 2 日收盘跌破 MA20。",
@@ -4878,9 +4878,9 @@
           "llm_enhanced": false
         },
         {
-          "id": "dsh-teacher",
+          "id": "teacher",
           "name": "通俗表达编辑",
-          "title": "dsh-teacher（通俗表达编辑）",
+          "title": "teacher（通俗表达编辑）",
           "badge": "白话执行卡",
           "accent": "teal",
           "memo": "大白话总结：`159516 SZ159516` 在第一关技术打分拿了 `None` 分（`未过门禁`），第二关八人团队掀开盖子检查了它肚子里占比最高的三家龙头公司，最终给出 **⛔ 量化门禁未过（0% 禁买 · 仅观察复盘）**。记住波段生命线就是 **MA20（`0.552` 元）**，连破两天就撤退，绝不跟短线波段谈恋爱。该品种暂未匹配到 ≥1 亿稳健场外联接 C，仅建议场内按 MA20 纪律观察。",
